@@ -761,7 +761,7 @@ body.dark-mode .vm-side-note-title,body[data-theme="dark"] .vm-side-note-title{c
 .vm-final-article-card .vm-final-article-thumb{transition:transform .35s ease}
 .vm-final-article-card:hover .vm-final-article-thumb{transform:scale(1.035)}
 @media(max-width:620px){.vm-final-article-thumb{min-height:180px}}
-/* Special feature banner + The Color Thief 16:9 white card thumbnail (v4 fix) */
+/* Special feature banner + The Color Thief 16:9 white card thumbnail (v5 cache-busted fix) */
 .vm-final-feature{
   grid-template-columns:116px minmax(0,1fr);
   gap:20px;
@@ -797,45 +797,34 @@ body.dark-mode .vm-side-note-title,body[data-theme="dark"] .vm-side-note-title{c
 .vm-final-feature-deck{font-size:12px;line-height:1.65;color:#f3e2d6}
 .vm-final-feature-deck b{display:inline-block;margin-left:8px;color:#ffe6c7;font-size:11px;white-space:nowrap}
 
-/* Fix card grid overflow: NEVER set height:100% on flex-column thumbnail; lock exact 16:9 white box */
-.vm-final-article-card .community-thumb{
-  flex:0 0 auto;
-  display:block;
-  width:100%;
-  height:auto!important;
-  min-height:0!important;
-  aspect-ratio:16/9;
-  margin:0 0 12px;
-  padding:0!important;
-  overflow:hidden;
-  border-radius:6px;
-  background:#ffffff;
-  border:1px solid #e4d8ca;
-}
+/* Exact 16:9 white grid thumbnail — NEVER height:100% inside flex column */
+.vm-final-article-card .community-thumb,
 .vm-final-article-thumb,
 .vm-final-article-card .vm-final-article-thumb,
 .v3 .vm-final-article-card .vm-final-article-thumb,
 .v3-home .vm-final-article-card .vm-final-article-thumb{
-  flex:0 0 auto;
-  display:block;
+  flex:0 0 auto!important;
+  display:block!important;
   position:relative;
-  width:100%;
+  width:100%!important;
   height:auto!important;
   min-height:0!important;
-  aspect-ratio:16/9;
+  max-height:none!important;
+  aspect-ratio:16/9!important;
+  margin:0 0 12px!important;
   padding:0!important;
-  overflow:hidden;
-  border-radius:6px;
-  background:#ffffff url('../images/final-article/the-color-thief-cover.png?v=20261217-v4') center/contain no-repeat;
-  border:1px solid #e4d8ca;
+  overflow:hidden!important;
+  border-radius:6px!important;
+  background:#ffffff url('../images/final-article/the-color-thief-cover-white.png?v=20261217-v5') center/contain no-repeat!important;
+  border:1px solid #e4d8ca!important;
 }
 .vm-final-article-card .community-thumb > .vm-final-article-thumb{
-  margin:0;
-  border:0;
-  border-radius:0;
+  margin:0!important;
+  border:0!important;
+  border-radius:0!important;
 }
 .vm-final-article-thumb:has(img.vm-final-tct-img){
-  background-image:none;
+  background-image:none!important;
 }
 .vm-final-article-thumb:before,
 .vm-final-article-thumb:after,
@@ -844,16 +833,16 @@ body.dark-mode .vm-side-note-title,body[data-theme="dark"] .vm-side-note-title{c
   display:none!important;
 }
 .vm-final-article-thumb img.vm-final-tct-img{
-  position:static;
-  display:block;
-  width:100%;
-  height:100%;
-  aspect-ratio:16/9;
-  object-fit:contain;
-  background:#ffffff;
+  position:static!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  aspect-ratio:16/9!important;
+  object-fit:contain!important;
+  background:#ffffff!important;
   transition:transform .35s ease;
 }
-.vm-final-article-card:hover .vm-final-article-thumb{transform:none}
+.vm-final-article-card:hover .vm-final-article-thumb{transform:none!important}
 .vm-final-article-card:hover .vm-final-article-thumb img.vm-final-tct-img{transform:scale(1.035)}
 
 @media(max-width:650px){
@@ -861,14 +850,4 @@ body.dark-mode .vm-side-note-title,body[data-theme="dark"] .vm-side-note-title{c
   .vm-final-feature-thumb{width:88px}
   .vm-final-feature-body strong{font-size:16px}
   .vm-final-feature-deck{font-size:11px}
-}
-@media(max-width:620px){
-  .vm-final-article-thumb,
-  .vm-final-article-card .vm-final-article-thumb,
-  .v3 .vm-final-article-card .vm-final-article-thumb,
-  .v3-home .vm-final-article-card .vm-final-article-thumb{
-    height:auto!important;
-    min-height:0!important;
-    aspect-ratio:16/9;
-  }
 }
