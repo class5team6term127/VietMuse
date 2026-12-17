@@ -621,3 +621,52 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
   html{scroll-behavior:auto}
   *,*:before,*:after{transition:none!important;animation:none!important}
 }
+/* V3 — Cover Image Showcase & Updated Editorial Content Layout */
+.vm-standard-article-head h1{font-size:clamp(30px,4.4vw,52px);line-height:1.2}
+.hero-cover-figure{margin:24px auto 0;max-width:850px}
+.hero-cover-stage{
+  position:relative;display:grid;place-items:center;
+  min-height:clamp(220px,30vw,340px);padding:26px 20px;
+  border-radius:10px;border:1px solid var(--line);
+  background:radial-gradient(circle at 50% 48%,#ffffff 0%,#ffffff 58%,#faf5f0 100%);
+  box-shadow:0 12px 30px rgba(40,30,26,.07);overflow:hidden;
+}
+.hero-cover-stage:before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(255,126,179,.08),rgba(255,213,107,.08),rgba(128,214,255,.08),rgba(162,107,232,.08));
+}
+.hero-cover-img{
+  position:relative;z-index:1;display:block;
+  width:min(240px,68vw);height:auto;max-height:260px;object-fit:contain;
+  filter:drop-shadow(0 6px 18px rgba(108,52,140,.12));
+}
+.hero-cover-figure figcaption{
+  margin-top:10px;text-align:center;font-size:11px;font-style:italic;color:var(--muted);
+}
+.reader-theme-tip{
+  max-width:850px;margin:22px auto 0;padding:12px 16px;
+  display:flex;align-items:center;gap:12px;
+  background:var(--paper-card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:5px;
+}
+.reader-theme-tip .tip-dot{
+  width:14px;height:14px;border-radius:50%;flex:none;
+  background:conic-gradient(red,#ff0,#0f0,#0ff,#00f,#f0f,red);border:1.5px solid var(--paper);
+}
+.reader-theme-tip p{margin:0;font-size:12px;line-height:1.6;color:var(--muted)}
+.safety-row{margin-top:70px}
+.ngan-closing-lead{font-size:15px!important;line-height:1.85!important;color:var(--ink)!important;margin:0 auto 24px;max-width:720px}
+.minh-encourage{font-size:15px;line-height:1.85;color:#d6c5b8;max-width:680px;margin:0 auto 22px}
+.interview-minh .minh-closing{padding:40px 0 64px}
+.interview-minh .lookbook-copy>p{margin:14px 0 18px}
+.bento-culture{display:block;min-height:0}
+.bento-culture .bento-copy{padding:34px;height:100%;display:flex;flex-direction:column}
+.bento-culture .bento-body{font:400 15px/1.88 var(--serif);color:var(--ink);margin:0 0 22px}
+.bento-culture .bento-link{margin-top:auto;text-decoration:none}
+.bento-culture .bento-link:hover{text-decoration:underline}
+.salon-brand-row{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.salon-mini-logo{width:58px;height:58px;object-fit:contain;background:#fff;border-radius:8px;padding:4px;border:1px solid var(--line);flex:none}
+@media(max-width:640px){
+  .vm-standard-article-head h1{font-size:28px}
+  .hero-cover-stage{min-height:210px;padding:18px}
+  .bento-culture .bento-copy{padding:24px 20px}
+}

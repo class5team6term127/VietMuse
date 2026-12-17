@@ -33,7 +33,7 @@
       scratch: 'SOI LỚP TÓC ẨN',
       save: 'Lưu kết quả PNG ↓',
       readmore: 'Đọc thêm',
-      explore: 'Khám phá câu chuyện ↗',
+      explore: 'Khám phá thêm mục Văn hóa ↗',
       salon: 'Địa điểm & nhân vật thực hiện',
       salonplaceholder: 'Bổ sung địa chỉ hai chi nhánh · hotline · giờ hoạt động',
       changeHue: 'Đổi màu bài báo',
@@ -47,7 +47,7 @@
       scratch: 'SCRATCH TO REVEAL',
       save: 'Save result PNG ↓',
       readmore: 'Read more',
-      explore: 'Explore the story ↗',
+      explore: 'Explore more in Culture ↗',
       salon: 'Location & interview',
       salonplaceholder: 'Add both branch addresses · hotline · opening hours',
       changeHue: 'Change article hue',
@@ -1151,14 +1151,14 @@
 
     oc.fillStyle = '#f8eee5';
     oc.font = 'bold 24px Georgia, serif';
-    oc.fillText('VietMuse · Beyond the Colour', 150, 974);
+    oc.fillText('VietMuse · The Color Thief', 150, 974);
     oc.fillStyle = '#d7bba5';
     oc.font = '18px Arial, sans-serif';
     const scoreTxt = lastMatchScore !== null ? ` · Match ${lastMatchScore}%` : '';
     oc.fillText(`Target ${targetHex}  |  Your Mix ${state.hex}${scoreTxt}`, 150, 1004);
 
     const a = document.createElement('a');
-    a.download = 'vietmuse-beyond-the-colour.png';
+    a.download = 'vietmuse-the-color-thief.png';
     a.href = out.toDataURL('image/png');
     a.click();
   });
@@ -1423,6 +1423,7 @@
     lang = next === 'en' ? 'en' : 'vi';
     try { localStorage.setItem('vietmuse-lang', lang); } catch {}
     document.documentElement.lang = lang;
+    document.title = lang === 'vi' ? 'Colorist tại The Color Thief: Đằng sau nghệ thuật “vẽ màu” trên tóc ở Hà Nội | VietMuse' : 'Colorists at The Color Thief: The Art of “Painting” Hair in Hanoi | VietMuse';
     $('#language-switch').innerHTML = lang === 'vi' ? 'VI <i>/</i> EN' : 'EN <i>/</i> VI';
     $$('[data-vi][data-en]').forEach(el => {
       const val = el.dataset[lang];
