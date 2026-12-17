@@ -111,7 +111,7 @@ function init(){
      kicker:isVi?'BÀI ĐẶC BIỆT · 17/12/2026':'SPECIAL FEATURE · 17/12/2026',
      cardLabel:isVi?'VĂN HÓA · BÀI ĐẶC BIỆT · VI / EN':'CULTURE · SPECIAL REPORT · VI / EN',
      cta:isVi?'Đọc bài tương tác ↗':'Read the interactive story ↗',
-     img:'./assets/images/final-article/the-color-thief-cover.png'
+     img:'./assets/images/final-article/the-color-thief-cover.png?v=20261217-v4'
    };
  };
  let syncingFinal=false;
