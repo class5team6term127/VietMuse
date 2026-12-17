@@ -775,3 +775,26 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
   color:var(--fa-muted);
   margin:0;
 }
+/* V9 — Real Polaroid lookbook portrait for Hong Minh */
+.vm-final-article figure.polaroid{
+  margin:0;
+}
+.vm-final-article .polaroid-art.polaroid-has-photo{
+  height:auto;
+  aspect-ratio:4/5;
+  background:#241c1a;
+  border:1px solid rgba(48,39,36,.08);
+}
+.vm-final-article .polaroid-photo-img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 20%;
+}
+.vm-final-article .polaroid-label{
+  font:700 9px/1.4 var(--sans);
+  letter-spacing:.16em;
+  color:#4c3d37;
+  margin:14px 4px 0;
+}
