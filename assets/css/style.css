@@ -761,24 +761,36 @@ body.dark-mode .vm-side-note-title,body[data-theme="dark"] .vm-side-note-title{c
 .vm-final-article-card .vm-final-article-thumb{transition:transform .35s ease}
 .vm-final-article-card:hover .vm-final-article-thumb{transform:scale(1.035)}
 @media(max-width:620px){.vm-final-article-thumb{min-height:180px}}
-/* Fix: keep Beyond the Colour banner & thumbnail text readable on hover, and align 16:9 card ratio */
-.vm-final-feature{transition:transform .2s ease,box-shadow .2s ease}
+/* Special feature banner + The Color Thief article card thumbnail (v3) */
+.vm-final-feature{grid-template-columns:96px minmax(0,1fr);gap:20px;align-items:center;transition:transform .2s ease,box-shadow .2s ease}
 .vm-final-feature:hover,.vm-final-feature:focus-visible{color:#fff3e9;transform:translateY(-2px);box-shadow:0 12px 26px rgba(68,43,36,.24)}
-.vm-final-article-thumb:hover,.vm-final-article-thumb:focus-visible{color:#fff}
-.v3 .vm-final-article-card .vm-final-article-thumb,.v3-home .vm-final-article-card .vm-final-article-thumb{width:100%;height:100%;min-height:0;aspect-ratio:16/9}
-/* Special feature banner with The Color Thief cover image */
-.vm-final-feature{grid-template-columns:92px minmax(0,1fr);gap:20px;align-items:center}
-.vm-final-feature-thumb{width:92px;height:92px;background:#fff;border-radius:8px;padding:6px;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.18);flex:none}
+.vm-final-feature-thumb{width:96px;height:76px;background:#f3ece2;border-radius:8px;padding:6px;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.18);flex:none}
 .vm-final-feature-thumb img{width:100%;height:100%;object-fit:contain;display:block}
 .vm-final-feature-body{display:flex;flex-direction:column;gap:6px;min-width:0}
-.vm-final-feature-body strong{font:700 clamp(18px,2.1vw,23px)/1.28 var(--serif);color:#fff9f3}
+.vm-final-feature-body strong{font:700 clamp(17px,2vw,22px)/1.3 var(--serif);color:#fff9f3}
 .vm-final-feature-deck{font-size:12px;line-height:1.65;color:#f3e2d6}
 .vm-final-feature-deck b{display:inline-block;margin-left:8px;color:#ffe6c7;font-size:11px;white-space:nowrap}
-.vm-final-article-thumb{background:#fff url('../images/final-article/the-color-thief-cover.png') center/contain no-repeat!important}
+
+.vm-final-article-card .vm-final-article-thumb,
+.v3 .vm-final-article-card .vm-final-article-thumb,
+.v3-home .vm-final-article-card .vm-final-article-thumb{
+  width:100%;height:100%;min-height:0;aspect-ratio:16/9;padding:10px 14px;
+  display:flex;align-items:center;justify-content:center;
+  background:#efe7dc url('../images/final-article/the-color-thief-cover.png') center/76% no-repeat;
+  border-radius:6px;
+}
+.vm-final-article-thumb:has(img.vm-final-tct-img){background-image:none}
 .vm-final-article-thumb:before,.vm-final-article-thumb:after,.vm-final-article-thumb span,.vm-final-article-thumb i{display:none!important}
+.vm-final-article-thumb img.vm-final-tct-img{
+  display:block;width:100%;height:100%;object-fit:contain;
+  transition:transform .35s ease;
+}
+.vm-final-article-card:hover .vm-final-article-thumb{transform:none}
+.vm-final-article-card:hover .vm-final-article-thumb img.vm-final-tct-img{transform:scale(1.04)}
+
 @media(max-width:650px){
-  .vm-final-feature{grid-template-columns:68px minmax(0,1fr);gap:14px;padding:15px}
-  .vm-final-feature-thumb{width:68px;height:68px;padding:4px}
+  .vm-final-feature{grid-template-columns:72px minmax(0,1fr);gap:14px;padding:15px}
+  .vm-final-feature-thumb{width:72px;height:62px;padding:4px}
   .vm-final-feature-body strong{font-size:16px}
   .vm-final-feature-deck{font-size:11px}
 }

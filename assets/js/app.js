@@ -98,20 +98,70 @@ function cmsLoading(page){
 function init(){
  const header=$('#site-header'),main=$('#page-content'),foot=$('#site-footer');if(!header||!main||!foot)return;
  header.innerHTML=nav();foot.innerHTML=footer();let page=document.body.dataset.page||'home';
- if(page==='home'){
-   const addFinalFeature=()=>{
-     if(document.querySelector('#vm-final-feature-entry'))return;
-     const isVi=window.VIETMUSE_LANG==='vi';
-     const title=isVi?'Colorist tại The Color Thief: Đằng sau nghệ thuật “vẽ màu” trên tóc ở Hà Nội':'Colorists at The Color Thief: The Art of “Painting” Hair in Hanoi';
-     const deck=isVi?'Đằng sau những màu tóc nổi bật của giới trẻ Hà Nội là sự kết hợp giữa cái tôi cá tính và sự sáng tạo của những người thợ nhuộm tóc chuyên nghiệp (Colorist).':'Behind the eye-catching hair colors of Hanoi’s young people is a combination of personal expression and the creativity of professional hair colorists.';
-     const kicker=isVi?'BÀI ĐẶC BIỆT · 17/12/2026':'SPECIAL FEATURE · 17/12/2026';
-     const cta=isVi?'Đọc bài tương tác ↗':'Read the interactive story ↗';
-     const feature=document.createElement('a');feature.id='vm-final-feature-entry';feature.className='vm-final-feature';feature.href='./final-article/';feature.setAttribute('aria-label',title);
-     feature.innerHTML=`<span class="vm-final-feature-thumb"><img src="./assets/images/final-article/the-color-thief-cover.png" alt="The Color Thief" loading="lazy"></span><span class="vm-final-feature-body"><span class="vm-final-feature-kicker">${kicker}</span><strong>${esc(title)}</strong><span class="vm-final-feature-deck">${esc(deck)} <b>${cta}</b></span></span>`;
-     main.insertBefore(feature,main.firstChild);
+ const finalMeta=()=>{
+   const isVi=window.VIETMUSE_LANG==='vi';
+   return {
+     isVi,
+     title:isVi
+       ?'Colorist tại The Color Thief: Đằng sau nghệ thuật “vẽ màu” trên tóc ở Hà Nội'
+       :'Colorists at The Color Thief: The Art of “Painting” Hair in Hanoi',
+     deck:isVi
+       ?'Đằng sau những màu tóc nổi bật của giới trẻ Hà Nội là sự kết hợp giữa cái tôi cá tính và sự sáng tạo của những người thợ nhuộm tóc chuyên nghiệp (Colorist).'
+       :'Behind the eye-catching hair colors of Hanoi’s young people is a combination of personal expression and the creativity of professional hair colorists.',
+     kicker:isVi?'BÀI ĐẶC BIỆT · 17/12/2026':'SPECIAL FEATURE · 17/12/2026',
+     cardLabel:isVi?'VĂN HÓA · BÀI ĐẶC BIỆT · VI / EN':'CULTURE · SPECIAL REPORT · VI / EN',
+     cta:isVi?'Đọc bài tương tác ↗':'Read the interactive story ↗',
+     img:'./assets/images/final-article/the-color-thief-cover.png'
    };
-   addFinalFeature();
-   if('MutationObserver'in window){const observer=new MutationObserver(addFinalFeature);observer.observe(main,{childList:true});}
+ };
+ let syncingFinal=false;
+ const syncFinalArticle=()=>{
+   if(syncingFinal)return;
+   syncingFinal=true;
+   try{
+     const m=finalMeta();
+     // 1. Homepage top feature banner
+     if(page==='home' && !document.querySelector('#vm-final-feature-entry')){
+       const feature=document.createElement('a');
+       feature.id='vm-final-feature-entry';
+       feature.className='vm-final-feature';
+       feature.href='./final-article/';
+       feature.setAttribute('aria-label',m.title);
+       feature.innerHTML=`<span class="vm-final-feature-thumb"><img src="${m.img}" alt="The Color Thief" loading="lazy"></span><span class="vm-final-feature-body"><span class="vm-final-feature-kicker">${m.kicker}</span><strong>${esc(m.title)}</strong><span class="vm-final-feature-deck">${esc(m.deck)} <b>${m.cta}</b></span></span>`;
+       main.insertBefore(feature,main.firstChild);
+     }
+     // 2. Editorial cards injected by v3.js (.vm-final-article-card) across Home / Category / Explore / Search
+     main.querySelectorAll('.vm-final-article-card').forEach(card=>{
+       const thumb=card.querySelector('.vm-final-article-thumb');
+       if(thumb && !thumb.querySelector('img.vm-final-tct-img')){
+         thumb.innerHTML=`<img class="vm-final-tct-img" src="${m.img}" alt="The Color Thief" loading="lazy">`;
+       }
+       const cat=card.querySelector('.small-category');
+       if(cat && cat.textContent!==m.cardLabel)cat.textContent=m.cardLabel;
+       const hLink=card.querySelector('h3 a')||card.querySelector('h3');
+       if(hLink && hLink.textContent!==m.title)hLink.textContent=m.title;
+       const p=card.querySelector('p');
+       if(p && p.textContent!==m.deck)p.textContent=m.deck;
+     });
+     // 3. Any other links to final-article/ still carrying the old "Beyond the Colour" text (e.g., Latest Headlines / Most Read)
+     main.querySelectorAll('a[href*="final-article"]').forEach(link=>{
+       if(link.id==='vm-final-feature-entry' || link.closest('.vm-final-article-card'))return;
+       if(/beyond the colou?r/i.test(link.textContent||'')){
+         const target=link.querySelector('strong')||link.querySelector('span:not(.vm-final-latest-label)')||link;
+         if(target.textContent!==m.title)target.textContent=m.title;
+       }
+     });
+   }finally{syncingFinal=false;}
+ };
+ syncFinalArticle();
+ if('MutationObserver'in window){
+   let scheduled=false;
+   const observer=new MutationObserver(()=>{
+     if(scheduled)return;
+     scheduled=true;
+     requestAnimationFrame(()=>{scheduled=false;syncFinalArticle();});
+   });
+   observer.observe(main,{childList:true,subtree:true});
  }
  const cmsPage=['home','category','search','explore'].includes(page);
  main.innerHTML=cmsPage?cmsLoading(page):({home,category:categoryPage,article:articlePage,search:searchPage,saved:savedPage,about:aboutPage,submit:()=>'',account:()=>'',moderation:()=>'',newsroom:()=>'',explore:()=>'',podcast:()=>'',reader:()=>''}[page]||home)();
