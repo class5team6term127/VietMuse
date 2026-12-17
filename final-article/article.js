@@ -1176,7 +1176,7 @@
   const huePanel = $('#hue-panel');
   const hsbCanvas = $('#ibis-hsb-canvas');
   const ibisCtx = hsbCanvas.getContext('2d');
-  let hsb = { h: 28, s: 8, b: 95 }; // Default warm ivory #F4EFEA
+  let hsb = { h: 30, s: 3, b: 93 }; // Default VietMuse ivory #EEEAE6
   let dragMode = null; // 'ring' | 'square'
 
   const RING_OUTER = 98;
@@ -1278,42 +1278,52 @@
     ibisCtx.stroke();
   }
 
+  const articleMain = $('.vm-final-article');
   function applyArticleTheme(h, s, b) {
     hsb = { h: ((h % 360) + 360) % 360, s: clamp(s, 0, 100), b: clamp(b, 0, 100) };
-    const rgb = hsbToRgb(hsb.h, hsb.s, hsb.b);
+    const isDefault = Math.round(hsb.h) === 30 && Math.round(hsb.s) <= 4 && Math.round(hsb.b) === 93;
+    const rgb = isDefault ? [238, 234, 230] : hsbToRgb(hsb.h, hsb.s, hsb.b);
     const hex = rgbToHex(rgb);
     const lum = relativeLuminance(rgb);
     const dark = lum < 0.36;
 
-    const rootStyle = document.body.style;
+    const st = articleMain ? articleMain.style : document.body.style;
     document.body.dataset.theme = dark ? 'dark' : 'light';
-    rootStyle.setProperty('--reader-hue', Math.round(hsb.h));
-    rootStyle.setProperty('--paper', hex);
+    st.setProperty('--fa-paper', hex);
 
-    if (dark) {
+    if (isDefault) {
+      st.setProperty('--fa-paper-2', '#E6DDD3');
+      st.setProperty('--fa-paper-card', '#F8F5F0');
+      st.setProperty('--fa-ink', '#282522');
+      st.setProperty('--fa-ink-strong', '#1F1A17');
+      st.setProperty('--fa-muted', '#6F665E');
+      st.setProperty('--fa-line', '#D7C7B8');
+      st.setProperty('--fa-gold', '#D7B689');
+      st.setProperty('--fa-accent', '#813527');
+    } else if (dark) {
       const p2 = rgbToHex(hsbToRgb(hsb.h, clamp(hsb.s * 0.9, 6, 85), clamp(hsb.b + 7, 12, 34)));
       const card = rgbToHex(hsbToRgb(hsb.h, clamp(hsb.s * 0.85, 6, 80), clamp(hsb.b + 11, 16, 40)));
       const acc = rgbToHex(hsbToRgb(hsb.h, clamp(Math.max(hsb.s, 45), 45, 78), 84));
-      rootStyle.setProperty('--paper-2', p2);
-      rootStyle.setProperty('--paper-card', card);
-      rootStyle.setProperty('--paper-nav', `rgba(${rgb[0]},${rgb[1]},${rgb[2]},0.92)`);
-      rootStyle.setProperty('--ink', '#ebe2da');
-      rootStyle.setProperty('--ink-strong', '#fff8f2');
-      rootStyle.setProperty('--muted', '#c5b5a8');
-      rootStyle.setProperty('--line', 'rgba(255,244,234,0.18)');
-      rootStyle.setProperty('--accent', acc);
+      st.setProperty('--fa-paper-2', p2);
+      st.setProperty('--fa-paper-card', card);
+      st.setProperty('--fa-ink', '#ebe2da');
+      st.setProperty('--fa-ink-strong', '#fff8f2');
+      st.setProperty('--fa-muted', '#c5b5a8');
+      st.setProperty('--fa-line', 'rgba(255,244,234,0.18)');
+      st.setProperty('--fa-gold', 'rgba(235,200,156,0.42)');
+      st.setProperty('--fa-accent', acc);
     } else {
-      const p2 = rgbToHex(hsbToRgb(hsb.h, clamp(hsb.s + 6, 0, 92), clamp(hsb.b - 6, 52, 94)));
-      const card = rgbToHex(hsbToRgb(hsb.h, clamp(hsb.s * 0.55, 0, 70), clamp(hsb.b + 3, 72, 99)));
+      const p2 = rgbToHex(hsbToRgb(hsb.h, clamp(hsb.s + 6, 0, 92), clamp(hsb.b - 5, 52, 94)));
+      const card = rgbToHex(hsbToRgb(hsb.h, clamp(hsb.s * 0.5, 0, 70), clamp(hsb.b + 3, 74, 99)));
       const acc = rgbToHex(hsbToRgb(hsb.h, clamp(Math.max(hsb.s, 58), 58, 86), 46));
-      rootStyle.setProperty('--paper-2', p2);
-      rootStyle.setProperty('--paper-card', card);
-      rootStyle.setProperty('--paper-nav', `rgba(${rgb[0]},${rgb[1]},${rgb[2]},0.92)`);
-      rootStyle.setProperty('--ink', '#28221f');
-      rootStyle.setProperty('--ink-strong', '#1c1715');
-      rootStyle.setProperty('--muted', '#5c514a');
-      rootStyle.setProperty('--line', 'rgba(40,34,31,0.16)');
-      rootStyle.setProperty('--accent', hsb.s < 10 ? '#813527' : acc);
+      st.setProperty('--fa-paper-2', p2);
+      st.setProperty('--fa-paper-card', card);
+      st.setProperty('--fa-ink', '#282522');
+      st.setProperty('--fa-ink-strong', '#1F1A17');
+      st.setProperty('--fa-muted', '#60554D');
+      st.setProperty('--fa-line', 'rgba(40,34,31,0.16)');
+      st.setProperty('--fa-gold', 'rgba(180,140,104,0.55)');
+      st.setProperty('--fa-accent', hsb.s < 10 ? '#813527' : acc);
     }
 
     $('#hsb-preview-chip').style.background = hex;
@@ -1357,7 +1367,7 @@
   hsbCanvas.addEventListener('pointerup', endWheel);
   hsbCanvas.addEventListener('pointercancel', endWheel);
 
-  $('#hue-reset').addEventListener('click', () => applyArticleTheme(28, 8, 95));
+  $('#hue-reset').addEventListener('click', () => applyArticleTheme(30, 3, 93));
   $$('[data-hsb]').forEach(btn => {
     btn.addEventListener('click', () => {
       const [h, s, b] = btn.dataset.hsb.split(',').map(Number);
@@ -1419,12 +1429,70 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+  /* VietMuse Header Helpers: Mobile Menu, Saved Count & Logo Contrast Switch */
+  const mobileToggle = $('#mobile-toggle');
+  const navWrap = $('#nav-wrap');
+  if (mobileToggle && navWrap) {
+    const setMenuOpen = open => {
+      mobileToggle.setAttribute('aria-expanded', String(open));
+      navWrap.classList.toggle('mobile-open', open);
+    };
+    mobileToggle.addEventListener('click', () => setMenuOpen(mobileToggle.getAttribute('aria-expanded') !== 'true'));
+    $$('#main-nav a').forEach(a => a.addEventListener('click', () => setMenuOpen(false)));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenuOpen(false); });
+  }
+
+  try {
+    const saved = JSON.parse(localStorage.getItem('moc-saved') || '[]');
+    const cnt = $('#saved-count');
+    if (cnt && Array.isArray(saved)) cnt.textContent = saved.length;
+  } catch {}
+
+  const LOGO_KEY = 'vietmuse-logo-mode-v19c';
+  let logoSetting = 'auto';
+  try {
+    const ls = localStorage.getItem(LOGO_KEY);
+    if (['auto', 'dark', 'light'].includes(ls)) logoSetting = ls;
+  } catch {}
+  function syncLogoMode() {
+    const effective = logoSetting === 'dark' ? 'dark' : 'light';
+    document.documentElement.dataset.vmLogoTheme = effective;
+    $$('img[data-vm-light][data-vm-dark]').forEach(img => {
+      const src = effective === 'dark' ? img.dataset.vmDark : img.dataset.vmLight;
+      if (img.getAttribute('src') !== src) img.setAttribute('src', src);
+    });
+    $$('[data-vm-logo-mode]').forEach(btn => {
+      const t = btn.querySelector('.vm-logo-mode-text');
+      if (t) t.textContent = logoSetting === 'auto' ? 'Auto' : (logoSetting === 'dark' ? 'Dark' : 'Light');
+      btn.setAttribute('aria-pressed', logoSetting === 'dark' ? 'true' : 'false');
+    });
+  }
+  $$('[data-vm-logo-mode]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      logoSetting = logoSetting === 'auto' ? 'dark' : (logoSetting === 'dark' ? 'light' : 'auto');
+      try {
+        if (logoSetting === 'auto') localStorage.removeItem(LOGO_KEY);
+        else localStorage.setItem(LOGO_KEY, logoSetting);
+      } catch {}
+      syncLogoMode();
+    });
+  });
+  syncLogoMode();
+
   function setLanguage(next) {
     lang = next === 'en' ? 'en' : 'vi';
+    window.VIETMUSE_LANG = lang;
     try { localStorage.setItem('vietmuse-lang', lang); } catch {}
     document.documentElement.lang = lang;
-    document.title = lang === 'vi' ? 'Colorist tại The Color Thief: Đằng sau nghệ thuật “vẽ màu” trên tóc ở Hà Nội | VietMuse' : 'Colorists at The Color Thief: The Art of “Painting” Hair in Hanoi | VietMuse';
-    $('#language-switch').innerHTML = lang === 'vi' ? 'VI <i>/</i> EN' : 'EN <i>/</i> VI';
+    document.title = lang === 'vi'
+      ? 'Colorist tại The Color Thief: Đằng sau nghệ thuật “vẽ màu” trên tóc ở Hà Nội | VietMuse'
+      : 'Colorists at The Color Thief: The Art of “Painting” Hair in Hanoi | VietMuse';
+    $$('[data-vm-lang]').forEach(btn => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.vmLang === lang));
+    });
+    $$('input[name="q"]').forEach(inp => {
+      inp.placeholder = lang === 'vi' ? 'Tìm kiếm bài viết...' : 'Search stories...';
+    });
     $$('[data-vi][data-en]').forEach(el => {
       const val = el.dataset[lang];
       if (val !== undefined) el.innerHTML = val;
@@ -1433,6 +1501,7 @@
       const key = el.dataset.i18n;
       if (copy[lang][key]) el.textContent = copy[lang][key];
     });
+    window.VietMuseDailyQuote?.update?.();
     updateLevel();
     labMixer.refreshLang();
     gameMixer.refreshLang();
@@ -1441,8 +1510,10 @@
     renderPoll();
   }
 
-  $('#language-switch').addEventListener('click', () => setLanguage(lang === 'vi' ? 'en' : 'vi'));
+  $$('[data-vm-lang]').forEach(btn => {
+    btn.addEventListener('click', () => setLanguage(btn.dataset.vmLang));
+  });
 
-  applyArticleTheme(28, 8, 95);
+  applyArticleTheme(30, 3, 93);
   setLanguage(lang);
 })();
