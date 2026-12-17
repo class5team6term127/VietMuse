@@ -1,28 +1,668 @@
 <!doctype html>
-<html lang="en">
+<html lang="vi">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#813527">
-  <meta name="description" content="VietMuse — bilingual news, student journalism, and moderated community perspectives in Vietnamese and English.">
-  <title>Home | VietMuse</title>
-  <link rel="icon" href="./assets/images/vietmuse-favicon.png" type="image/png">
-  <link rel="stylesheet" href="./assets/css/style.css?v=20261217-v5">
-  <script defer src="./assets/js/i18n.js?v=20261112-v26-smooth-load"></script>
-  <script defer src="./assets/js/data.js?v=20261105-vietmuse-v6"></script>
-  <script defer src="./assets/js/content-vi.js?v=20261105-vietmuse-v6"></script>
-  <script defer src="./assets/js/weather.js"></script>
-  <script defer src="./assets/js/app.js?v=20261217-v5"></script>
-  <script defer src="./assets/js/browser-theme.js?v=20261106-v19c"></script>
-  <script defer src="./assets/js/daily-quote.js?v=20261106-v19"></script>
-  <script defer src="./assets/js/config.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-  <script defer src="./assets/js/story-media.js?v=20261106-v17"></script>
-  <script defer src="./assets/js/v3.js?v=20261217-v5"></script>
+  <meta name="description" content="Đằng sau những màu tóc nổi bật của giới trẻ Hà Nội là sự kết hợp giữa cái tôi cá tính và sự sáng tạo của những người thợ nhuộm tóc chuyên nghiệp (Colorist).">
+  <meta property="og:title" content="Colorist tại The Color Thief: Đằng sau nghệ thuật “vẽ màu” trên tóc ở Hà Nội | VietMuse">
+  <meta property="og:description" content="Đằng sau những màu tóc nổi bật của giới trẻ Hà Nội là sự kết hợp giữa cái tôi cá tính và sự sáng tạo của những người thợ nhuộm tóc chuyên nghiệp (Colorist).">
+  <meta property="og:image" content="https://class5team6term127.github.io/VietMuse/assets/images/final-article/the-color-thief-cover-white.png">
+  <title>Colorist tại The Color Thief: Đằng sau nghệ thuật “vẽ màu” trên tóc ở Hà Nội | VietMuse</title>
+  <link rel="icon" href="../assets/images/vietmuse-favicon.png" type="image/png">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261218-v6">
+  <link rel="stylesheet" href="./style.css?v=20261218-v6">
+  <script defer src="../assets/js/daily-quote.js?v=20261106-v19"></script>
+  <script defer src="./article.js?v=20261218-v6"></script>
 </head>
-<body data-page="home">
-  <div id="site-header"></div>
-  <main id="page-content"><noscript><p>Please enable JavaScript to view stories and sections.</p></noscript></main>
-  <div id="site-footer"></div>
+<body id="top" class="final-article-page" data-page="final-article" data-theme="light">
+  <div class="reading-progress" aria-hidden="true"><span id="progress-fill"></span></div>
+
+  <!-- Standard VietMuse Header (identical structure & styling to every VietMuse article page) -->
+  <div id="site-header">
+    <div class="topbar">
+      <div class="shell topbar-inner">
+        <span class="topbar-note" data-vi="Tin tức &amp; Góc nhìn · Có kiểm duyệt cộng đồng" data-en="News &amp; perspectives · Community moderation">Tin tức &amp; Góc nhìn · Có kiểm duyệt cộng đồng</span>
+        <a href="../gioi-thieu.html"><span data-vi="Về chúng tôi" data-en="About us">Về chúng tôi</span> <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </div>
+
+    <header class="masthead shell">
+      <div class="masthead-left vm-daily-note" aria-label="VietMuse daily editorial thought">
+        <span class="issue-index vm-quote-kicker" id="vm-quote-kicker">MỖI NGÀY MỘT CÂU</span>
+        <p class="vm-quote-text" id="vm-quote-text" aria-live="polite">Mỗi ngày đều có một câu chuyện đáng lắng nghe.</p>
+        <span class="vm-quote-date" id="vm-quote-date"></span>
+      </div>
+      <a href="../index.html" class="brand" aria-label="Back to homepage">
+        <span class="vm-theme-mark"><img class="brand-mark" src="../assets/images/vietmuse-mark-light.webp" data-vm-light="../assets/images/vietmuse-mark-light.webp" data-vm-dark="../assets/images/vietmuse-mark-dark.webp" alt="VietMuse lotus emblem"></span>
+        <span class="brand-name">Viet<em>Muse</em></span>
+        <span class="brand-tagline" data-vi="Linh hồn sau mỗi câu chuyện" data-en="The spirit behind stories">Linh hồn sau mỗi câu chuyện</span>
+      </a>
+      <div class="masthead-right">
+        <div class="member-tools">
+          <a href="../gui-bai.html" data-vi="✍ Gửi bài viết" data-en="✍ Submit a story">✍ Gửi bài viết</a>
+          <a href="../tai-khoan.html" id="login-top-link" data-vi="Tài khoản" data-en="Account">Tài khoản</a>
+        </div>
+        <a class="header-bookmark" href="../da-luu.html" title="Saved stories">
+          <svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.6A1.6 1.6 0 0 1 7.6 3h8.8A1.6 1.6 0 0 1 18 4.6V21l-6-4-6 4z"/></svg>
+          <span data-vi="Bài đã lưu" data-en="Saved stories">Bài đã lưu</span>
+          <b id="saved-count">0</b>
+        </a>
+        <form class="header-search" role="search" action="../tim-kiem.html" method="get">
+          <label class="sr-only" for="header-query">Search stories</label>
+          <input id="header-query" type="search" name="q" placeholder="Tìm kiếm bài viết..." required>
+          <button type="submit" aria-label="Search"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+        </form>
+      </div>
+    </header>
+
+    <div class="nav-wrap" id="nav-wrap">
+      <div class="shell nav-inner">
+        <a class="nav-home" href="../index.html" aria-label="Home">
+          <span class="vm-theme-mark"><img class="vm-nav-mark" src="../assets/images/vietmuse-mark-light.webp" data-vm-light="../assets/images/vietmuse-mark-light.webp" data-vm-dark="../assets/images/vietmuse-mark-dark.webp" alt="" width="29" height="29"></span>
+        </a>
+        <button class="mobile-toggle" type="button" id="mobile-toggle" aria-expanded="false" aria-controls="main-nav">
+          <svg class="icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <span data-vi="Chuyên mục" data-en="Sections">Chuyên mục</span>
+        </button>
+        <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+          <a class="nav-mainlink" href="../index.html" data-vi="Trang chủ" data-en="Home">Trang chủ</a>
+          <a class="nav-most-read" href="../kham-pha.html?sort=views" data-vi="Đọc nhiều" data-en="Most Read">Đọc nhiều</a>
+          <a class="nav-featured-article active" href="./">The Color Thief</a>
+          <a href="../chuyen-muc.html?muc=thoi-su" data-vi="Thời sự" data-en="Current Affairs">Thời sự</a>
+          <a href="../chuyen-muc.html?muc=doi-song" data-vi="Đời sống" data-en="Lifestyle">Đời sống</a>
+          <a href="../chuyen-muc.html?muc=giao-duc" data-vi="Giáo dục" data-en="Education">Giáo dục</a>
+          <a href="../chuyen-muc.html?muc=van-hoa" data-vi="Văn hóa" data-en="Culture">Văn hóa</a>
+          <a href="../chuyen-muc.html?muc=cong-nghe" data-vi="Công nghệ" data-en="Technology">Công nghệ</a>
+          <a href="../chuyen-muc.html?muc=kinh-te" data-vi="Kinh tế" data-en="Business">Kinh tế</a>
+          <a href="../chuyen-muc.html?muc=goc-nhin" data-vi="Góc nhìn" data-en="Perspectives">Góc nhìn</a>
+          <a href="../chuyen-muc.html?muc=giai-tri" data-vi="Giải trí" data-en="Entertainment">Giải trí</a>
+          <a href="../chuyen-muc.html?muc=the-thao" data-vi="Thể thao" data-en="Sports">Thể thao</a>
+          <a href="../da-luu.html" class="mobile-only" data-vi="Bài đã lưu" data-en="Saved stories">Bài đã lưu</a>
+          <a href="../gui-bai.html" class="mobile-only vm-mobile-submit" data-vi="✍ Gửi bài Góc nhìn" data-en="✍ Submit a Perspective">✍ Gửi bài Góc nhìn</a>
+          <div class="mobile-nav-auth" role="group" aria-label="Account access">
+            <span class="mobile-nav-auth-label" data-vi="TÀI KHOẢN" data-en="YOUR ACCOUNT">TÀI KHOẢN</span>
+            <a class="mobile-auth-login" href="../tai-khoan.html?mode=login" data-vi="Đăng nhập" data-en="Log in">Đăng nhập</a>
+            <a class="mobile-auth-signup" href="../tai-khoan.html?mode=signup" data-vi="Đăng ký" data-en="Sign up">Đăng ký</a>
+          </div>
+        </nav>
+        <form class="mobile-search" action="../tim-kiem.html" role="search">
+          <input name="q" type="search" required placeholder="Tìm kiếm bài viết...">
+          <button type="submit" aria-label="Search"><svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+        </form>
+        <div class="vm-language" role="group" aria-label="Website language / Ngôn ngữ">
+          <button type="button" data-vm-lang="vi" aria-pressed="true" title="Chuyển sang tiếng Việt">VI</button>
+          <button type="button" data-vm-lang="en" aria-pressed="false" title="Switch to English">EN</button>
+        </div>
+        <button type="button" class="vm-logo-mode-control" data-vm-logo-mode aria-label="Logo: tự động" title="Đổi độ tương phản logo">
+          <span aria-hidden="true">◐</span>
+          <span class="vm-logo-mode-text">Auto</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="trending-strip">
+      <div class="shell trending-inner">
+        <span class="trending-label"><i></i> <span data-vi="KHÁM PHÁ" data-en="EXPLORE">KHÁM PHÁ</span></span>
+        <a href="../chuyen-muc.html?muc=van-hoa" data-vi="Đời sống và văn hóa" data-en="Life &amp; culture">Đời sống và văn hóa</a>
+        <a href="../chuyen-muc.html?muc=giao-duc" data-vi="Giáo dục và người trẻ" data-en="Education &amp; youth">Giáo dục và người trẻ</a>
+        <a href="../chuyen-muc.html?muc=cong-nghe" data-vi="Công nghệ và ý tưởng" data-en="Technology &amp; ideas">Công nghệ và ý tưởng</a>
+        <a href="../chuyen-muc.html?muc=moi-truong" data-vi="Môi trường đô thị" data-en="Urban environment">Môi trường đô thị</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Article Content (Scoped under .vm-final-article for clean VietMuse harmony + HSB theme support) -->
+  <main class="vm-final-article">
+
+    <!-- Standard VietMuse Article Head (matches bai-ban-doc.html / Photo and Video Practice) -->
+    <div class="shell reader-article v3 vm-fa-head-shell">
+      <p class="breadcrumbs">
+        <a href="../index.html" data-vi="Trang chủ" data-en="Home">Trang chủ</a>
+        <span aria-hidden="true">›</span>
+        <a href="../chuyen-muc.html?muc=van-hoa" data-vi="Văn hóa" data-en="Culture">Văn hóa</a>
+      </p>
+
+      <header class="reader-head">
+        <span class="small-category" data-vi="VĂN HÓA" data-en="CULTURE">VĂN HÓA</span>
+        <h1 id="hero-title"
+            data-vi="Colorist tại The Color Thief: Đằng sau nghệ thuật “vẽ màu” trên tóc ở Hà Nội"
+            data-en="Colorists at The Color Thief: The Art of “Painting” Hair in Hanoi">Colorist tại The Color Thief: Đằng sau nghệ thuật “vẽ màu” trên tóc ở Hà Nội</h1>
+        <p class="vm-fa-dek"
+           data-vi="Đằng sau những màu tóc nổi bật của giới trẻ Hà Nội là sự kết hợp giữa cái tôi cá tính và sự sáng tạo của những người thợ nhuộm tóc chuyên nghiệp (Colorist)."
+           data-en="Behind the eye-catching hair colors of Hanoi's young people is a combination of personal expression and the creativity of professional hair colorists.">Đằng sau những màu tóc nổi bật của giới trẻ Hà Nội là sự kết hợp giữa cái tôi cá tính và sự sáng tạo của những người thợ nhuộm tóc chuyên nghiệp (Colorist).</p>
+        <div class="vm-credit-bar">
+          <span class="vm-credit-author">VietMuse Editorial Team</span>
+          <span class="vm-credit-date-group"><time class="vm-credit-date" datetime="2026-12-17">17/12/2026</time></span>
+          <span class="vm-credit-role" data-vi="8 phút đọc" data-en="8 min read">8 phút đọc</span>
+        </div>
+      </header>
+
+      <div class="reader-theme-tip">
+        <span class="tip-dot" aria-hidden="true"></span>
+        <p data-vi="Mẹo đọc bài: bạn có thể tự chọn sắc nền cho riêng bài báo này bằng bảng màu HSB ở góc dưới bên phải." data-en="Reading tip: personalize this article's background color anytime using the HSB wheel in the bottom-right corner.">Mẹo đọc bài: bạn có thể tự chọn sắc nền cho riêng bài báo này bằng bảng màu HSB ở góc dưới bên phải.</p>
+      </div>
+    </div>
+
+    <section class="definition-band">
+      <div class="content-width definition-grid">
+        <div>
+          <span class="fa-eyebrow">01 / GLOSSARY</span>
+          <h2 data-vi="Colorist<br>là ai?" data-en="Who is a<br>Colorist?">Colorist<br>là ai?</h2>
+        </div>
+        <div class="definition-copy">
+          <p data-vi="Colorist là chuyên viên tư vấn, người tính toán công thức và thực hiện các dịch vụ liên quan tới màu như nâng tông, tẩy, nhuộm, và khử ánh tóc."
+             data-en="A colorist is a specialist who advises clients, develops color formulas, and performs color-related services such as hair lightening, bleaching, dyeing, and toning.">Colorist là chuyên viên tư vấn, người tính toán công thức và thực hiện các dịch vụ liên quan tới màu như nâng tông, tẩy, nhuộm, và khử ánh tóc.</p>
+          <span class="definition-foot">CONSULTATION · FORMULATION · TECHNIQUE</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="level-section content-width" id="lightening">
+      <div class="fa-section-heading">
+        <div>
+          <span class="fa-section-number">02 / THE SCIENCE</span>
+          <h2 data-vi="Nâng tông tóc Việt" data-en="Lifting Asian hair">Nâng tông tóc Việt</h2>
+        </div>
+        <p data-vi="Kéo thanh trượt để quan sát quá trình chuyển sắc của nền tóc châu Á từ đỏ đậm sang vàng nhạt." data-en="Move the slider to see how Asian hair shifts from dark red to pale yellow during lightening.">Kéo thanh trượt để quan sát quá trình chuyển sắc của nền tóc châu Á từ đỏ đậm sang vàng nhạt.</p>
+      </div>
+
+      <div class="level-demo">
+        <div class="hair-stage" id="hair-stage">
+          <div class="hair-swatch" id="hair-swatch"><span class="hair-highlight"></span></div>
+          <div class="level-stamp"><small>LEVEL</small><strong id="level-number">01</strong><span>/ 10</span></div>
+        </div>
+        <div class="level-controls">
+          <div class="level-labels"><span>01 · NATURAL BLACK</span><span>10 · PALE YELLOW</span></div>
+          <input id="level-slider" type="range" min="1" max="10" value="1" aria-label="Hair lightening level">
+          <div class="level-description">
+            <div class="level-title-row">
+              <strong id="level-name">Nền đen tự nhiên</strong>
+              <span class="toner-badge" id="toner-badge" hidden>Toner</span>
+            </div>
+            <p id="level-copy">Sắc tố đậm, nền tóc nguyên bản.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="science-note">
+        <span class="note-mark">i</span>
+        <p data-vi="Tóc người châu Á thường có sợi dày, sắc tố đậm và lớp biểu bì xếp khít hơn tóc người da trắng (Leerunyakul &amp; Suchonwanit, 2020). Vì vậy, khi nâng tông, tóc chuyển dần từ đỏ đậm sang vàng nhạt, đòi hỏi colorist sử dụng thuốc nhuộm để trung hòa các sắc tố đỏ, cam còn sót lại (US Patent 7,708,021)."
+           data-en="Asian hair generally has thicker strands, darker pigments, and more tightly packed cuticles than Caucasian hair (Leerunyakul &amp; Suchonwanit, 2020). As a result, when hair is lightened, it gradually changes from dark red to pale yellow. This requires colorists to use hair dye to neutralize the remaining red and orange pigments (US Patent 7,708,021).">Tóc người châu Á thường có sợi dày, sắc tố đậm và lớp biểu bì xếp khít hơn tóc người da trắng (Leerunyakul &amp; Suchonwanit, 2020). Vì vậy, khi nâng tông, tóc chuyển dần từ đỏ đậm sang vàng nhạt, đòi hỏi colorist sử dụng thuốc nhuộm để trung hòa các sắc tố đỏ, cam còn sót lại (US Patent 7,708,021).</p>
+      </div>
+      <p class="source-caption">REFERENCE: LEERUNYAKUL &amp; SUCHONWANIT (2020) · US PATENT 7,708,021</p>
+    </section>
+
+    <section class="interview interview-ngan">
+      <div class="content-width interview-top">
+        <div class="interview-label">
+          <span class="fa-section-number">03 / THE COLORIST</span>
+          <span class="interview-count">IN CONVERSATION 01</span>
+        </div>
+        <div>
+          <p class="fa-eyebrow">THE PEOPLE BEHIND THE PALETTE</p>
+          <h2>Ngân <em>&amp;</em> the craft</h2>
+          <p class="interview-intro"
+             data-vi="Với chị Ngân, sau 4 năm làm việc tại The Color Thief với vai trò một Colorist, chị hiểu rằng để tạo ra màu tóc như mong muốn, người thợ phải trải qua nhiều công đoạn trước khi thuốc nhuộm thực sự được đưa lên tóc khách hàng."
+             data-en="For Ngan, who has worked as a colorist at The Color Thief for four years, achieving a client's desired hair color involves several steps before the dye is even applied.">Với chị Ngân, sau 4 năm làm việc tại The Color Thief với vai trò một Colorist, chị hiểu rằng để tạo ra màu tóc như mong muốn, người thợ phải trải qua nhiều công đoạn trước khi thuốc nhuộm thực sự được đưa lên tóc khách hàng.</p>
+        </div>
+      </div>
+
+      <div class="ngan-feature content-width">
+        <div class="portrait-placeholder portrait-ngan">
+          <span class="photo-tag">PORTRAIT / NGAN</span>
+          <span class="portrait-caption" data-vi="Ảnh chân dung chị Ngân tại salon — thay ảnh thật tại assets/images/final-article/ngan-portrait.jpg" data-en="Portrait of Ngan at the salon — replace with the original photo at assets/images/final-article/ngan-portrait.jpg">Ảnh chân dung chị Ngân tại salon — thay ảnh thật tại assets/images/final-article/ngan-portrait.jpg</span>
+        </div>
+        <div class="quote-column">
+          <span class="quote-mark">“</span>
+          <blockquote data-vi="Vì mỗi người có một cấu trúc sợi tóc khác nhau. Có bạn sợi tóc to, đanh và đen. Độ dày và mật độ tóc trên da đầu cũng ảnh hưởng. Vì thế mỗi người sẽ có một công thức riêng."
+                      data-en="Everyone has a different hair structure. Some people have thick, strong, and dark hair. Hair thickness and density on the scalp also make a difference. That's why each person needs a different formula.">Vì mỗi người có một cấu trúc sợi tóc khác nhau. Có bạn sợi tóc to, đanh và đen. Độ dày và mật độ tóc trên da đầu cũng ảnh hưởng. Vì thế mỗi người sẽ có một công thức riêng.</blockquote>
+          <p class="quote-credit">CHỊ NGÂN · COLORIST, THE COLOR THIEF</p>
+        </div>
+      </div>
+
+      <div class="process-video content-width">
+        <div class="video-placeholder">
+          <div class="play-symbol">▶</div>
+          <div>
+            <strong data-vi="Từ nền tóc đến màu mong muốn" data-en="From base to desired shade">Từ nền tóc đến màu mong muốn</strong>
+            <span data-vi="Chèn video phỏng vấn 15–30 giây tại đây" data-en="Insert the 15–30 second interview clip here">Chèn video phỏng vấn 15–30 giây tại đây</span>
+          </div>
+          <small>VIDEO 01 / 00:20</small>
+        </div>
+        <p class="video-caption" data-vi="Quá trình đánh giá chất tóc, cân thuốc và xử lý nền trước khi lên màu tại The Color Thief." data-en="Assessing hair structure, measuring formulas, and prepping the base before coloring at The Color Thief.">Quá trình đánh giá chất tóc, cân thuốc và xử lý nền trước khi lên màu tại The Color Thief.</p>
+      </div>
+
+      <!-- INTERACTIVE 01: Free-form Dye Mixing Lab with Comb Stirring -->
+      <div class="pigment-section content-width">
+        <div class="pigment-copy">
+          <span class="fa-eyebrow">COLOUR THEORY / 03 PIGMENTS</span>
+          <h3 data-vi="Màu sắc không chỉ nằm trên bề mặt." data-en="Colour is more than what meets the eye.">Màu sắc không chỉ nằm trên bề mặt.</h3>
+          <p data-vi="Mỗi lần nhuộm đều đòi hỏi Colorist phải đánh giá tình trạng tóc trước khi quyết định phương pháp phù hợp để đạt được màu sắc khách hàng mong muốn. Khi làm việc với nền tóc đen tự nhiên của người châu Á, sắc tố đỏ bên dưới thường khiến quá trình tẩy tóc trở nên phức tạp hơn, đặc biệt khi khách hàng yêu cầu những tông màu sáng như pastel hay màu khói."
+             data-en="Every coloring session requires colorists to assess the client's hair condition before choosing the right method to achieve the desired result. When working with naturally black Asian hair, the underlying red pigments can make the bleaching process more complicated, especially when clients want lighter shades such as pastel or ash colors.">Mỗi lần nhuộm đều đòi hỏi Colorist phải đánh giá tình trạng tóc trước khi quyết định phương pháp phù hợp để đạt được màu sắc khách hàng mong muốn. Khi làm việc với nền tóc đen tự nhiên của người châu Á, sắc tố đỏ bên dưới thường khiến quá trình tẩy tóc trở nên phức tạp hơn, đặc biệt khi khách hàng yêu cầu những tông màu sáng như pastel hay màu khói.</p>
+          <blockquote class="small-quote"
+                      data-vi="“Trong tóc tự nhiên có 3 sắc tố là xanh, đỏ và vàng. Tóc người châu Á có nhiều sắc tố đỏ hơn. Vì vậy, muốn nâng lên tông sáng thì tóc châu Á thường cần nồng độ cao hơn.”"
+                      data-en="“Natural hair contains three pigments: blue, red, and yellow. Asian hair has more red pigment. That's why Asian hair usually requires a higher concentration of products to reach lighter shades.”">“Trong tóc tự nhiên có 3 sắc tố là xanh, đỏ và vàng. Tóc người châu Á có nhiều sắc tố đỏ hơn. Vì vậy, muốn nâng lên tông sáng thì tóc châu Á thường cần nồng độ cao hơn.”</blockquote>
+        </div>
+
+        <div class="mixing-lab" id="lab-mixer">
+          <div class="mixing-top">
+            <span>THE MIXING LAB</span>
+            <span>INTERACTIVE / 01</span>
+          </div>
+          <p class="mix-instruction" data-vi="Chạm tuýp màu để nhỏ thuốc vào bát (tối đa 12 giọt), rồi kéo lược khuấy trực tiếp hoặc bấm trộn tự động." data-en="Tap dye tubes to squeeze drops into the bowl (up to 12), then drag the comb to stir or press auto-mix.">Chạm tuýp màu để nhỏ thuốc vào bát (tối đa 12 giọt), rồi kéo lược khuấy trực tiếp hoặc bấm trộn tự động.</p>
+
+          <div class="bowl-stage" id="lab-bowl-stage">
+            <canvas id="lab-bowl-canvas" class="bowl-canvas" aria-label="Bát pha thuốc nhuộm tương tác"></canvas>
+            <div class="comb-cursor" id="lab-comb-cursor" aria-hidden="true">
+              <svg viewBox="0 0 84 84" width="66" height="66" fill="none">
+                <g transform="rotate(-38 42 42)">
+                  <rect x="37" y="42" width="10" height="36" rx="4.5" fill="#2c221f" stroke="#d8b9a2" stroke-width="1.5"/>
+                  <rect x="20" y="29" width="44" height="15" rx="3.5" fill="#3b2d29" stroke="#e4c8b2" stroke-width="1.5"/>
+                  <path d="M24 29V13M29 29V11M34 29V11M39 29V11M44 29V11M49 29V11M54 29V11M59 29V13" stroke="#f0d9c8" stroke-width="2.2" stroke-linecap="round"/>
+                  <rect class="comb-dye-tip" x="21" y="10" width="42" height="9" rx="3" fill="#c76348" opacity="0.85"/>
+                </g>
+              </svg>
+            </div>
+            <span class="bowl-hint" id="lab-bowl-hint" data-vi="Kéo lược trong bát để khuấy" data-en="Drag the comb inside the bowl to stir">Kéo lược trong bát để khuấy</span>
+            <div class="bowl-mixed-pill"><span data-vi="Hòa quyện" data-en="Mixed">Hòa quyện</span> <strong id="lab-mixed-pct">0%</strong></div>
+          </div>
+
+          <div class="mix-readout">
+            <span class="mix-swatch-dot" id="lab-swatch-dot"></span>
+            <div class="mix-readout-text">
+              <strong id="lab-shade-name" data-vi="Bát đang trống" data-en="Bowl is empty">Bát đang trống</strong>
+              <small id="lab-shade-hex" data-vi="Chạm tuýp màu bên dưới để bắt đầu" data-en="Tap a dye tube below to begin">Chạm tuýp màu bên dưới để bắt đầu</small>
+            </div>
+          </div>
+
+          <div class="dye-tubes" id="lab-tubes" aria-label="Chọn tuýp màu nhuộm"></div>
+
+          <div class="bowl-actions">
+            <button type="button" class="bowl-tool-btn" id="lab-undo" title="Hoàn tác / Undo">↩ <span data-vi="Hoàn tác" data-en="Undo">Hoàn tác</span></button>
+            <button type="button" class="bowl-tool-btn" id="lab-half" title="Bỏ bớt một nửa / Toss half">½ <span data-vi="Bớt nửa" data-en="Half">Bớt nửa</span></button>
+            <button type="button" class="bowl-tool-btn" id="lab-clear" title="Xóa bát / Clear">✕ <span data-vi="Xóa" data-en="Clear">Xóa</span></button>
+            <button type="button" class="comb-mix-button" id="lab-auto-stir" data-vi="Khuấy bằng lược ↻" data-en="Stir with comb ↻">Khuấy bằng lược ↻</button>
+          </div>
+          <small class="mix-footnote" data-vi="Mô phỏng pha sắc tố trực quan, không thay thế công thức salon thực tế." data-en="Visual pigment simulation — not a real salon dye formula.">Mô phỏng pha sắc tố trực quan, không thay thế công thức salon thực tế.</small>
+        </div>
+      </div>
+
+      <!-- Safety row -->
+      <div class="safety-row content-width">
+        <div>
+          <span class="fa-eyebrow">CARE / SAFETY FIRST</span>
+          <h3 data-vi="Sáng tạo đi cùng an toàn." data-en="Creativity comes with care.">Sáng tạo đi cùng an toàn.</h3>
+          <p data-vi="Chị ưu tiên các sản phẩm tẩy tóc có độ ổn định cao, hạn chế sinh nhiệt và gãy tóc, đồng thời lựa chọn thuốc nhuộm có thành phần dưỡng. Để đảm bảo an toàn khi tiếp xúc với hóa chất, nhân viên tại The Color Thief sử dụng găng tay, khẩu trang và làm việc trong không gian có hệ thống lọc không khí, thông gió."
+             data-en="She prefers bleaching products that offer greater stability, produce less heat, and reduce the risk of hair breakage. She also chooses hair dyes containing conditioning ingredients. To ensure safety when handling chemicals, employees at The Color Thief wear gloves and masks and work in a space equipped with air filtration and ventilation systems.">Chị ưu tiên các sản phẩm tẩy tóc có độ ổn định cao, hạn chế sinh nhiệt và gãy tóc, đồng thời lựa chọn thuốc nhuộm có thành phần dưỡng. Để đảm bảo an toàn khi tiếp xúc với hóa chất, nhân viên tại The Color Thief sử dụng găng tay, khẩu trang và làm việc trong không gian có hệ thống lọc không khí, thông gió.</p>
+        </div>
+        <div class="safety-visuals">
+          <div class="safety-item"><span class="safety-icon">01</span><b>GLOVES</b><small data-vi="Găng tay bảo hộ" data-en="Protective gloves">Găng tay bảo hộ</small></div>
+          <div class="safety-item"><span class="safety-icon">02</span><b>MASK</b><small data-vi="Khẩu trang" data-en="Protective mask">Khẩu trang</small></div>
+          <div class="safety-item"><span class="safety-icon">03</span><b>AIR FLOW</b><small data-vi="Lọc khí &amp; thông gió" data-en="Air filtration &amp; ventilation">Lọc khí &amp; thông gió</small></div>
+        </div>
+      </div>
+
+      <!-- Palette challenge -->
+      <div class="content-width palette-context">
+        <p data-vi="Với chị Ngân, niềm vui lớn nhất trong nghề là được hiện thực hóa những ý tưởng sáng tạo, đặc biệt khi khách hàng sẵn sàng trao cho người thợ cơ hội thử nghiệm. Tuy nhiên, những kiểu tóc kết hợp nhiều lớp màu, nhất là các tông nóng như hồng, cam, đỏ với gam lạnh, luôn là thử thách bởi đòi hỏi sự tính toán kỹ lưỡng để tạo nên tổng thể hài hòa."
+           data-en="For Ngan, the greatest joy of her job is turning creative ideas into reality, especially when clients are willing to give her the freedom to experiment. However, hairstyles combining multiple layers of color, particularly warm shades such as pink, orange, and red with cool tones, remain challenging. They require careful planning to create a balanced overall look.">Với chị Ngân, niềm vui lớn nhất trong nghề là được hiện thực hóa những ý tưởng sáng tạo, đặc biệt khi khách hàng sẵn sàng trao cho người thợ cơ hội thử nghiệm. Tuy nhiên, những kiểu tóc kết hợp nhiều lớp màu, nhất là các tông nóng như hồng, cam, đỏ với gam lạnh, luôn là thử thách bởi đòi hỏi sự tính toán kỹ lưỡng để tạo nên tổng thể hài hòa.</p>
+        <blockquote data-vi="“Nhiều khách đưa ảnh tham khảo không phải ảnh trên tóc mà là bảng màu (palette). Mình phối theo palette đó, nhưng khi lên tóc thường không giống 100%, nên việc hiện thực hóa ý tưởng của khách khá khó.”"
+                    data-en="“Many clients bring reference pictures that are not actual hairstyles but color palettes. We try to recreate those palettes, but the results on hair are rarely 100% identical. That's why bringing a client's idea to life can be quite challenging.”">“Nhiều khách đưa ảnh tham khảo không phải ảnh trên tóc mà là bảng màu (palette). Mình phối theo palette đó, nhưng khi lên tóc thường không giống 100%, nên việc hiện thực hóa ý tưởng của khách khá khó.”</blockquote>
+        <span class="quote-credit">CHỊ NGÂN · THE COLOR THIEF</span>
+      </div>
+
+      <div class="palette-pair content-width">
+        <figure class="palette-card">
+          <div class="palette-art palette-client"><span>CLIENT'S PALETTE</span><i></i><i></i><i></i><i></i></div>
+          <figcaption>
+            <b data-vi="Ý tưởng ban đầu" data-en="The initial inspiration">Ý tưởng ban đầu</b>
+            <span data-vi="Bảng màu tham khảo của khách hàng" data-en="The client's reference palette">Bảng màu tham khảo của khách hàng</span>
+          </figcaption>
+        </figure>
+        <figure class="palette-card">
+          <div class="palette-art palette-hair"><span>THE FINAL RESULT</span><div class="hair-ribbon ribbon-a"></div><div class="hair-ribbon ribbon-b"></div><div class="hair-ribbon ribbon-c"></div></div>
+          <figcaption>
+            <b data-vi="Tác phẩm trên tóc" data-en="The result on hair">Tác phẩm trên tóc</b>
+            <span data-vi="Màu thực tế cần được điều chỉnh theo nền tóc" data-en="The final result is adapted to the hair base">Màu thực tế cần được điều chỉnh theo nền tóc</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="ngan-closing content-width">
+        <p class="ngan-closing-lead"
+           data-vi="Dù dành nhiều tình yêu cho công việc, chị Ngân cho rằng nghề Colorist vẫn chưa thực sự được công chúng thấu hiểu, đặc biệt là với những thế hệ lớn tuổi hơn, khi họ coi đây là một nghề thiếu tính ổn định."
+           data-en="Despite her passion for the job, Ngan believes that the colorist profession is still not fully understood by the public, especially older generations, who often see it as an unstable career.">Dù dành nhiều tình yêu cho công việc, chị Ngân cho rằng nghề Colorist vẫn chưa thực sự được công chúng thấu hiểu, đặc biệt là với những thế hệ lớn tuổi hơn, khi họ coi đây là một nghề thiếu tính ổn định.</p>
+        <blockquote data-vi="“Bọn chị làm vì đam mê, vì thích cái đẹp, thích tạo ra tác phẩm và mang lại mái tóc đẹp cho mọi người. Chị mong mọi người nhìn nhận đây là nghề liên quan đến nghệ thuật.”"
+                    data-en="“We do this job because of our passion, because we love beauty and creating something artistic, and because we want to give people beautiful hair. I hope people will see this as a profession connected to art.”">“Bọn chị làm vì đam mê, vì thích cái đẹp, thích tạo ra tác phẩm và mang lại mái tóc đẹp cho mọi người. Chị mong mọi người nhìn nhận đây là nghề liên quan đến nghệ thuật.”</blockquote>
+        <p data-vi="Chị Ngân cho rằng việc thay đổi góc nhìn này có thể cần thêm thời gian. Tuy nhiên, chị hy vọng trong tương lai, mọi người sẽ nhìn nhận Colorist như một nghề nghiệp nghiêm túc, đòi hỏi tư duy nghệ thuật và sự tận tâm thực sự."
+           data-en="Ngan believes changing this perception will take time. However, she hopes that in the future, people will recognize colorists as professionals whose work requires artistic thinking and genuine dedication.">Chị Ngân cho rằng việc thay đổi góc nhìn này có thể cần thêm thời gian. Tuy nhiên, chị hy vọng trong tương lai, mọi người sẽ nhìn nhận Colorist như một nghề nghiệp nghiêm túc, đòi hỏi tư duy nghệ thuật và sự tận tâm thực sự.</p>
+      </div>
+    </section>
+
+    <section class="interview-minh">
+      <div class="content-width minh-heading">
+        <div>
+          <span class="fa-section-number">04 / THE EXPRESSION</span>
+          <p class="fa-eyebrow">A PERSONAL COLOUR STORY</p>
+          <h2>Hong Minh <em>in colour</em></h2>
+        </div>
+        <p data-vi="Hồng Minh, người đã nhuộm tóc trong nhiều năm, mang đến một góc nhìn về trải nghiệm."
+           data-en="Hong Minh, who has been dyeing her hair for many years, offers a different perspective through her personal experience.">Hồng Minh, người đã nhuộm tóc trong nhiều năm, mang đến một góc nhìn về trải nghiệm.</p>
+      </div>
+
+      <div class="lookbook content-width">
+        <div class="polaroid polaroid-one">
+          <div class="polaroid-art"><span class="look-hair"></span><span class="look-light"></span></div>
+          <p>LOOK 01 / EXPRESSION</p>
+        </div>
+        <div class="lookbook-copy">
+          <span class="fa-eyebrow">THE WEARER'S PERSPECTIVE</span>
+          <p data-vi="Với Minh, màu tóc không chỉ đơn thuần là cách thay đổi diện mạo mà còn là điểm nhấn giúp trang phục trở nên có cá tính hơn."
+             data-en="For Minh, hair color is more than just a way to change her appearance. It is also a detail that adds personality to her outfits.">Với Minh, màu tóc không chỉ đơn thuần là cách thay đổi diện mạo mà còn là điểm nhấn giúp trang phục trở nên có cá tính hơn.</p>
+          <blockquote data-vi="“Mình tự đánh giá mình khá cá tính và rất thích việc màu tóc thể hiện được cá tính đó.”"
+                      data-en="“I consider myself quite bold, and I really like how my hair color can show that side of me.”">“Mình tự đánh giá mình khá cá tính và rất thích việc màu tóc thể hiện được cá tính đó.”</blockquote>
+        </div>
+      </div>
+
+      <div class="minh-story content-width">
+        <div class="minh-story-copy">
+          <p data-vi="Lần đầu nhuộm tóc ở tuổi 19 là dấu mốc trưởng thành với Minh, khi cô có thể tự do quyết định về ngoại hình vì lớn lên trong một gia đình tương đối nghiêm khắc. Đồng thời, Minh chia sẻ rằng cô khá ấn tượng với chuyên môn kỹ thuật đằng sau quá trình nhuộm tóc."
+             data-en="Dyeing her hair for the first time at the age of 19 was an important step towards independence for Minh. Having grown up in a relatively strict family, she finally had the freedom to make her own decisions about her appearance. She was also impressed by the technical skills involved in the hair-coloring process.">Lần đầu nhuộm tóc ở tuổi 19 là dấu mốc trưởng thành với Minh, khi cô có thể tự do quyết định về ngoại hình vì lớn lên trong một gia đình tương đối nghiêm khắc. Đồng thời, Minh chia sẻ rằng cô khá ấn tượng với chuyên môn kỹ thuật đằng sau quá trình nhuộm tóc.</p>
+          <blockquote data-vi="“Điều mình nể phục nhất là thợ chỉ cần nhìn bằng mắt thường đã nhận ra tóc mình đang có khoảng hai màu. Lúc đó mình thấy nghề tóc khá là kỳ diệu, như ma thuật.”"
+                      data-en="“What impressed me most was that the hairdresser could simply look at my hair and tell that it had about two different colors. I found the profession quite amazing, almost like magic.”">“Điều mình nể phục nhất là thợ chỉ cần nhìn bằng mắt thường đã nhận ra tóc mình đang có khoảng hai màu. Lúc đó mình thấy nghề tóc khá là kỳ diệu, như ma thuật.”</blockquote>
+        </div>
+
+        <div class="reveal-card">
+          <div class="reveal-head"><span>HAIR MEMORY / 02</span><span data-i18n="scratch">SOI LỚP TÓC ẨN</span></div>
+          <div class="reveal-stage" id="reveal-stage">
+            <div class="reveal-underlay"></div>
+            <canvas id="reveal-canvas" aria-label="Scratch to reveal the two hidden hair color layers"></canvas>
+            <span class="reveal-hint" id="reveal-hint" data-vi="Di chuột hoặc chạm để soi lớp tóc ẩn" data-en="Move or touch to reveal the hidden hair layers">Di chuột hoặc chạm để soi lớp tóc ẩn</span>
+          </div>
+          <div class="reveal-legend">
+            <span><i class="fa-dot dot-old"></i><span data-vi="Màu cũ" data-en="Previous color">Màu cũ</span></span>
+            <span><i class="fa-dot dot-new"></i><span data-vi="Màu mới" data-en="New color">Màu mới</span></span>
+          </div>
+          <button class="text-button" id="reset-reveal" type="button" data-vi="Làm lại ↻" data-en="Reset ↻">Làm lại ↻</button>
+        </div>
+      </div>
+
+      <div class="minh-video content-width">
+        <div class="video-placeholder video-light">
+          <div class="play-symbol">▶</div>
+          <div>
+            <strong data-vi="Chuyển động của màu tóc dưới ánh sáng" data-en="Hair color moving in the light">Chuyển động của màu tóc dưới ánh sáng</strong>
+            <span data-vi="Chèn video 10–20 giây tại đây" data-en="Insert the 10–20 second video here">Chèn video 10–20 giây tại đây</span>
+          </div>
+          <small>VIDEO 02 / 00:15</small>
+        </div>
+      </div>
+
+      <div class="minh-closing content-width">
+        <p class="minh-encourage"
+           data-vi="Đối với những bạn trẻ vẫn còn e ngại trước việc nhuộm những màu tóc nổi bật, Minh khuyến khích họ bước ra khỏi vùng an toàn và mạnh dạn trải nghiệm ít nhất một lần."
+           data-en="For young people who are still hesitant about trying bold hair colors, Minh encourages them to step out of their comfort zones and give it a try at least once.">Đối với những bạn trẻ vẫn còn e ngại trước việc nhuộm những màu tóc nổi bật, Minh khuyến khích họ bước ra khỏi vùng an toàn và mạnh dạn trải nghiệm ít nhất một lần.</p>
+        <blockquote data-vi="“Nếu bạn thích và nằm trong khả năng tài chính thì cứ thử một lần trong đời. Đời cũng ngắn thôi, nên mình nên có một lần nhuộm tóc.”"
+                    data-en="“If you like it and can afford it, just try it once in your life. Life is short, so everyone should dye their hair at least once.”">“Nếu bạn thích và nằm trong khả năng tài chính thì cứ thử một lần trong đời. Đời cũng ngắn thôi, nên mình nên có một lần nhuộm tóc.”</blockquote>
+        <p class="quote-credit">HỒNG MINH · HAIR COLOR ENTHUSIAST</p>
+      </div>
+
+      <!-- INTERACTIVE 02: 3-Step Hair Dye Challenge -->
+      <div class="dye-game content-width" id="dye-game">
+        <div class="game-intro">
+          <span class="fa-eyebrow">PLAY WITH YOUR PALETTE / MINI GAME</span>
+          <h3 data-vi="Bạn muốn nhuộm tóc màu gì?" data-en="What color would you dye your hair?">Bạn muốn nhuộm tóc màu gì?</h3>
+          <p data-vi="Chọn màu tóc bạn yêu thích, tự tay pha thuốc bằng lược cho gần tông nhất, rồi cầm lược quệt trực tiếp lên mái tóc minh họa." data-en="Pick your dream hair shade, mix the dye yourself with the comb, then brush your formula directly onto the illustrated hair.">Chọn màu tóc bạn yêu thích, tự tay pha thuốc bằng lược cho gần tông nhất, rồi cầm lược quệt trực tiếp lên mái tóc minh họa.</p>
+        </div>
+
+        <div class="game-workspace">
+          <div class="game-controls">
+            <div class="game-step-block">
+              <span class="game-step-label" data-vi="BƯỚC 1 · CHỌN MÀU TÓC BẠN MUỐN NHUỘM" data-en="STEP 1 · PICK YOUR TARGET HAIR COLOUR">BƯỚC 1 · CHỌN MÀU TÓC BẠN MUỐN NHUỘM</span>
+              <div class="color-options" id="color-options">
+                <button type="button" class="color-choice active" data-target="#9E2D45" data-name-vi="Đỏ rượu vang" data-name-en="Wine Red" style="--swatch:#9E2D45" title="Đỏ rượu vang / Wine Red"></button>
+                <button type="button" class="color-choice" data-target="#DE7B53" data-name-vi="Cam đồng" data-name-en="Copper Flame" style="--swatch:#DE7B53" title="Cam đồng / Copper Flame"></button>
+                <button type="button" class="color-choice" data-target="#E8A4A0" data-name-vi="Hồng đào" data-name-en="Peach Pink" style="--swatch:#E8A4A0" title="Hồng đào / Peach Pink"></button>
+                <button type="button" class="color-choice" data-target="#EED98B" data-name-vi="Vàng bơ" data-name-en="Butter Blonde" style="--swatch:#EED98B" title="Vàng bơ / Butter Blonde"></button>
+                <button type="button" class="color-choice" data-target="#A88BC4" data-name-vi="Tím oải hương" data-name-en="Lavender Haze" style="--swatch:#A88BC4" title="Tím oải hương / Lavender Haze"></button>
+                <button type="button" class="color-choice" data-target="#5D84A8" data-name-vi="Xanh khói" data-name-en="Ash Blue" style="--swatch:#5D84A8" title="Xanh khói / Ash Blue"></button>
+                <button type="button" class="color-choice" data-target="#527B58" data-name-vi="Xanh rêu" data-name-en="Matte Olive" style="--swatch:#527B58" title="Xanh rêu / Matte Olive"></button>
+                <button type="button" class="color-choice" data-target="#B48E72" data-name-vi="Nâu trà sữa" data-name-en="Milk Tea Brown" style="--swatch:#B48E72" title="Nâu trà sữa / Milk Tea Brown"></button>
+                <label class="color-custom-btn" title="Tự chọn màu bất kỳ / Pick any custom color">
+                  <input type="color" id="game-custom-target" value="#9E2D45" aria-label="Pick a custom target color">
+                  <span>+</span>
+                </label>
+              </div>
+
+              <div class="target-compare-bar">
+                <div class="compare-item">
+                  <i id="target-swatch"></i>
+                  <div>
+                    <small data-vi="MỤC TIÊU" data-en="TARGET">MỤC TIÊU</small>
+                    <b id="target-color-label">Đỏ rượu vang</b>
+                  </div>
+                </div>
+                <div class="compare-score" id="game-match-badge">
+                  <small data-vi="ĐỘ GIỐNG" data-en="MATCH">ĐỘ GIỐNG</small>
+                  <strong id="game-match-pct">—</strong>
+                </div>
+                <div class="compare-item">
+                  <i id="your-mix-swatch"></i>
+                  <div>
+                    <small data-vi="BÁT CỦA BẠN" data-en="YOUR MIX">BÁT CỦA BẠN</small>
+                    <b id="your-mix-label" data-vi="Chưa pha" data-en="Not mixed">Chưa pha</b>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="game-step-block">
+              <span class="game-step-label" data-vi="BƯỚC 2 · TỰ PHA THUỐC &amp; KHUẤY BẰNG LƯỢC" data-en="STEP 2 · MIX DYE PIGMENTS WITH THE COMB">BƯỚC 2 · TỰ PHA THUỐC &amp; KHUẤY BẰNG LƯỢC</span>
+              <div class="bowl-stage bowl-stage-compact" id="game-bowl-stage">
+                <canvas id="game-bowl-canvas" class="bowl-canvas" aria-label="Bát pha màu mini-game"></canvas>
+                <div class="comb-cursor" id="game-comb-cursor" aria-hidden="true">
+                  <svg viewBox="0 0 84 84" width="60" height="60" fill="none">
+                    <g transform="rotate(-38 42 42)">
+                      <rect x="37" y="42" width="10" height="36" rx="4.5" fill="#2c221f" stroke="#d8b9a2" stroke-width="1.5"/>
+                      <rect x="20" y="29" width="44" height="15" rx="3.5" fill="#3b2d29" stroke="#e4c8b2" stroke-width="1.5"/>
+                      <path d="M24 29V13M29 29V11M34 29V11M39 29V11M44 29V11M49 29V11M54 29V11M59 29V13" stroke="#f0d9c8" stroke-width="2.2" stroke-linecap="round"/>
+                      <rect class="comb-dye-tip" x="21" y="10" width="42" height="9" rx="3" fill="#9E2D45" opacity="0.85"/>
+                    </g>
+                  </svg>
+                </div>
+                <span class="bowl-hint" id="game-bowl-hint" data-vi="Nhỏ màu rồi kéo lược khuấy đều" data-en="Add drops then stir with the comb">Nhỏ màu rồi kéo lược khuấy đều</span>
+                <div class="bowl-mixed-pill"><span data-vi="Hòa quyện" data-en="Mixed">Hòa quyện</span> <strong id="game-mixed-pct">0%</strong></div>
+              </div>
+
+              <div class="dye-tubes" id="game-tubes" aria-label="Các tuýp thuốc nhuộm"></div>
+
+              <div class="bowl-actions">
+                <button type="button" class="bowl-tool-btn" id="game-undo">↩ <span data-vi="Hoàn tác" data-en="Undo">Hoàn tác</span></button>
+                <button type="button" class="bowl-tool-btn" id="game-half">½ <span data-vi="Bớt nửa" data-en="Half">Bớt nửa</span></button>
+                <button type="button" class="bowl-tool-btn" id="game-clear">✕ <span data-vi="Xóa" data-en="Clear">Xóa</span></button>
+                <button type="button" class="comb-mix-button" id="game-auto-stir" data-vi="Khuấy bằng lược ↻" data-en="Stir with comb ↻">Khuấy bằng lược ↻</button>
+              </div>
+              <p class="game-feedback" id="game-feedback" aria-live="polite" data-vi="Chạm các tuýp màu để pha thuốc sao cho gần màu mục tiêu nhất." data-en="Tap dye tubes to mix a formula as close as possible to your target shade.">Chạm các tuýp màu để pha thuốc sao cho gần màu mục tiêu nhất.</p>
+            </div>
+          </div>
+
+          <div class="game-preview">
+            <div class="preview-top">
+              <span data-vi="BƯỚC 3 · QUỆT MÀU LÊN TÓC" data-en="STEP 3 · BRUSH ONTO THE HAIR">BƯỚC 3 · QUỆT MÀU LÊN TÓC</span>
+              <span id="game-color-label" data-vi="CHƯA NHUỘM" data-en="NOT DYED YET">CHƯA NHUỘM</span>
+            </div>
+
+            <div class="hair-paint-stage" id="hair-paint-stage">
+              <canvas id="hair-paint-canvas" aria-label="Khung quệt màu nhuộm trực tiếp lên mái tóc minh họa"></canvas>
+              <div class="comb-cursor hair-brush-cursor" id="hair-brush-cursor" aria-hidden="true">
+                <svg viewBox="0 0 84 84" width="62" height="62" fill="none">
+                  <g transform="rotate(-32 42 42)">
+                    <rect x="37" y="42" width="10" height="36" rx="4.5" fill="#2c221f" stroke="#e2c2aa" stroke-width="1.5"/>
+                    <rect x="20" y="29" width="44" height="15" rx="3.5" fill="#3b2d29" stroke="#e4c8b2" stroke-width="1.5"/>
+                    <path d="M24 29V13M29 29V11M34 29V11M39 29V11M44 29V11M49 29V11M54 29V11M59 29V13" stroke="#f0d9c8" stroke-width="2.2" stroke-linecap="round"/>
+                    <rect class="comb-dye-tip" x="21" y="10" width="42" height="9" rx="3" fill="#9E2D45" opacity="0.9"/>
+                  </g>
+                </svg>
+              </div>
+              <span class="hair-paint-hint" id="hair-paint-hint" data-vi="Pha thuốc ở bước 2 rồi di lược quệt trực tiếp lên tóc (có thể pha nhiều màu để gẩy highlight!)" data-en="Mix a color in Step 2, then brush directly onto the hair (mix multiple shades for highlights!)">Pha thuốc ở bước 2 rồi di lược quệt trực tiếp lên tóc (có thể pha nhiều màu để gẩy highlight!)</span>
+            </div>
+
+            <div class="hair-paint-actions">
+              <button class="primary-button" id="apply-hair" type="button" data-vi="Quệt phủ đều ↗" data-en="Brush all over ↗">Quệt phủ đều ↗</button>
+              <button class="secondary-button" id="wash-hair" type="button" data-vi="Gội lại tóc ↻" data-en="Wash hair ↻">Gội lại tóc ↻</button>
+              <button class="secondary-button" id="save-hair" type="button" data-i18n="save">Lưu kết quả PNG ↓</button>
+            </div>
+            <p class="preview-footnote" data-vi="Màu sắc chỉ mang tính minh họa — kết quả thực tế phụ thuộc nền tóc và kỹ thuật." data-en="This is a visual preview only — real results depend on your hair base and technique.">Màu sắc chỉ mang tính minh họa — kết quả thực tế phụ thuộc nền tóc và kỹ thuật.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="more-section content-width">
+      <div class="more-heading">
+        <div>
+          <span class="fa-eyebrow">05 / CULTURE &amp; CONTEXT</span>
+          <h2 data-i18n="readmore">Đọc thêm</h2>
+        </div>
+        <span class="more-stamp">FIELD NOTES / HANOI</span>
+      </div>
+
+      <div class="bento-grid">
+        <article class="bento-culture">
+          <div class="bento-copy">
+            <span class="fa-eyebrow">HANOI · YOUTH &amp; IDENTITY</span>
+            <h3 data-vi="Văn hóa tóc màu nổi ở Hà Nội" data-en="Bold hair color culture in Hanoi">Văn hóa tóc màu nổi ở Hà Nội</h3>
+            <p class="bento-body"
+               data-vi="Tại Hà Nội, văn hóa chơi tóc màu nổi đang dần thoát khỏi định kiến “ăn chơi” hay thiếu chỉn chu khi được đón nhận cởi mở hơn trong nhiều môi trường học tập và làm việc. Từ góc độ người làm nghề, chị Ngân mong muốn công chúng nhìn đây là “nghề liên quan đến nghệ thuật”, trong khi chị Minh cũng chia sẻ rằng “từ cấp ba, đại học cho đến khi đi làm ở agency marketing” môi trường đều bình thường với tóc màu. Nhờ sự thấu hiểu đó, màu tóc nổi giờ đây không còn là sự phá cách bốc đồng mà trở thành cách người trẻ tự tin thể hiện cá tính một cách văn minh."
+               data-en="In Hanoi, brightly colored hair is gradually moving beyond the stereotypes of being associated with a party lifestyle or an unprofessional appearance, as it is becoming more widely accepted in both educational and professional environments. From a professional perspective, Ngan hopes that the public will recognize colorists as people working in “a profession connected to art.” Meanwhile, Minh shares that colorful hair has always been accepted in her environments, “from high school and university to her workplace at a marketing agency.” With greater understanding and acceptance, bold hair colors are no longer seen as impulsive acts of rebellion but have become a way for young people to confidently express their individuality in a positive and respectful manner.">Tại Hà Nội, văn hóa chơi tóc màu nổi đang dần thoát khỏi định kiến “ăn chơi” hay thiếu chỉn chu khi được đón nhận cởi mở hơn trong nhiều môi trường học tập và làm việc. Từ góc độ người làm nghề, chị Ngân mong muốn công chúng nhìn đây là “nghề liên quan đến nghệ thuật”, trong khi chị Minh cũng chia sẻ rằng “từ cấp ba, đại học cho đến khi đi làm ở agency marketing” môi trường đều bình thường với tóc màu. Nhờ sự thấu hiểu đó, màu tóc nổi giờ đây không còn là sự phá cách bốc đồng mà trở thành cách người trẻ tự tin thể hiện cá tính một cách văn minh.</p>
+            <a class="bento-link" href="../chuyen-muc.html?muc=van-hoa" data-i18n="explore">Khám phá thêm mục Văn hóa ↗</a>
+          </div>
+        </article>
+
+        <article class="bento-trivia">
+          <span class="year-ghost">1907</span>
+          <span class="fa-eyebrow">A LITTLE HISTORY</span>
+          <h3 data-vi="Một khởi đầu từ phòng thí nghiệm" data-en="A beginning in a laboratory">Một khởi đầu từ phòng thí nghiệm</h3>
+          <p data-vi="Eugène Schueller phát triển một loại thuốc nhuộm tóc tổng hợp và đặt nền móng cho doanh nghiệp sau này trở thành L’Oréal." data-en="Eugène Schueller developed a synthetic hair dye, laying the foundations for the business that would become L’Oréal.">Eugène Schueller phát triển một loại thuốc nhuộm tóc tổng hợp và đặt nền móng cho doanh nghiệp sau này trở thành L’Oréal.</p>
+          <small>1907 — EUGÈNE SCHUELLER</small>
+        </article>
+
+        <details class="bento-salon">
+          <summary>
+            <span class="fa-eyebrow">PLACE &amp; PEOPLE</span>
+            <b data-i18n="salon">Địa điểm &amp; nhân vật thực hiện</b>
+            <span class="plus">+</span>
+          </summary>
+          <div class="salon-details">
+            <h3>The Color Thief</h3>
+            <p data-vi="Địa điểm thực hiện phỏng vấn chị Ngân. Thông tin chi nhánh, hotline và giờ hoạt động có thể cập nhật thêm tại đây." data-en="The salon where Ngan was interviewed. Branch addresses, hotline and opening hours can be updated here.">Địa điểm thực hiện phỏng vấn chị Ngân. Thông tin chi nhánh, hotline và giờ hoạt động có thể cập nhật thêm tại đây.</p>
+            <small data-i18n="salonplaceholder">Bổ sung địa chỉ hai chi nhánh · hotline · giờ hoạt động</small>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="poll-section content-width">
+      <div class="poll-copy">
+        <span class="fa-eyebrow">THE READER'S CHOICE / CROWD POLL</span>
+        <h2 data-vi="Nếu nhuộm tóc lần đầu, bạn sẽ chọn gì?" data-en="If you dyed your hair for the first time, what would you choose?">Nếu nhuộm tóc lần đầu, bạn sẽ chọn gì?</h2>
+        <p data-vi="Chọn một phương án để xem cộng đồng độc giả đang nghiêng về đâu. Bạn có thể đổi lựa chọn bất kỳ lúc nào." data-en="Choose one option to see where readers are leaning. You can change your choice anytime.">Chọn một phương án để xem cộng đồng độc giả đang nghiêng về đâu. Bạn có thể đổi lựa chọn bất kỳ lúc nào.</p>
+      </div>
+      <div class="poll-widget" id="reader-poll">
+        <button type="button" class="poll-option" data-vote="0"><span>01</span><b data-vi="Nâu trầm an toàn" data-en="Safe dark brown">Nâu trầm an toàn</b><i></i><em class="poll-pct">0%</em></button>
+        <button type="button" class="poll-option" data-vote="1"><span>02</span><b data-vi="Khói / pastel" data-en="Smoky / pastel">Khói / pastel</b><i></i><em class="poll-pct">0%</em></button>
+        <button type="button" class="poll-option" data-vote="2"><span>03</span><b data-vi="Nhiều lớp màu nổi bật" data-en="Bold multi-layer colors">Nhiều lớp màu nổi bật</b><i></i><em class="poll-pct">0%</em></button>
+        <button type="button" class="poll-option" data-vote="3"><span>04</span><b data-vi="Giữ màu đen tự nhiên" data-en="Keep my natural black">Giữ màu đen tự nhiên</b><i></i><em class="poll-pct">0%</em></button>
+        <p class="poll-foot" id="poll-foot" aria-live="polite" data-vi="Bản xem trước: lượt chọn được lưu trên trình duyệt này." data-en="Preview: votes are stored in this browser only.">Bản xem trước: lượt chọn được lưu trên trình duyệt này.</p>
+      </div>
+    </section>
+
+    <section class="conclusion" id="conclusion">
+      <div class="content-width conclusion-inner">
+        <span class="fa-eyebrow">06 / BEYOND THE STEREOTYPE</span>
+        <p data-vi="Khi định kiến dần lùi lại, mỗi mái tóc màu tại The Color Thief trở thành minh chứng rõ nét cho sự giao thoa giữa tư duy nghệ thuật của người làm nghề và tinh thần tự do, văn minh của người trẻ hôm nay."
+           data-en="As stereotypes gradually fade, every colorful hairstyle at The Color Thief becomes a clear reflection of the blend between the artistic vision of professional colorists and the free-spirited, open-minded attitude of today's young people.">Khi định kiến dần lùi lại, mỗi mái tóc màu tại The Color Thief trở thành minh chứng rõ nét cho sự giao thoa giữa tư duy nghệ thuật của người làm nghề và tinh thần tự do, văn minh của người trẻ hôm nay.</p>
+        <span class="conclusion-rule"></span>
+        <span class="conclusion-end">THE ART IS IN THE PROCESS.</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- Standard VietMuse Footer -->
+  <div id="site-footer">
+    <footer class="footer">
+      <div class="shell footer-top">
+        <div class="footer-about">
+          <a class="footer-logo" href="../index.html">
+            <span class="vm-theme-mark"><img class="footer-mark" src="../assets/images/vietmuse-mark-light.webp" data-vm-light="../assets/images/vietmuse-mark-light.webp" data-vm-dark="../assets/images/vietmuse-mark-dark.webp" alt=""></span>
+            <span>Viet<em>Muse</em></span>
+          </a>
+          <p data-vi="VietMuse là dự án báo chí và diễn đàn góc nhìn song ngữ do nhóm sinh viên xây dựng." data-en="VietMuse is a bilingual student-led news and community perspectives project.">VietMuse là dự án báo chí và diễn đàn góc nhìn song ngữ do nhóm sinh viên xây dựng.</p>
+          <span class="footer-small" data-vi="Dự án website học tập, không phải cơ quan báo chí chuyên nghiệp." data-en="An educational website project. Not a professional news organization.">Dự án website học tập, không phải cơ quan báo chí chuyên nghiệp.</span>
+        </div>
+        <div class="footer-col">
+          <h3 data-vi="Khám phá" data-en="Explore">Khám phá</h3>
+          <a href="../chuyen-muc.html?muc=thoi-su" data-vi="Thời sự" data-en="Current Affairs">Thời sự</a>
+          <a href="../chuyen-muc.html?muc=doi-song" data-vi="Đời sống" data-en="Lifestyle">Đời sống</a>
+          <a href="../chuyen-muc.html?muc=giao-duc" data-vi="Giáo dục" data-en="Education">Giáo dục</a>
+          <a href="../chuyen-muc.html?muc=van-hoa" data-vi="Văn hóa" data-en="Culture">Văn hóa</a>
+          <a href="../chuyen-muc.html?muc=cong-nghe" data-vi="Công nghệ" data-en="Technology">Công nghệ</a>
+        </div>
+        <div class="footer-col">
+          <h3 data-vi="Chuyên mục khác" data-en="Other sections">Chuyên mục khác</h3>
+          <a href="../chuyen-muc.html?muc=kinh-te" data-vi="Kinh tế" data-en="Business">Kinh tế</a>
+          <a href="../chuyen-muc.html?muc=goc-nhin" data-vi="Góc nhìn" data-en="Perspectives">Góc nhìn</a>
+          <a href="../chuyen-muc.html?muc=moi-truong" data-vi="Môi trường" data-en="Environment">Môi trường</a>
+          <a href="../chuyen-muc.html?muc=du-lich" data-vi="Du lịch" data-en="Travel">Du lịch</a>
+          <a href="../chuyen-muc.html?muc=suc-khoe" data-vi="Sức khỏe" data-en="Health">Sức khỏe</a>
+        </div>
+        <div class="footer-col">
+          <h3 data-vi="Thông tin" data-en="Information">Thông tin</h3>
+          <a href="../gioi-thieu.html" data-vi="Về chúng tôi" data-en="About us">Về chúng tôi</a>
+          <a href="../da-luu.html" data-vi="Bài đã lưu" data-en="Saved stories">Bài đã lưu</a>
+          <a href="../gui-bai.html" data-vi="Gửi bài viết" data-en="Submit a story">Gửi bài viết</a>
+          <a href="../tai-khoan.html" data-vi="Tài khoản" data-en="Account">Tài khoản</a>
+          <a href="../podcast.html">Podcast</a>
+          <a href="../tim-kiem.html" data-vi="Tìm kiếm" data-en="Search">Tìm kiếm</a>
+        </div>
+      </div>
+      <div class="shell footer-bottom">
+        <span>© 2026 VietMuse · Student project</span>
+        <span data-vi="Thiết kế riêng theo phong cách báo chí · Không sao chép thương hiệu" data-en="Original editorial-inspired design · No copied news branding">Thiết kế riêng theo phong cách báo chí · Không sao chép thương hiệu</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ibisPaint-style HSB Article Color Customizer (scoped ONLY to this article) -->
+  <div class="hue-control" id="hue-control">
+    <button type="button" class="hue-toggle" id="hue-toggle" aria-expanded="false" aria-controls="hue-panel">
+      <span class="hue-wheel" aria-hidden="true"></span>
+      <span data-i18n="changeHue">Đổi màu bài báo</span>
+    </button>
+    <div class="hue-panel" id="hue-panel" hidden>
+      <div class="hue-panel-head">
+        <label data-i18n="backgroundHue">MÀU GIAO DIỆN BÀI VIẾT</label>
+        <button type="button" class="hue-reset-btn" id="hue-reset" data-vi="Mặc định" data-en="Reset">Mặc định</button>
+      </div>
+      <div class="ibis-hsb-wrap">
+        <canvas id="ibis-hsb-canvas" width="210" height="210" aria-label="Bảng chọn màu HSB kiểu ibisPaint"></canvas>
+      </div>
+      <div class="hsb-readout-row">
+        <span class="hsb-preview-chip" id="hsb-preview-chip"></span>
+        <output id="hsb-value">HSB 30° · 3% · 93%</output>
+      </div>
+      <div class="hue-presets">
+        <button type="button" data-hsb="30,3,93" data-vi="Kem" data-en="Ivory">Kem</button>
+        <button type="button" data-hsb="352,16,95" data-vi="Hồng" data-en="Rose">Hồng</button>
+        <button type="button" data-hsb="155,14,93" data-vi="Rêu" data-en="Sage">Rêu</button>
+        <button type="button" data-hsb="212,18,93" data-vi="Xanh" data-en="Mist">Xanh</button>
+        <button type="button" data-hsb="275,24,18" data-vi="Tối" data-en="Night">Tối</button>
+      </div>
+      <p class="hue-scope-note" data-vi="Chỉ đổi màu riêng bài báo này — chữ tự cân chỉnh độ tương phản." data-en="Applies to this article only — text contrast adapts automatically.">Chỉ đổi màu riêng bài báo này — chữ tự cân chỉnh độ tương phản.</p>
+    </div>
+  </div>
+
+  <a class="back-to-top" href="#top" aria-label="Back to top">↑</a>
 </body>
 </html>
