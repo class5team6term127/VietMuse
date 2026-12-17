@@ -761,3 +761,8 @@ body.dark-mode .vm-side-note-title,body[data-theme="dark"] .vm-side-note-title{c
 .vm-final-article-card .vm-final-article-thumb{transition:transform .35s ease}
 .vm-final-article-card:hover .vm-final-article-thumb{transform:scale(1.035)}
 @media(max-width:620px){.vm-final-article-thumb{min-height:180px}}
+/* Fix: keep Beyond the Colour banner & thumbnail text readable on hover, and align 16:9 card ratio */
+.vm-final-feature{transition:transform .2s ease,box-shadow .2s ease}
+.vm-final-feature:hover,.vm-final-feature:focus-visible{color:#fff3e9;transform:translateY(-2px);box-shadow:0 12px 26px rgba(68,43,36,.24)}
+.vm-final-article-thumb:hover,.vm-final-article-thumb:focus-visible{color:#fff}
+.v3 .vm-final-article-card .vm-final-article-thumb,.v3-home .vm-final-article-card .vm-final-article-thumb{width:100%;height:100%;min-height:0;aspect-ratio:16/9}
