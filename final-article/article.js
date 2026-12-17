@@ -2,11 +2,9 @@
    VietMuse Final Article — Beyond the Colour
    Interactive modules:
      1. Bilingual VI/EN synced with VietMuse site preference
-     2. Asian Hair Lightening Slider (Level 1 -> 10)
-     3. Subtractive Salon Dye Mixing Lab (Canvas + Interactive Comb Stirring)
-     4. Scratch-to-Reveal Hidden Two-Tone Hair Layers
-     5. 3-Step Hair Dye Mini-Game (Pick Target -> Mix with Comb -> Brush Hair + PNG)
-     6. Scoped ibisPaint-style HSB Article Color Wheel (Ring + SV Square + Auto Contrast)
+     2. Subtractive Salon Dye Mixing Lab (Canvas + Interactive Comb Stirring)
+     3. 3-Step Hair Dye Mini-Game (Pick Target -> Mix with Comb -> Brush Hair + PNG)
+     4. Scoped ibisPaint-style HSB Article Color Wheel (Ring + SV Square + Auto Contrast)
    ========================================================================== */
 (() => {
   'use strict';
@@ -30,11 +28,10 @@
       discover: 'Khám phá',
       about: 'Về chúng tôi',
       back: 'VietMuse ↗',
-      scratch: 'SOI LỚP TÓC ẨN',
       save: 'Lưu kết quả PNG ↓',
-      readmore: 'Đọc thêm',
+      readmore: 'Thông tin thêm',
       explore: 'Khám phá thêm mục Văn hóa ↗',
-      salon: 'Địa điểm & nhân vật thực hiện',
+      salon: 'Thông tin salon: The Color Thief',
       salonplaceholder: 'Bổ sung địa chỉ hai chi nhánh · hotline · giờ hoạt động',
       changeHue: 'Đổi màu bài báo',
       backgroundHue: 'MÀU GIAO DIỆN BÀI VIẾT'
@@ -44,11 +41,10 @@
       discover: 'Discover',
       about: 'About',
       back: 'VietMuse ↗',
-      scratch: 'SCRATCH TO REVEAL',
       save: 'Save result PNG ↓',
-      readmore: 'Read more',
+      readmore: 'More information',
       explore: 'Explore more in Culture ↗',
-      salon: 'Location & interview',
+      salon: 'Salon details: The Color Thief',
       salonplaceholder: 'Add both branch addresses · hotline · opening hours',
       changeHue: 'Change article hue',
       backgroundHue: 'ARTICLE COLOUR THEME'
@@ -556,37 +552,6 @@
   }
 
   /* --------------------------------------------------------------------------
-     4. HAIR LIGHTENING LEVEL SLIDER (Level 1 -> 10, fully bilingual)
-     -------------------------------------------------------------------------- */
-  const levels = [
-    { vi: ['Nền đen tự nhiên', 'Sắc tố đậm, nền tóc nguyên bản.'], en: ['Natural black base', 'Dense dark pigment on virgin Asian hair.'], c1: '#171012', c2: '#342124', toner: false },
-    { vi: ['Nâu rất đậm', 'Tông nâu trầm bắt đầu hiện ra dưới ánh sáng mạnh.'], en: ['Darkest brown', 'Deep brown hints emerge under direct light.'], c1: '#261416', c2: '#4d2827', toner: false },
-    { vi: ['Nâu đỏ', 'Sắc đỏ ấm bắt đầu lộ rõ khi hạt màu tối giảm dần.'], en: ['Dark red-brown', 'Warm red undertones surface as dark melanin lifts.'], c1: '#3e181c', c2: '#78362e', toner: false },
-    { vi: ['Đỏ trầm', 'Nền tóc chuyển sang ánh đỏ rõ rệt — điểm đặc trưng của tóc châu Á.'], en: ['Deep red', 'Strong red undertones appear — typical of Asian hair.'], c1: '#5d2122', c2: '#9a3e33', toner: false },
-    { vi: ['Đỏ cam', 'Ánh cam nóng xuất hiện cùng sắc đỏ còn sót lại.'], en: ['Red-orange', 'Fiery orange begins blending with remaining red pigment.'], c1: '#833523', c2: '#bf5c36', toner: false },
-    { vi: ['Cam đồng', 'Tông cam đồng nổi bật; cần khử ánh nếu muốn lên màu lạnh.'], en: ['Copper orange', 'Prominent copper tone; requires neutralization for cool shades.'], c1: '#ab4d2c', c2: '#da7f41', toner: false },
-    { vi: ['Cam vàng', 'Ánh vàng ấm dần chiếm ưu thế, bắt đầu phù hợp nhiều tông thời trang.'], en: ['Orange-gold', 'Warm gold dominates; ready for mid-tone fashion shades.'], c1: '#bf7436', c2: '#e3a854', toner: true },
-    { vi: ['Vàng đậm', 'Nền tóc sáng rõ, thường cần toner tím/xanh để khử ánh vàng.'], en: ['Medium blonde', 'Clearly lifted base; violet/blue toner helps neutralize brassiness.'], c1: '#c89042', c2: '#e6bc64', toner: true },
-    { vi: ['Vàng nhạt', 'Nền sáng cho màu khói và pastel, đòi hỏi kiểm soát thời gian kỹ.'], en: ['Light yellow', 'Bright base for ash and pastel dyes; requires careful timing.'], c1: '#d8bc72', c2: '#efe09e', toner: true },
-    { vi: ['Vàng rất nhạt (Level 10)', 'Nền sáng pale yellow — lý tưởng cho bạch kim và các tông pastel trong trẻo.'], en: ['Pale yellow (Level 10)', 'Pale inside-banana base — ideal for platinum and sheer pastels.'], c1: '#e6d9a2', c2: '#f7efd0', toner: true }
-  ];
-  const levelSlider = $('#level-slider');
-  function updateLevel() {
-    const i = clamp(Number(levelSlider.value) - 1, 0, levels.length - 1);
-    const entry = levels[i];
-    $('#level-number').textContent = String(i + 1).padStart(2, '0');
-    $('#level-name').textContent = entry[lang][0];
-    $('#level-copy').textContent = entry[lang][1];
-    const badge = $('#toner-badge');
-    if (badge) {
-      badge.hidden = !entry.toner;
-      badge.textContent = tx('Cần cân nhắc toner', 'Toner recommended');
-    }
-    $('#hair-swatch').style.background = `linear-gradient(90deg,${entry.c1},${entry.c2} 45%,${entry.c1})`;
-  }
-  levelSlider.addEventListener('input', updateLevel);
-
-  /* --------------------------------------------------------------------------
      5. INTERACTIVE 01 — THE MIXING LAB (No target, free mixing + comb)
      -------------------------------------------------------------------------- */
   const labMixer = createDyeBowl({
@@ -617,64 +582,6 @@
         : `${state.hex} · ${state.drops} ${tx('giọt sắc tố', 'pigment drops')}`;
     }
   });
-
-  /* --------------------------------------------------------------------------
-     6. SCRATCH TO REVEAL TWO-TONE HAIR ("Soi lớp tóc ẩn")
-     -------------------------------------------------------------------------- */
-  const revealCanvas = $('#reveal-canvas');
-  const rctx = revealCanvas.getContext('2d');
-  let scratching = false;
-  function paintRevealCanvas() {
-    const rect = revealCanvas.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    revealCanvas.width = Math.round(rect.width * dpr);
-    revealCanvas.height = Math.round(rect.height * dpr);
-    rctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    rctx.globalCompositeOperation = 'source-over';
-    const g = rctx.createLinearGradient(0, 0, rect.width, rect.height);
-    g.addColorStop(0, '#2e1f26');
-    g.addColorStop(0.48, '#6e3d37');
-    g.addColorStop(1, '#231a24');
-    rctx.fillStyle = g;
-    rctx.fillRect(0, 0, rect.width, rect.height);
-    for (let i = 0; i < 18; i++) {
-      rctx.beginPath();
-      rctx.strokeStyle = i % 2 ? '#b46750' : '#4d2d36';
-      rctx.lineWidth = 4 + (i % 4);
-      rctx.moveTo(rect.width * (0.18 + i * 0.038), 0);
-      rctx.bezierCurveTo(
-        rect.width * (0.04 + i * 0.042), rect.height * 0.35,
-        rect.width * (0.82 - i * 0.024), rect.height * 0.65,
-        rect.width * (0.24 + i * 0.04), rect.height
-      );
-      rctx.stroke();
-    }
-    rctx.globalCompositeOperation = 'destination-out';
-  }
-  function scratchAt(e) {
-    const r = revealCanvas.getBoundingClientRect();
-    rctx.beginPath();
-    rctx.arc(e.clientX - r.left, e.clientY - r.top, 26, 0, Math.PI * 2);
-    rctx.fill();
-    $('#reveal-hint').style.opacity = '0.15';
-  }
-  revealCanvas.addEventListener('pointerdown', e => {
-    scratching = true;
-    revealCanvas.setPointerCapture(e.pointerId);
-    scratchAt(e);
-  });
-  revealCanvas.addEventListener('pointermove', e => { if (scratching) scratchAt(e); });
-  const endScratch = () => { scratching = false; };
-  revealCanvas.addEventListener('pointerup', endScratch);
-  revealCanvas.addEventListener('pointercancel', endScratch);
-  $('#reset-reveal').addEventListener('click', () => {
-    paintRevealCanvas();
-    $('#reveal-hint').style.opacity = '1';
-  });
-  if ('ResizeObserver' in window) new ResizeObserver(paintRevealCanvas).observe(revealCanvas);
-  else window.addEventListener('resize', paintRevealCanvas);
-  paintRevealCanvas();
 
   /* --------------------------------------------------------------------------
      7. INTERACTIVE 02 — 3-STEP HAIR DYE MINI-GAME
@@ -1502,7 +1409,6 @@
       if (copy[lang][key]) el.textContent = copy[lang][key];
     });
     window.VietMuseDailyQuote?.update?.();
-    updateLevel();
     labMixer.refreshLang();
     gameMixer.refreshLang();
     updateGameReadout();
