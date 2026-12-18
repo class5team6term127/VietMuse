@@ -102,6 +102,7 @@ function init(){
    const isVi=window.VIETMUSE_LANG==='vi';
    return {
      isVi,
+     lang:isVi?'vi':'en',
      title:isVi
        ?'Colorist tại The Color Thief: Đằng sau nghệ thuật “vẽ màu” trên tóc ở Hà Nội'
        :'Colorists at The Color Thief: The Art of “Painting” Hair in Hanoi',
@@ -109,6 +110,8 @@ function init(){
        ?'Đằng sau những màu tóc nổi bật của giới trẻ Hà Nội là sự kết hợp giữa cái tôi cá tính và sự sáng tạo của những người thợ nhuộm tóc chuyên nghiệp (Colorist).'
        :'Behind the eye-catching hair colors of Hanoi’s young people is a combination of personal expression and the creativity of professional hair colorists.',
      kicker:isVi?'BÀI ĐẶC BIỆT · 17/12/2026':'SPECIAL FEATURE · 17/12/2026',
+     leadBadge:isVi?'BÀI VIẾT NỔI BẬT':'EDITORIAL PICK',
+     catLabel:isVi?'VĂN HÓA':'CULTURE',
      cardLabel:isVi?'VĂN HÓA · BÀI ĐẶC BIỆT · VI / EN':'CULTURE · SPECIAL REPORT · VI / EN',
      cta:isVi?'Đọc bài tương tác ↗':'Read the interactive story ↗',
      img:'https://lh3.googleusercontent.com/d/1Y4nCNedBUciuVnBeYd1eoVEu77_UP3tF=w1200',
@@ -116,24 +119,108 @@ function init(){
      imgLocal:'./assets/images/final-article/the-color-thief-cover-white.png'
    };
  };
- const finalImgTag=(m,cls,styleAttr)=>`<img class="${cls}" src="${m.img}" alt="Colorist tại The Color Thief" loading="lazy" decoding="async" referrerpolicy="no-referrer" style="${styleAttr}" onerror="if(!this.dataset.step){this.dataset.step='1';this.src='${m.imgFallback}';}else if(this.dataset.step==='1'){this.dataset.step='2';this.src='${m.imgLocal}';}">`;
+ const finalImgTag=(m,cls,styleAttr,eager=false)=>`<img class="${cls}" src="${m.img}" alt="Colorist tại The Color Thief" loading="${eager?'eager':'lazy'}" decoding="async" referrerpolicy="no-referrer" style="${styleAttr}" onerror="if(!this.dataset.step){this.dataset.step='1';this.src='${m.imgFallback}';}else if(this.dataset.step==='1'){this.dataset.step='2';this.src='${m.imgLocal}';}">`;
  let syncingFinal=false;
  const syncFinalArticle=()=>{
    if(syncingFinal)return;
    syncingFinal=true;
    try{
      const m=finalMeta();
+     const isSkeleton=!!main.querySelector('.vm-news-loading');
+
      // 1. Homepage top feature banner
-     if(page==='home' && !document.querySelector('#vm-final-feature-entry')){
-       const feature=document.createElement('a');
-       feature.id='vm-final-feature-entry';
-       feature.className='vm-final-feature';
-       feature.href='./final-article/';
-       feature.setAttribute('aria-label',m.title);
-       feature.innerHTML=`<span class="vm-final-feature-thumb">${finalImgTag(m,'vm-final-banner-img','display:block;width:100%;height:100%;object-fit:cover;object-position:center;')}</span><span class="vm-final-feature-body"><span class="vm-final-feature-kicker">${m.kicker}</span><strong>${esc(m.title)}</strong><span class="vm-final-feature-deck">${esc(m.deck)} <b>${m.cta}</b></span></span>`;
-       main.insertBefore(feature,main.firstChild);
+     if(page==='home'){
+       let feature=document.querySelector('#vm-final-feature-entry');
+       if(!feature){
+         feature=document.createElement('a');
+         feature.id='vm-final-feature-entry';
+         feature.className='vm-final-feature';
+         feature.href='./final-article/';
+         main.insertBefore(feature,main.firstChild);
+       }
+       if(feature.dataset.vmLang!==m.lang){
+         feature.dataset.vmLang=m.lang;
+         feature.setAttribute('aria-label',m.title);
+         feature.innerHTML=`<span class="vm-final-feature-thumb">${finalImgTag(m,'vm-final-banner-img','display:block;width:100%;height:100%;object-fit:cover;object-position:center;')}</span><span class="vm-final-feature-body"><span class="vm-final-feature-kicker">${m.kicker}</span><strong>${esc(m.title)}</strong><span class="vm-final-feature-deck">${esc(m.deck)} <b>${m.cta}</b></span></span>`;
+       }
      }
-     // 2. Editorial cards injected by v3.js (.vm-final-article-card) across Home / Category / Explore / Search
+
+     // 2. Homepage center hero ("BÀI VIẾT NỔI BẬT" / .lead-story)
+     if(page==='home' && !isSkeleton){
+       const lead=main.querySelector('.spotlight-grid .lead-story');
+       if(lead){
+         const alreadyFinal=lead.dataset.vmFinalLead==='1';
+         if(!alreadyFinal){
+           // Save displaced lead story so we can move it cleanly into "TIN MỚI NHẤT"
+           const origAnchor=lead.querySelector('h2 a')||lead.querySelector('a.lead-cover')||lead.querySelector('a[href]');
+           const origHref=origAnchor?origAnchor.getAttribute('href'):'';
+           const origTitle=(lead.querySelector('h2 a, h2')?.textContent||'').trim();
+           const origCat=(lead.querySelector('.category-label, .small-category')?.textContent||'').trim();
+           const metaRaw=(lead.querySelector('.lead-byline, .story-meta, small')?.textContent||'').trim();
+           const dateMatch=metaRaw.match(/\d{1,2}\/\d{1,2}\/\d{4}/);
+           const origDate=dateMatch?dateMatch[0]:metaRaw;
+
+           if(origHref && origTitle && !/final-article/i.test(origHref)){
+             const latestPanel=main.querySelector('.spotlight-grid .latest-panel');
+             if(latestPanel){
+               const dupFinalLink=latestPanel.querySelector('.latest-story a[href*="final-article"]');
+               const dupItem=dupFinalLink?dupFinalLink.closest('.latest-story'):null;
+               const alreadyInLatest=Array.from(latestPanel.querySelectorAll('.latest-story a[href]')).some(a=>a.getAttribute('href')===origHref);
+               if(dupItem && !alreadyInLatest){
+                 const contentDiv=dupItem.querySelector('div');
+                 if(contentDiv){
+                   contentDiv.innerHTML=`${origCat?`<span class="vm-final-latest-label">${esc(origCat)}</span>`:''}<h3><a href="${esc(origHref)}">${esc(origTitle)}</a></h3>${origDate?`<div class="story-meta"><span>${esc(origDate)}</span></div>`:''}`;
+                 }
+               }
+             }
+           }
+           lead.dataset.vmFinalLead='1';
+           lead.classList.add('vm-final-lead-story');
+         }
+         if(lead.dataset.vmFinalLang!==m.lang){
+           lead.dataset.vmFinalLang=m.lang;
+           lead.innerHTML=`<a class="lead-cover" href="./final-article/" aria-label="${esc(m.title)}"><div class="photo-frame lead-photo">${finalImgTag(m,'vm-final-lead-img','display:block;width:100%;height:100%;object-fit:cover;object-position:center;',true)}<span class="photo-shine" aria-hidden="true"></span></div><span class="lead-marker">${m.leadBadge}</span></a><div class="lead-info"><a class="category-label" href="./chuyen-muc.html?muc=van-hoa">${m.cardLabel}</a><h2><a href="./final-article/">${esc(m.title)}</a></h2><p>${esc(m.deck)}</p><div class="lead-byline"><span><strong>VietMuse Editorial Team</strong> · 17/12/2026</span></div></div>`;
+         }
+       }
+     }
+
+     // 3. Culture category page (chuyen-muc.html?muc=van-hoa): ensure The Color Thief card is always shown first
+     const curMuc=(new URLSearchParams(location.search).get('muc')||'').toLowerCase();
+     if(page==='category' && curMuc==='van-hoa' && !isSkeleton){
+       const existingInCat=main.querySelector('.community-grid a[href*="final-article"], .archive-grid a[href*="final-article"], .archive-lead a[href*="final-article"]');
+       if(!existingInCat){
+         let grid=main.querySelector('.community-grid')||main.querySelector('.archive-grid');
+         if(!grid){
+           const host=main.querySelector('.v3, .inner-page, .shell')||main;
+           const emptyEl=host.querySelector('.empty-copy, .empty-state');
+           grid=document.createElement('div');
+           grid.className='community-grid';
+           if(emptyEl && emptyEl.parentNode){
+             emptyEl.parentNode.replaceChild(grid,emptyEl);
+           }else{
+             host.appendChild(grid);
+           }
+         }
+         const card=document.createElement('article');
+         card.className='community-card vm-final-article-card';
+         card.dataset.vmInjectedCat='1';
+         card.innerHTML=`<a class="community-thumb vm-final-article-thumb" href="./final-article/" aria-label="${esc(m.title)}">${finalImgTag(m,'vm-final-tct-img','display:block;width:100%;height:100%;aspect-ratio:16/9;object-fit:cover;object-position:center;')}</a><div><span class="small-category">${m.cardLabel}</span><h3><a href="./final-article/">${esc(m.title)}</a></h3><p>${esc(m.deck)}</p><small>VietMuse Editorial Team · 17/12/2026</small></div>`;
+         grid.insertBefore(card,grid.firstChild);
+
+         // Update visible story count label once so it includes The Color Thief
+         const countEl=main.querySelector('.vm-sort-help, .archive-count');
+         if(countEl && countEl.dataset.vmCounted!=='1'){
+           const numMatch=(countEl.textContent||'').match(/\d+/);
+           if(numMatch){
+             const nextCount=Number(numMatch[0])+1;
+             countEl.textContent=countEl.textContent.replace(/\d+/,String(nextCount));
+             countEl.dataset.vmCounted='1';
+           }
+         }
+       }
+     }
+
+     // 4. Editorial cards (.vm-final-article-card) across Home / Category / Explore / Search
      main.querySelectorAll('.vm-final-article-card').forEach(card=>{
        const thumb=card.querySelector('.vm-final-article-thumb')||card.querySelector('.community-thumb');
        if(thumb){
@@ -152,9 +239,10 @@ function init(){
        const p=card.querySelector('p');
        if(p && p.textContent!==m.deck)p.textContent=m.deck;
      });
-     // 3. Any other links to final-article/ still carrying the old "Beyond the Colour" text (e.g., Latest Headlines / Most Read)
+
+     // 5. Any other links to final-article/ still carrying the old "Beyond the Colour" text
      main.querySelectorAll('a[href*="final-article"]').forEach(link=>{
-       if(link.id==='vm-final-feature-entry' || link.closest('.vm-final-article-card'))return;
+       if(link.id==='vm-final-feature-entry' || link.closest('.vm-final-article-card') || link.closest('.vm-final-lead-story'))return;
        if(/beyond the colou?r/i.test(link.textContent||'')){
          const target=link.querySelector('strong')||link.querySelector('span:not(.vm-final-latest-label)')||link;
          if(target.textContent!==m.title)target.textContent=m.title;
@@ -172,6 +260,9 @@ function init(){
    });
    observer.observe(main,{childList:true,subtree:true});
  }
+ document.addEventListener('click',ev=>{
+   if(ev.target.closest('[data-vm-lang]'))setTimeout(syncFinalArticle,80);
+ });
  const cmsPage=['home','category','search','explore'].includes(page);
  main.innerHTML=cmsPage?cmsLoading(page):({home,category:categoryPage,article:articlePage,search:searchPage,saved:savedPage,about:aboutPage,submit:()=>'',account:()=>'',moderation:()=>'',newsroom:()=>'',explore:()=>'',podcast:()=>'',reader:()=>''}[page]||home)();
  if(page==='home')document.title=`Home | ${S.name}`;
