@@ -1283,17 +1283,118 @@
   });
 
   /* --------------------------------------------------------------------------
-     9. READER POLL (allows changing vote, live % bar)
+     9. READER POLL (Live Supabase community votes + graceful local fallback)
      -------------------------------------------------------------------------- */
-  const pollKey = 'vietmuse-final-article-poll-v2';
+  const POLL_SLUG = 'the-color-thief-first-dye';
+  const POLL_STATE_KEY = 'vietmuse-final-article-poll-v3';
+  const POLL_VOTER_KEY = 'vietmuse-final-article-voter-v1';
+
   let pollState = { votes: [0, 0, 0, 0], choice: null };
+  let pollMode = 'loading'; // 'loading' | 'live' | 'local'
+  let pollSaving = false;
+
   try {
-    const saved = JSON.parse(localStorage.getItem(pollKey) || 'null');
-    if (saved && Array.isArray(saved.votes) && saved.votes.length === 4) pollState = saved;
+    const saved = JSON.parse(localStorage.getItem(POLL_STATE_KEY) || 'null');
+    if (saved && Array.isArray(saved.votes) && saved.votes.length === 4) {
+      pollState = {
+        votes: saved.votes.map(n => Math.max(0, Number(n) || 0)),
+        choice: typeof saved.choice === 'number' ? saved.choice : null
+      };
+    }
   } catch {}
+
+  function getPollVoterKey() {
+    try {
+      let existing = localStorage.getItem(POLL_VOTER_KEY);
+      if (existing && existing.length >= 8) return existing;
+      const fresh = 'vm-' + (
+        window.crypto?.randomUUID
+          ? window.crypto.randomUUID()
+          : (Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12))
+      );
+      localStorage.setItem(POLL_VOTER_KEY, fresh);
+      return fresh;
+    } catch {
+      return 'vm-session-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+    }
+  }
+
+  function detectSupabaseCredentials() {
+    const isUrl = v => typeof v === 'string' && /^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(v.trim());
+    const isKey = v => typeof v === 'string' && /^(eyJ|sb_publishable_)/i.test(v.trim()) && v.trim().length > 20;
+    const pickFromObj = obj => {
+      if (!obj || typeof obj !== 'object') return null;
+      let url = null, key = null;
+      for (const val of Object.values(obj)) {
+        if (!url && isUrl(val)) url = val.trim().replace(/\/+$/, '');
+        else if (!key && isKey(val)) key = val.trim();
+      }
+      return url && key ? { url, key } : null;
+    };
+
+    if (isUrl(window.SUPABASE_URL) && isKey(window.SUPABASE_ANON_KEY || window.SUPABASE_KEY)) {
+      return {
+        url: window.SUPABASE_URL.trim().replace(/\/+$/, ''),
+        key: (window.SUPABASE_ANON_KEY || window.SUPABASE_KEY).trim()
+      };
+    }
+
+    const candidates = [
+      window.VIETMUSE_CONFIG,
+      window.COMMUNITY_CONFIG,
+      window.MOC_CONFIG,
+      window.SUPABASE_CONFIG,
+      window.CONFIG,
+      window.SITE_CONFIG,
+      window.SITE
+    ];
+    for (const c of candidates) {
+      const found = pickFromObj(c);
+      if (found) return found;
+    }
+
+    for (const k of Object.keys(window)) {
+      if (!/config|supabase|vietmuse|moc|community/i.test(k)) continue;
+      try {
+        const found = pickFromObj(window[k]);
+        if (found) return found;
+      } catch {}
+    }
+    return null;
+  }
+
+  let pollSupabase = null;
+  function getPollSupabase() {
+    if (pollSupabase) return pollSupabase;
+    if (!window.supabase?.createClient) return null;
+    const creds = detectSupabaseCredentials();
+    if (!creds) return null;
+    try {
+      pollSupabase = window.supabase.createClient(creds.url, creds.key, {
+        auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
+      });
+      return pollSupabase;
+    } catch {
+      return null;
+    }
+  }
+
+  function applyCountsRows(rows) {
+    const next = [0, 0, 0, 0];
+    if (Array.isArray(rows)) {
+      for (const r of rows) {
+        const idx = Number(r.option_index);
+        if (idx >= 0 && idx < 4) next[idx] = Math.max(0, Number(r.vote_count) || 0);
+      }
+    }
+    pollState.votes = next;
+    try { localStorage.setItem(POLL_STATE_KEY, JSON.stringify(pollState)); } catch {}
+  }
 
   function renderPoll() {
     const total = pollState.votes.reduce((a, b) => a + b, 0);
+    const widget = $('#reader-poll');
+    if (widget) widget.classList.toggle('is-saving', pollSaving);
     $$('.poll-option').forEach((btn, i) => {
       const count = pollState.votes[i];
       const pct = total ? Math.round((count / total) * 100) : 0;
@@ -1303,25 +1404,101 @@
       const bEl = btn.querySelector('b');
       if (bEl.dataset[lang]) bEl.textContent = bEl.dataset[lang];
       btn.classList.toggle('selected', pollState.choice === i);
+      btn.title = total ? `${count} (${pct}%)` : '';
     });
-    $('#poll-foot').textContent = tx(
-      `${total} lượt chọn · Bản xem trước lưu trên trình duyệt này.`,
-      `${total} votes · Preview data is stored in this browser only.`
-    );
+
+    const foot = $('#poll-foot');
+    if (!foot) return;
+    if (pollSaving) {
+      foot.textContent = tx('Đang lưu lựa chọn của bạn…', 'Saving your vote…');
+    } else if (pollMode === 'live') {
+      foot.textContent = tx(
+        `${total} lượt bình chọn · Cập nhật trực tiếp từ cộng đồng độc giả VietMuse.`,
+        `${total} ${total === 1 ? 'vote' : 'votes'} · Live results shared across VietMuse readers.`
+      );
+    } else if (pollMode === 'loading') {
+      foot.textContent = tx('Đang tải kết quả bình chọn từ cộng đồng…', 'Loading live community poll results…');
+    } else {
+      foot.textContent = tx(
+        `${total} lượt chọn · Chưa kết nối được máy chủ bình chọn, tạm lưu trên trình duyệt này.`,
+        `${total} ${total === 1 ? 'vote' : 'votes'} · Poll server unavailable; saved on this browser.`
+      );
+    }
   }
+
+  async function loadLivePollCounts() {
+    const sb = getPollSupabase();
+    if (!sb) {
+      pollMode = 'local';
+      renderPoll();
+      return;
+    }
+    try {
+      const { data, error } = await sb.rpc('get_final_article_poll_counts', {
+        p_poll_slug: POLL_SLUG
+      });
+      if (error) throw error;
+      applyCountsRows(data);
+      pollMode = 'live';
+    } catch (err) {
+      console.warn('[VietMuse Final Poll] Falling back to local mode:', err?.message || err);
+      pollMode = 'local';
+    }
+    renderPoll();
+  }
+
   $$('.poll-option').forEach(btn => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', async () => {
+      if (pollSaving) return;
       const idx = Number(btn.dataset.vote);
       if (pollState.choice === idx) return;
+
+      const prevChoice = pollState.choice;
+      const prevVotes = [...pollState.votes];
+
+      // Optimistic local update
       if (pollState.choice !== null && pollState.votes[pollState.choice] > 0) {
         pollState.votes[pollState.choice]--;
       }
       pollState.choice = idx;
       pollState.votes[idx]++;
-      try { localStorage.setItem(pollKey, JSON.stringify(pollState)); } catch {}
+      try { localStorage.setItem(POLL_STATE_KEY, JSON.stringify(pollState)); } catch {}
+
+      const sb = getPollSupabase();
+      if (!sb) {
+        pollMode = 'local';
+        renderPoll();
+        return;
+      }
+
+      pollSaving = true;
       renderPoll();
+      try {
+        const { data, error } = await sb.rpc('cast_final_article_poll_vote', {
+          p_poll_slug: POLL_SLUG,
+          p_voter_key: getPollVoterKey(),
+          p_option_index: idx
+        });
+        if (error) throw error;
+        applyCountsRows(data);
+        pollMode = 'live';
+      } catch (err) {
+        console.warn('[VietMuse Final Poll] Save failed, keeping local vote:', err?.message || err);
+        // Keep optimistic local vote if server RPC isn't set up yet
+        if (pollMode === 'live') {
+          pollState.choice = prevChoice;
+          pollState.votes = prevVotes;
+        }
+        pollMode = 'local';
+      } finally {
+        pollSaving = false;
+        try { localStorage.setItem(POLL_STATE_KEY, JSON.stringify(pollState)); } catch {}
+        renderPoll();
+      }
     });
   });
+
+  loadLivePollCounts();
 
   /* --------------------------------------------------------------------------
      10. READING PROGRESS & LANGUAGE SWITCH INIT
