@@ -1000,3 +1000,21 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
     aspect-ratio:4/5;
   }
 }
+/* V15 — Move mini-game to the very bottom of the article */
+.vm-final-article .interview-minh .minh-closing{
+  padding:28px 0 8px;
+}
+.vm-final-article .dye-game-band{
+  padding:74px 0 88px;
+  background:#261f1d;
+  color:#f5ece4;
+  border-top:1px solid rgba(255,244,234,.1);
+}
+.vm-final-article .dye-game .fa-eyebrow{
+  color:#dfb089;
+}
+@media(max-width:640px){
+  .vm-final-article .dye-game-band{
+    padding:48px 0 60px;
+  }
+}
