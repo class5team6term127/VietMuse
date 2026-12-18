@@ -111,9 +111,12 @@ function init(){
      kicker:isVi?'BÀI ĐẶC BIỆT · 17/12/2026':'SPECIAL FEATURE · 17/12/2026',
      cardLabel:isVi?'VĂN HÓA · BÀI ĐẶC BIỆT · VI / EN':'CULTURE · SPECIAL REPORT · VI / EN',
      cta:isVi?'Đọc bài tương tác ↗':'Read the interactive story ↗',
-     img:'./assets/images/final-article/the-color-thief-cover-white.png?v=20261217-v5'
+     img:'https://lh3.googleusercontent.com/d/1Y4nCNedBUciuVnBeYd1eoVEu77_UP3tF=w1200',
+     imgFallback:'https://drive.google.com/thumbnail?id=1Y4nCNedBUciuVnBeYd1eoVEu77_UP3tF&sz=w1200',
+     imgLocal:'./assets/images/final-article/the-color-thief-cover-white.png'
    };
  };
+ const finalImgTag=(m,cls,styleAttr)=>`<img class="${cls}" src="${m.img}" alt="Colorist tại The Color Thief" loading="lazy" decoding="async" referrerpolicy="no-referrer" style="${styleAttr}" onerror="if(!this.dataset.step){this.dataset.step='1';this.src='${m.imgFallback}';}else if(this.dataset.step==='1'){this.dataset.step='2';this.src='${m.imgLocal}';}">`;
  let syncingFinal=false;
  const syncFinalArticle=()=>{
    if(syncingFinal)return;
@@ -127,18 +130,18 @@ function init(){
        feature.className='vm-final-feature';
        feature.href='./final-article/';
        feature.setAttribute('aria-label',m.title);
-       feature.innerHTML=`<span class="vm-final-feature-thumb"><img src="${m.img}" alt="The Color Thief" loading="lazy"></span><span class="vm-final-feature-body"><span class="vm-final-feature-kicker">${m.kicker}</span><strong>${esc(m.title)}</strong><span class="vm-final-feature-deck">${esc(m.deck)} <b>${m.cta}</b></span></span>`;
+       feature.innerHTML=`<span class="vm-final-feature-thumb">${finalImgTag(m,'vm-final-banner-img','display:block;width:100%;height:100%;object-fit:cover;object-position:center;')}</span><span class="vm-final-feature-body"><span class="vm-final-feature-kicker">${m.kicker}</span><strong>${esc(m.title)}</strong><span class="vm-final-feature-deck">${esc(m.deck)} <b>${m.cta}</b></span></span>`;
        main.insertBefore(feature,main.firstChild);
      }
      // 2. Editorial cards injected by v3.js (.vm-final-article-card) across Home / Category / Explore / Search
      main.querySelectorAll('.vm-final-article-card').forEach(card=>{
        const thumb=card.querySelector('.vm-final-article-thumb')||card.querySelector('.community-thumb');
        if(thumb){
-         thumb.style.cssText='flex:0 0 auto;display:block;width:100%;height:auto;min-height:0;aspect-ratio:16/9;margin:0 0 12px;padding:0;overflow:hidden;border-radius:6px;background:#ffffff;border:1px solid #e4d8ca;';
+         thumb.style.cssText='flex:0 0 auto;display:block;width:100%;height:auto;min-height:0;aspect-ratio:16/9;margin:0 0 12px;padding:0;overflow:hidden;border-radius:6px;background:#e8ddcd;';
          let pic=thumb.querySelector('img.vm-final-tct-img');
          if(!pic){
-           thumb.innerHTML=`<img class="vm-final-tct-img" src="${m.img}" alt="The Color Thief" loading="lazy" style="display:block;width:100%;height:100%;aspect-ratio:16/9;object-fit:contain;background:#ffffff;">`;
-         }else if(pic.getAttribute('src')!==m.img){
+           thumb.innerHTML=finalImgTag(m,'vm-final-tct-img','display:block;width:100%;height:100%;aspect-ratio:16/9;object-fit:cover;object-position:center;');
+         }else if(pic.getAttribute('src')!==m.img && !pic.dataset.step){
            pic.setAttribute('src',m.img);
          }
        }
