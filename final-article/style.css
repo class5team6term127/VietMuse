@@ -1121,3 +1121,149 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
   html{scroll-behavior:auto}
   *,*:before,*:after{transition:none!important;animation:none!important}
 }
+/* ==========================================================================
+   V23 — Full-Screen Edge-to-Edge Layout (Remove boxed 1160px frame margins)
+   ========================================================================== */
+.vm-final-article{
+  width:100%;
+  overflow-x:clip;
+}
+.vm-final-article .ed-wrap{
+  width:100%;
+  max-width:none;
+  margin:0;
+}
+
+/* Full-bleed cover with comfortable side breathing room */
+.vm-final-article .ed-cover-inner{
+  padding:20px clamp(18px,3.6vw,52px) 24px;
+}
+
+/* Remove outer margins, card shadows, side borders & rounded corners */
+.vm-final-article .ed-band,
+.vm-final-article .ed-band-dark,
+.vm-final-article .ed-band-light,
+.vm-final-article .ed-band-tight,
+.vm-final-article .ed-band-game{
+  padding:0;
+}
+.vm-final-article .ed-frame,
+.vm-final-article .ed-frame-dark,
+.vm-final-article .ed-frame-light{
+  width:100%;
+  border-radius:0;
+  border-left:0;
+  border-right:0;
+  box-shadow:none;
+}
+.vm-final-article .ed-frame-dark{
+  border-top:0;
+  border-bottom:1px solid var(--fa-dark-line);
+}
+.vm-final-article .ed-frame-light{
+  border-top:0;
+  border-bottom:1px solid var(--fa-line);
+}
+
+/* Full-bleed header & footer bars */
+.vm-final-article .ed-bar{
+  grid-template-columns:64px 1fr auto;
+  min-height:46px;
+}
+.vm-final-article .ed-bar-title{
+  padding:10px clamp(16px,2.4vw,32px);
+}
+.vm-final-article .ed-bar-tag{
+  padding:10px clamp(18px,2.8vw,36px);
+}
+.vm-final-article .ed-footbar{
+  padding:12px clamp(18px,3.6vw,52px);
+}
+
+/* Proportional edge padding for text columns on wide full-screen displays */
+.vm-final-article .ed-copy-cell,
+.vm-final-article .ed-theory-text,
+.vm-final-article .ed-minh-copy,
+.vm-final-article .ed-culture-copy{
+  padding:clamp(22px,2.8vw,40px) clamp(20px,3.6vw,52px);
+}
+.vm-final-article .ed-ngan-title-cell,
+.vm-final-article .ed-ngan-quote-cell{
+  padding:clamp(18px,2.4vw,32px) clamp(20px,3.2vw,44px);
+}
+.vm-final-article .ed-ngan-portrait figcaption,
+.vm-final-article .ed-culture-photo figcaption{
+  padding:12px clamp(16px,2.6vw,32px);
+}
+.vm-final-article .ed-palette-block,
+.vm-final-article .ed-video-wrap,
+.vm-final-article .ed-more-pad,
+.vm-final-article .ed-poll-pad,
+.vm-final-article .dye-game{
+  padding:clamp(22px,2.8vw,38px) clamp(20px,3.6vw,52px);
+}
+
+/* Keep wide full-screen media well-proportioned so nothing stretches too tall */
+.vm-final-article .ed-tile-cinema{
+  aspect-ratio:16/7.4;
+  max-height:600px;
+}
+.vm-final-article .final-video-figure{
+  width:min(100%,136vh);
+  margin-inline:auto;
+}
+.vm-final-article .ed-video-head{
+  width:min(100%,136vh);
+  margin-inline:auto;
+}
+.vm-final-article .ed-palette-copy,
+.vm-final-article .ed-ngan-outro{
+  max-width:1040px;
+}
+.vm-final-article .ed-culture-copy>p,
+.vm-final-article .ed-copy-cell .ed-lead-p,
+.vm-final-article .ed-copy-cell .ed-body-p,
+.vm-final-article .ed-minh-copy .ed-lead-p,
+.vm-final-article .ed-minh-copy .ed-body-p{
+  max-width:68ch;
+}
+.vm-final-article .dye-game .game-workspace{
+  gap:clamp(20px,3vw,42px);
+}
+.vm-final-article .hair-paint-stage{
+  max-height:540px;
+}
+
+@media(max-width:640px){
+  .vm-final-article .ed-cover-inner{
+    padding:14px 16px 18px;
+  }
+  .vm-final-article .ed-bar{
+    grid-template-columns:44px 1fr auto;
+    min-height:40px;
+  }
+  .vm-final-article .ed-copy-cell,
+  .vm-final-article .ed-theory-text,
+  .vm-final-article .ed-minh-copy,
+  .vm-final-article .ed-culture-copy,
+  .vm-final-article .ed-ngan-title-cell,
+  .vm-final-article .ed-ngan-quote-cell,
+  .vm-final-article .ed-palette-block,
+  .vm-final-article .ed-video-wrap,
+  .vm-final-article .ed-more-pad,
+  .vm-final-article .ed-poll-pad,
+  .vm-final-article .dye-game{
+    padding:16px;
+  }
+  .vm-final-article .ed-footbar{
+    padding:10px 16px;
+  }
+  .vm-final-article .ed-tile-cinema{
+    aspect-ratio:16/10;
+    max-height:none;
+  }
+  .vm-final-article .final-video-figure,
+  .vm-final-article .ed-video-head{
+    width:100%;
+  }
+}
