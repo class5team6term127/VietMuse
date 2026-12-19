@@ -1267,3 +1267,378 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
     width:100%;
   }
 }
+/* ==========================================================================
+   V24 — Brighter "THE COLOR THIEF" Cover Banner, Larger Typography Site-Wide,
+         Tight Square/Landscape Photo Crops & Zero Whitespace Gaps
+   ========================================================================== */
+
+/* 1. COVER BANNER — Show colorful "THE COLOR THIEF" signboard clearly */
+.vm-final-article .ed-cover{
+  min-height:clamp(310px,36vw,430px);
+  display:flex;
+  align-items:stretch;
+}
+.vm-final-article .ed-cover-img{
+  object-position:center 48%;
+  opacity:.88;
+  filter:contrast(1.05) saturate(1.16) brightness(1.02);
+}
+.vm-final-article .ed-cover-scrim{
+  background:
+    radial-gradient(ellipse at 50% 45%,rgba(14,10,12,.34) 0%,rgba(12,9,11,.58) 88%),
+    linear-gradient(180deg,rgba(12,9,11,.56) 0%,rgba(12,9,11,.24) 36%,rgba(12,9,11,.74) 100%);
+}
+.vm-final-article .ed-cover-inner{
+  justify-content:space-between;
+  padding:18px clamp(18px,3.6vw,52px) 20px;
+  gap:16px;
+}
+.vm-final-article .ed-cover-top{
+  font-size:12px;
+  color:#f5e8dc;
+}
+.vm-final-article .ed-mark-display{
+  font:900 clamp(36px,6.4vw,84px)/.94 var(--fa-display);
+  letter-spacing:.04em;
+  color:rgba(255,248,242,.26);
+  -webkit-text-stroke:1.2px rgba(255,248,242,.56);
+}
+.vm-final-article .ed-mark-script{
+  font:700 clamp(32px,5.2vw,66px)/1 var(--fa-script);
+}
+.vm-final-article .ed-cover-center{
+  max-width:980px;
+}
+.vm-final-article .ed-cover-center h1{
+  font:800 clamp(28px,3.6vw,46px)/1.22 var(--serif);
+  margin:6px 0 12px;
+  text-shadow:0 3px 22px rgba(0,0,0,.78),0 1px 6px rgba(0,0,0,.85);
+}
+.vm-final-article .ed-cover-dek{
+  font:500 clamp(16px,1.45vw,19.5px)/1.65 var(--serif);
+  color:#fff6ee;
+  max-width:820px;
+  text-shadow:0 2px 14px rgba(0,0,0,.82);
+}
+.vm-final-article .ed-cover-foot{
+  font-size:13.5px;
+  color:#f3e5d9;
+}
+.vm-final-article .ed-cover-tip{
+  font-size:12.5px;
+  padding:5px 12px;
+  background:rgba(16,12,11,.46);
+  backdrop-filter:blur(4px);
+}
+
+/* 2. GLOBAL TYPOGRAPHY SCALE-UP (Larger, super-comfortable reading everywhere) */
+.vm-final-article .ed-bar{
+  min-height:50px;
+}
+.vm-final-article .ed-num{
+  font-size:20px;
+}
+.vm-final-article .ed-bar-title{
+  font-size:12px;
+  letter-spacing:.13em;
+}
+.vm-final-article .ed-bar-tag{
+  font-size:13.5px;
+}
+.vm-final-article .ed-footbar{
+  font-size:13px;
+  padding:13px clamp(18px,3.6vw,52px);
+}
+.vm-final-article .ed-foot-label{
+  font-size:12.5px;
+}
+.vm-final-article .ed-foot-items b{
+  width:21px;height:21px;font-size:11.5px;
+}
+.vm-final-article .fa-eyebrow{
+  font-size:11.5px;
+  letter-spacing:.14em;
+}
+.vm-final-article .ed-title-pair h2,
+.vm-final-article .ed-title-pair h3{
+  font:800 clamp(28px,3.2vw,42px)/1.14 var(--fa-display);
+}
+.vm-final-article .ed-script-accent{
+  font:700 clamp(26px,2.8vw,36px)/1 var(--fa-script);
+}
+.vm-final-article .ed-lead-p{
+  font:500 clamp(18px,1.4vw,21px)/1.68 var(--serif);
+  margin:0 0 14px;
+}
+.vm-final-article .ed-body-p{
+  font:400 clamp(16.5px,1.2vw,18.5px)/1.76 var(--sans);
+  margin:0 0 14px;
+}
+.vm-final-article .ed-ref,
+.vm-final-article .ed-quote-by{
+  font-size:11px;
+  letter-spacing:.13em;
+}
+.vm-final-article .ed-chip{
+  font-size:10px;
+  padding:4px 9px;
+}
+
+/* Remove narrow 68ch cap so larger copy fills its column cleanly without empty right space */
+.vm-final-article .ed-culture-copy>p,
+.vm-final-article .ed-copy-cell .ed-lead-p,
+.vm-final-article .ed-copy-cell .ed-body-p,
+.vm-final-article .ed-minh-copy .ed-lead-p,
+.vm-final-article .ed-minh-copy .ed-body-p{
+  max-width:none;
+}
+
+/* Technical dropbox larger text */
+.vm-final-article .tech-dropbox{padding:14px 18px}
+.vm-final-article .tech-dropbox-dark .fa-eyebrow{font-size:10.5px}
+.vm-final-article .tech-dropbox-title strong{font-size:clamp(16px,1.3vw,18.5px)}
+.vm-final-article .tech-item h3{font-size:15.5px}
+.vm-final-article .tech-item p{font-size:14.5px;line-height:1.7}
+.vm-final-article .tech-note{font-size:13px}
+
+/* Spread 02 (Ngan) larger text */
+.vm-final-article .ed-ngan-title-cell h2{font:800 clamp(30px,3.5vw,46px)/1.08 var(--fa-display)}
+.vm-final-article .ed-ngan-title-cell p{font:400 clamp(16.5px,1.25vw,18.5px)/1.74 var(--serif)}
+.vm-final-article .ed-ngan-quote-cell blockquote{font:700 clamp(19.5px,2vw,25px)/1.5 var(--serif)}
+.vm-final-article .ed-sub-head h3{font:800 clamp(24px,2.6vw,33px)/1.2 var(--fa-display)}
+.vm-final-article .ed-theory-text>p,
+.vm-final-article .ed-palette-copy p,
+.vm-final-article .ed-culture-copy>p{
+  font:400 clamp(16.5px,1.25vw,18.5px)/1.78 var(--serif);
+}
+.vm-final-article .ed-inline-quote{font:600 clamp(17.5px,1.4vw,20px)/1.68 var(--serif)}
+.vm-final-article .ed-safety-box h4{font-size:21px}
+.vm-final-article .ed-safety-box p{font-size:clamp(15.5px,1.15vw,17.5px);line-height:1.72}
+.vm-final-article .ed-safety-pills span{font-size:13px;padding:9px 11px}
+.vm-final-article .ed-safety-pills b{font-size:14px}
+.vm-final-article .ed-ngan-outro p{font-size:clamp(16px,1.2vw,18px)}
+.vm-final-article .ed-ngan-outro .ed-outro-sub{font-size:clamp(15px,1.15vw,17px)}
+.vm-final-article .ed-ngan-outro blockquote{font:700 clamp(20px,2.2vw,27px)/1.44 var(--serif)}
+.vm-final-article .ed-ngan-portrait figcaption,
+.vm-final-article .ed-palette-photo figcaption,
+.vm-final-article .ed-culture-photo figcaption,
+.vm-final-article .final-video-caption{
+  font-size:13.5px;
+}
+
+/* Spread 03 (Hong Minh) larger text */
+.vm-final-article .ed-dark-quote{font:600 clamp(18.5px,1.75vw,22.5px)/1.56 var(--serif)}
+.vm-final-article .ed-minh-closing-box p{font-size:clamp(15.5px,1.2vw,17.5px)}
+.vm-final-article .ed-minh-closing-box blockquote{font:700 clamp(19px,1.9vw,24px)/1.48 var(--serif)}
+
+/* Spread 04 (Culture + Conclusion + Video) larger text */
+.vm-final-article .ed-conclusion-box p{font:700 clamp(18px,1.7vw,22px)/1.56 var(--serif)}
+.vm-final-article .ed-conclusion-end{font-size:11px}
+.vm-final-article .ed-video-head h2{font:800 clamp(24px,2.6vw,34px)/1.2 var(--fa-display)}
+.vm-final-article .ed-video-head>p{font-size:14.5px;max-width:440px}
+
+/* Spread 05 (Bento + Poll) & Mini-Game larger text */
+.vm-final-article .bento-copy h3{font-size:25px}
+.vm-final-article .bento-culture .bento-body{font-size:clamp(16.5px,1.2vw,18px)}
+.vm-final-article .bento-link{font-size:13px}
+.vm-final-article .bento-trivia h3{font-size:21px}
+.vm-final-article .bento-trivia p{font-size:15px}
+.vm-final-article .bento-trivia small{font-size:10px}
+.vm-final-article .bento-salon summary b{font-size:18.5px}
+.vm-final-article .salon-info-list li{font-size:15px}
+.vm-final-article .poll-copy h2{font:800 clamp(25px,2.7vw,33px)/1.22 var(--fa-display)}
+.vm-final-article .poll-copy p{font-size:15px}
+.vm-final-article .poll-option>span{font-size:12px}
+.vm-final-article .poll-option b{font-size:17px}
+.vm-final-article .poll-pct{font-size:13px}
+.vm-final-article .poll-foot{font-size:13.5px}
+.vm-final-article .game-intro p{font-size:15px}
+.vm-final-article .game-step-label{font-size:12px}
+.vm-final-article .compare-item b{font-size:14px}
+.vm-final-article .dye-tube-name{font-size:11.5px}
+.vm-final-article .bowl-tool-btn,
+.vm-final-article .comb-mix-button,
+.vm-final-article .primary-button,
+.vm-final-article .secondary-button{font-size:11.5px}
+.vm-final-article .game-feedback{font-size:14px}
+.vm-final-article .preview-top{font-size:12px}
+.vm-final-article .preview-footnote{font-size:12px}
+
+/* ==========================================================================
+   3. TIGHT SQUARE / LANDSCAPE PHOTO CROPS — ZERO VERTICAL WHITESPACE GAPS!
+   ========================================================================== */
+
+/* Spread 01: Tight landscape/square 3-photo mosaic matching text height */
+.vm-final-article .ed-split-01{
+  grid-template-columns:1.12fr .88fr;
+  align-items:stretch;
+}
+.vm-final-article .ed-mosaic-3{
+  min-height:0;
+  grid-template-rows:auto auto;
+  align-content:stretch;
+}
+.vm-final-article .ed-mosaic-3 .ed-tile-main{
+  aspect-ratio:16/8.6;
+  max-height:255px;
+}
+.vm-final-article .ed-mosaic-3 .ed-tile:not(.ed-tile-main){
+  aspect-ratio:4/3;
+  max-height:205px;
+}
+
+/* Spread 02 Row 1 (Ngan): Compact square-ish portrait + crisp 16:9 strip */
+.vm-final-article .ed-ngan-grid{
+  grid-template-columns:.72fr 1.28fr;
+  align-items:stretch;
+}
+.vm-final-article .ed-ngan-portrait{
+  justify-content:flex-start;
+}
+.vm-final-article .ed-portrait-box{
+  flex:1 1 auto;
+  min-height:280px;
+  max-height:480px;
+}
+.vm-final-article .ed-ngan-strip{
+  flex:0 0 auto;
+}
+.vm-final-article .ed-ngan-strip .ed-tile{
+  aspect-ratio:16/9;
+  max-height:190px;
+}
+
+/* FIX ẢNH 3 — Spread 02 Row 2 (Colour Theory + Safety):
+   NO vertical bloat! Crop both right photos into tight 16:9 landscape frames
+   and remove margin-top:auto so left & right columns match tightly! */
+.vm-final-article .ed-theory-grid{
+  grid-template-columns:1.08fr .92fr;
+  align-items:center;
+}
+.vm-final-article .ed-theory-text{
+  justify-content:center;
+  gap:14px;
+  height:100%;
+}
+.vm-final-article .ed-safety-box{
+  margin-top:6px;
+}
+.vm-final-article .ed-theory-photos{
+  display:grid;
+  grid-template-rows:auto auto;
+  gap:2px;
+  align-content:stretch;
+  height:100%;
+}
+.vm-final-article .ed-theory-photos .ed-tile{
+  min-height:0;
+  aspect-ratio:16/9.2;
+  max-height:265px;
+}
+
+/* Spread 02 Row 3 (Palette): Compact horizontal swatch banner */
+.vm-final-article .ed-palette-copy,
+.vm-final-article .ed-ngan-outro{
+  max-width:none;
+}
+.vm-final-article .ed-tile-cinema{
+  aspect-ratio:21/8.2;
+  max-height:360px;
+}
+
+/* FIX ẢNH 5 — Spread 03 (Hong Minh):
+   Shrink & crop portrait into a tight square/5:4 focusing on her face + red hair,
+   pair with compact 16:9 diptych below so right column has ZERO blank voids! */
+.vm-final-article .ed-minh-grid{
+  grid-template-columns:.72fr 1.28fr;
+  align-items:stretch;
+}
+.vm-final-article .ed-minh-left{
+  justify-content:stretch;
+}
+.vm-final-article .ed-minh-portrait{
+  flex:0 0 auto;
+}
+.vm-final-article .ed-tile-portrait{
+  height:auto;
+  min-height:0;
+  aspect-ratio:5/4;
+  max-height:360px;
+}
+.vm-final-article .ed-minh-diptych{
+  flex:1 1 auto;
+}
+.vm-final-article .ed-minh-diptych .ed-tile{
+  aspect-ratio:16/10;
+  max-height:190px;
+}
+.vm-final-article .ed-minh-copy{
+  justify-content:center;
+  gap:14px;
+}
+
+/* FIX ẢNH 4 — Spread 04 (Hanoi Culture + Conclusion + Studio Tray Photo):
+   Remove justify-content:space-between void and crop photo to tight 4:3 landscape! */
+.vm-final-article .ed-culture-grid{
+  grid-template-columns:1.18fr .82fr;
+  align-items:stretch;
+}
+.vm-final-article .ed-culture-copy{
+  justify-content:center;
+  gap:18px;
+}
+.vm-final-article .ed-culture-photo{
+  justify-content:center;
+}
+.vm-final-article .ed-tile-studio{
+  flex:1 1 auto;
+  min-height:0;
+  aspect-ratio:4/3;
+  max-height:370px;
+}
+
+/* Responsive fine-tuning for v24 */
+@media(max-width:960px){
+  .vm-final-article .ed-split-01,
+  .vm-final-article .ed-ngan-grid,
+  .vm-final-article .ed-theory-grid,
+  .vm-final-article .ed-minh-grid,
+  .vm-final-article .ed-culture-grid{
+    grid-template-columns:1fr;
+  }
+  .vm-final-article .ed-portrait-box{
+    aspect-ratio:5/4;
+    max-height:380px;
+    min-height:0;
+  }
+  .vm-final-article .ed-tile-portrait{
+    aspect-ratio:5/4;
+    max-height:360px;
+  }
+  .vm-final-article .ed-theory-photos .ed-tile{
+    aspect-ratio:16/9;
+    max-height:300px;
+  }
+  .vm-final-article .ed-tile-studio{
+    aspect-ratio:16/10;
+    max-height:340px;
+  }
+}
+@media(max-width:640px){
+  .vm-final-article .ed-cover{min-height:280px}
+  .vm-final-article .ed-cover-img{object-position:center 46%}
+  .vm-final-article .ed-cover-center h1{font-size:25px}
+  .vm-final-article .ed-cover-dek{font-size:15px}
+  .vm-final-article .ed-mosaic-3 .ed-tile-main,
+  .vm-final-article .ed-mosaic-3 .ed-tile:not(.ed-tile-main),
+  .vm-final-article .ed-ngan-strip .ed-tile,
+  .vm-final-article .ed-theory-photos .ed-tile,
+  .vm-final-article .ed-minh-diptych .ed-tile,
+  .vm-final-article .ed-tile-studio,
+  .vm-final-article .ed-tile-cinema{
+    max-height:none;
+  }
+  .vm-final-article .ed-tile-portrait{aspect-ratio:1/1;max-height:340px}
+  .vm-final-article .ed-portrait-box{aspect-ratio:1/1;max-height:340px}
+  .vm-final-article .ed-tile-cinema{aspect-ratio:16/10}
+}
