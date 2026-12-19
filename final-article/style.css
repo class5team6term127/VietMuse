@@ -1642,3 +1642,255 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
   .vm-final-article .ed-portrait-box{aspect-ratio:1/1;max-height:340px}
   .vm-final-article .ed-tile-cinema{aspect-ratio:16/10}
 }
+/* ==========================================================================
+   V25 — Precision Alignment & 100% Edge-to-Edge Photo Fill Fixes
+         Fixes:
+           1. Hong Minh portrait & diptych fill 100% width & height (no black strip)
+           2. Theory/Safety 2 photos fill 100% width & height (no beige gap)
+           3. Arrow separators replacing A/B/C in footbars
+           4. Exact vertical border alignment between .ed-bar-tag & .ed-stamp-cell
+           5. Ngan portrait & Culture studio photo flush edge-to-edge to bottom line
+   ========================================================================== */
+
+.vm-final-article{
+  --ed-tag-w:184px;
+}
+
+/* FIX ẢNH 4 — Pixel-perfect vertical hairline alignment between top tag & ORIGINAL cell */
+.vm-final-article .ed-bar{
+  grid-template-columns:64px 1fr var(--ed-tag-w);
+}
+.vm-final-article .ed-bar-tag{
+  width:var(--ed-tag-w);
+  min-width:var(--ed-tag-w);
+  justify-content:center;
+  text-align:center;
+  padding:10px 12px;
+  white-space:nowrap;
+}
+.vm-final-article .ed-ngan-head-row{
+  grid-template-columns:1fr var(--ed-tag-w);
+}
+.vm-final-article .ed-stamp-cell{
+  width:var(--ed-tag-w);
+  min-width:var(--ed-tag-w);
+}
+
+/* FIX ẢNH 3 — Clean arrow separators in footbars (no A/B/C boxes) */
+.vm-final-article .ed-foot-items{
+  align-items:center;
+  gap:8px 12px;
+}
+.vm-final-article .ed-foot-items .ed-step-txt{
+  color:#eadad0;
+  font-weight:600;
+}
+.vm-final-article .ed-foot-items .ed-arrow{
+  color:var(--fa-rose);
+  font-weight:800;
+  font-size:15px;
+  line-height:1;
+}
+
+/* GLOBAL ANTI-SHRINK RULE — Every photo tile fills 100% of its grid/flex cell width */
+.vm-final-article .ed-tile,
+.vm-final-article .ed-portrait-box{
+  width:100%;
+  max-width:none;
+}
+
+/* Spread 01 — 3-Photo Mosaic stretches 100% width & 100% height cleanly */
+.vm-final-article .ed-mosaic-3{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  grid-template-rows:1.15fr 1fr;
+  width:100%;
+  height:100%;
+  min-height:360px;
+}
+.vm-final-article .ed-mosaic-3 .ed-tile-main,
+.vm-final-article .ed-mosaic-3 .ed-tile:not(.ed-tile-main){
+  width:100%;
+  height:100%;
+  aspect-ratio:auto;
+  max-height:none;
+}
+
+/* FIX ẢNH 5 — Ms. Ngan Portrait touches exact bottom border flush with right column! */
+.vm-final-article .ed-ngan-grid{
+  grid-template-columns:.74fr 1.26fr;
+  align-items:stretch;
+}
+.vm-final-article .ed-ngan-portrait{
+  position:relative;
+  height:100%;
+  background:#1d1614;
+}
+.vm-final-article .ed-portrait-box{
+  position:relative;
+  width:100%;
+  height:100%;
+  min-height:420px;
+  max-height:none;
+  aspect-ratio:auto;
+  flex:1 1 auto;
+}
+.vm-final-article .ed-ngan-portrait figcaption{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  z-index:3;
+  border-top:0;
+  padding:28px 18px 13px;
+  background:linear-gradient(180deg,rgba(15,10,9,0) 0%,rgba(15,10,9,.78) 60%,rgba(15,10,9,.92) 100%);
+  color:#f4e8de;
+  font-size:13px;
+  text-shadow:0 1px 4px rgba(0,0,0,.6);
+}
+.vm-final-article .ed-ngan-strip{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:2px;
+  width:100%;
+  flex:1 1 auto;
+}
+.vm-final-article .ed-ngan-strip .ed-tile{
+  width:100%;
+  height:clamp(185px,15vw,235px);
+  aspect-ratio:auto;
+  max-height:none;
+}
+
+/* FIX ẢNH 2 — Theory & Safety 2 right photos fill 100% width AND 100% height (ZERO beige void!) */
+.vm-final-article .ed-theory-grid{
+  grid-template-columns:1.08fr .92fr;
+  align-items:stretch;
+}
+.vm-final-article .ed-theory-text{
+  justify-content:center;
+  height:auto;
+}
+.vm-final-article .ed-theory-photos{
+  display:grid;
+  grid-template-columns:1fr;
+  grid-template-rows:1fr 1fr;
+  gap:2px;
+  width:100%;
+  height:100%;
+  background:var(--fa-line);
+}
+.vm-final-article .ed-theory-photos .ed-tile{
+  width:100%;
+  height:100%;
+  min-height:230px;
+  aspect-ratio:auto;
+  max-height:none;
+}
+
+/* Palette wide banner — Always 100% width, crisp horizontal cinema height */
+.vm-final-article .ed-tile-cinema{
+  width:100%;
+  height:clamp(250px,26vw,380px);
+  aspect-ratio:auto;
+  max-height:none;
+}
+
+/* FIX ẢNH 1 — Hong Minh left column: Portrait + 2 bottom photos fill 100% width & height flush! */
+.vm-final-article .ed-minh-grid{
+  grid-template-columns:.78fr 1.22fr;
+  align-items:stretch;
+}
+.vm-final-article .ed-minh-left{
+  display:grid;
+  grid-template-columns:1fr;
+  grid-template-rows:1.55fr 1fr;
+  gap:2px;
+  width:100%;
+  height:100%;
+  background:#090708;
+}
+.vm-final-article .ed-minh-portrait{
+  margin:0;
+  width:100%;
+  height:100%;
+}
+.vm-final-article .ed-tile-portrait{
+  width:100%;
+  height:100%;
+  min-height:300px;
+  aspect-ratio:auto;
+  max-height:none;
+}
+.vm-final-article .ed-minh-diptych{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:2px;
+  width:100%;
+  height:100%;
+}
+.vm-final-article .ed-minh-diptych .ed-tile{
+  width:100%;
+  height:100%;
+  min-height:175px;
+  aspect-ratio:auto;
+  max-height:none;
+}
+
+/* Spread 04 — Studio photo fills 100% height flush to bottom hairline with overlaid caption */
+.vm-final-article .ed-culture-grid{
+  grid-template-columns:1.15fr .85fr;
+  align-items:stretch;
+}
+.vm-final-article .ed-culture-photo{
+  position:relative;
+  height:100%;
+  background:#1c1614;
+}
+.vm-final-article .ed-tile-studio{
+  width:100%;
+  height:100%;
+  min-height:320px;
+  aspect-ratio:auto;
+  max-height:none;
+}
+.vm-final-article .ed-culture-photo figcaption{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  z-index:3;
+  border-top:0;
+  padding:26px 18px 12px;
+  background:linear-gradient(180deg,rgba(15,10,9,0) 0%,rgba(15,10,9,.76) 58%,rgba(15,10,9,.9) 100%);
+  color:#f4e8de;
+  font-size:13px;
+  text-shadow:0 1px 4px rgba(0,0,0,.6);
+}
+
+/* Responsive adjustments so mobile & tablet stay 100% width with clean heights */
+@media(max-width:960px){
+  .vm-final-article{--ed-tag-w:148px}
+  .vm-final-article .ed-mosaic-3{min-height:0;grid-template-rows:230px 180px}
+  .vm-final-article .ed-portrait-box{height:380px;min-height:0}
+  .vm-final-article .ed-ngan-strip .ed-tile{height:200px}
+  .vm-final-article .ed-theory-photos{grid-template-rows:240px 240px;height:auto}
+  .vm-final-article .ed-theory-photos .ed-tile{min-height:0}
+  .vm-final-article .ed-minh-left{grid-template-rows:360px 190px;height:auto}
+  .vm-final-article .ed-tile-portrait,
+  .vm-final-article .ed-minh-diptych .ed-tile{min-height:0}
+  .vm-final-article .ed-tile-studio{height:320px;min-height:0}
+}
+@media(max-width:640px){
+  .vm-final-article{--ed-tag-w:auto}
+  .vm-final-article .ed-bar{grid-template-columns:44px 1fr auto}
+  .vm-final-article .ed-bar-tag{width:auto;min-width:0;padding:6px 10px}
+  .vm-final-article .ed-ngan-head-row{grid-template-columns:1fr}
+  .vm-final-article .ed-mosaic-3{grid-template-rows:200px 150px}
+  .vm-final-article .ed-portrait-box{height:340px}
+  .vm-final-article .ed-ngan-strip .ed-tile{height:150px}
+  .vm-final-article .ed-theory-photos{grid-template-rows:210px 210px}
+  .vm-final-article .ed-tile-cinema{height:210px}
+  .vm-final-article .ed-minh-left{grid-template-rows:320px 155px}
+  .vm-final-article .ed-tile-studio{height:260px}
+}
