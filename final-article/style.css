@@ -1018,3 +1018,172 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
     padding:48px 0 60px;
   }
 }
+/* V18 — Edited badge accent, Big 2-Tier Hero Visual Showcase, Salon-in-Action Galleries */
+.vm-final-article .vm-credit-edited{
+  color:var(--fa-accent);
+}
+
+/* Opening Hero Visual Showcase (Salon Sign + Hair Samples hanging underneath) */
+.vm-final-article .hero-visual-showcase{
+  max-width:1020px;
+  margin:14px auto 22px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+.vm-final-article .hero-sign-figure,
+.vm-final-article .hero-samples-figure{
+  margin:0;
+}
+.vm-final-article .hero-photo-frame{
+  position:relative;
+  width:100%;
+  overflow:hidden;
+  border-radius:8px;
+  border:1px solid var(--fa-line);
+  background:#241c1a;
+  box-shadow:0 16px 38px rgba(28,18,14,.15);
+}
+.vm-final-article .hero-photo-frame:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(180deg,rgba(18,12,10,.34) 0%,transparent 26%);
+}
+.vm-final-article .hero-photo-img{
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:620px;
+  object-fit:cover;
+  object-position:center;
+}
+.vm-final-article .hero-samples-frame .hero-photo-img{
+  max-height:660px;
+}
+.vm-final-article .hero-photo-frame .photo-tag,
+.vm-final-article .salon-strip-frame .photo-tag,
+.vm-final-article .salon-pair-frame .photo-tag{
+  position:absolute;
+  z-index:2;
+  left:14px;
+  top:14px;
+  padding:4px 9px;
+  border-radius:3px;
+  background:rgba(24,18,16,.6);
+  backdrop-filter:blur(4px);
+  color:#f9efe6;
+  font-size:8.5px;
+  font-weight:700;
+  letter-spacing:.16em;
+}
+.vm-final-article .hero-visual-caption{
+  margin:10px 0 0;
+  text-align:center;
+  font:italic 12.5px/1.65 var(--sans);
+  color:var(--fa-muted);
+}
+
+/* Section 01 — 3-Photo Salon in Action Strip ("Who is a Colorist?") */
+.vm-final-article .salon-action-strip{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+  margin-top:40px;
+}
+.vm-final-article .salon-strip-card{margin:0}
+.vm-final-article .salon-strip-frame{
+  position:relative;
+  width:100%;
+  aspect-ratio:4/3;
+  overflow:hidden;
+  border-radius:6px;
+  border:1px solid var(--fa-line);
+  background:#261e1c;
+  box-shadow:0 12px 26px rgba(28,18,14,.12);
+}
+.vm-final-article .salon-strip-frame:after,
+.vm-final-article .salon-pair-frame:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(180deg,rgba(18,12,10,.34) 0%,transparent 28%);
+}
+.vm-final-article .salon-strip-caption,
+.vm-final-article .salon-pair-caption{
+  grid-column:1/-1;
+  margin:4px 0 0;
+  text-align:center;
+  font:italic 12px/1.65 var(--sans);
+  color:var(--fa-muted);
+}
+
+/* Section 02 — 2-Photo Salon in Action Spread */
+.vm-final-article .salon-action-pair{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:20px;
+  margin:0 auto 58px;
+}
+.vm-final-article .salon-pair-card{margin:0}
+.vm-final-article .salon-pair-frame{
+  position:relative;
+  width:100%;
+  aspect-ratio:4/3;
+  overflow:hidden;
+  border-radius:6px;
+  border:1px solid var(--fa-line);
+  background:#261e1c;
+  box-shadow:0 14px 30px rgba(28,18,14,.13);
+}
+
+/* Pigment Section Right Column (2-Photo Stack replacing Mixing Lab) */
+.vm-final-article .pigment-photo-stack{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+.vm-final-article .pigment-photo-card{margin:0}
+.vm-final-article .pigment-photo-frame{
+  aspect-ratio:16/10;
+}
+
+@media(max-width:920px){
+  .vm-final-article .salon-action-strip{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .vm-final-article .salon-action-strip .salon-strip-card:last-of-type{
+    grid-column:1/-1;
+  }
+  .vm-final-article .salon-action-strip .salon-strip-card:last-of-type .salon-strip-frame{
+    aspect-ratio:16/9;
+  }
+}
+@media(max-width:640px){
+  .vm-final-article .hero-visual-showcase{
+    margin:10px auto 18px;
+    gap:10px;
+  }
+  .vm-final-article .hero-photo-img,
+  .vm-final-article .hero-samples-frame .hero-photo-img{
+    max-height:420px;
+  }
+  .vm-final-article .salon-action-strip{
+    grid-template-columns:1fr;
+    gap:12px;
+    margin-top:28px;
+  }
+  .vm-final-article .salon-action-strip .salon-strip-card:last-of-type{
+    grid-column:auto;
+  }
+  .vm-final-article .salon-action-strip .salon-strip-card:last-of-type .salon-strip-frame{
+    aspect-ratio:4/3;
+  }
+  .vm-final-article .salon-action-pair{
+    grid-template-columns:1fr;
+    gap:14px;
+    margin:0 auto 42px;
+  }
+}

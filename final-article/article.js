@@ -2,9 +2,8 @@
    VietMuse Final Article — Beyond the Colour
    Interactive modules:
      1. Bilingual VI/EN synced with VietMuse site preference
-     2. Subtractive Salon Dye Mixing Lab (Canvas + Interactive Comb Stirring)
-     3. 3-Step Hair Dye Mini-Game (Pick Target -> Mix with Comb -> Brush Hair + PNG)
-     4. Scoped ibisPaint-style HSB Article Color Wheel (Ring + SV Square + Auto Contrast)
+     2. 3-Step Hair Dye Mini-Game (Pick Target -> Mix with Comb -> Brush Hair + PNG)
+     3. Scoped ibisPaint-style HSB Article Color Wheel (Ring + SV Square + Auto Contrast)
    ========================================================================== */
 (() => {
   'use strict';
@@ -550,38 +549,6 @@
       autoStir
     };
   }
-
-  /* --------------------------------------------------------------------------
-     5. INTERACTIVE 01 — THE MIXING LAB (No target, free mixing + comb)
-     -------------------------------------------------------------------------- */
-  const labMixer = createDyeBowl({
-    stage: '#lab-bowl-stage',
-    canvas: '#lab-bowl-canvas',
-    comb: '#lab-comb-cursor',
-    hint: '#lab-bowl-hint',
-    mixedPct: '#lab-mixed-pct',
-    tubes: '#lab-tubes',
-    undo: '#lab-undo',
-    half: '#lab-half',
-    clear: '#lab-clear',
-    autoStir: '#lab-auto-stir',
-    onChange(state) {
-      const dot = $('#lab-swatch-dot');
-      const nameEl = $('#lab-shade-name');
-      const hexEl = $('#lab-shade-hex');
-      dot.style.background = state.hex;
-      if (!state.drops) {
-        nameEl.textContent = tx('Bát đang trống', 'Bowl is empty');
-        hexEl.textContent = tx('Chạm tuýp màu bên dưới để bắt đầu', 'Tap a dye tube below to begin');
-        return;
-      }
-      const shade = nearestShadeName(state.rgb);
-      nameEl.textContent = tx(shade.vi, shade.en);
-      hexEl.textContent = state.mixed < 0.45
-        ? `${state.hex} · ${tx('Kéo lược khuấy thêm cho đều màu', 'Stir more with the comb to blend')}`
-        : `${state.hex} · ${state.drops} ${tx('giọt sắc tố', 'pigment drops')}`;
-    }
-  });
 
   /* --------------------------------------------------------------------------
      7. INTERACTIVE 02 — 3-STEP HAIR DYE MINI-GAME
@@ -1586,7 +1553,6 @@
       if (copy[lang][key]) el.textContent = copy[lang][key];
     });
     window.VietMuseDailyQuote?.update?.();
-    labMixer.refreshLang();
     gameMixer.refreshLang();
     updateGameReadout();
     if (!hairHasPaint) $('#game-color-label').textContent = tx('CHƯA NHUỘM', 'NOT DYED YET');
