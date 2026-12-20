@@ -1593,3 +1593,349 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
   .vm-final-article .final-video-figure,
   .vm-final-article .ed-video-head{width:100%}
 }
+/* ==========================================================================
+   V28 — 1. Seamless "THE COLOR THIEF" Display Wordmark (Zero internal stroke lines)
+         2. Bright, Vivid Full-Light Cover Photo + High-Contrast Frosted Title Plaque
+         3. Polaroid Clothesline Hair-Sample Gallery with Wooden Clothespins
+   ========================================================================== */
+
+/* 1 & 2. BRIGHT FULL-LIGHT COVER BANNER + HIGH-CONTRAST EDITORIAL TYPOGRAPHY */
+.vm-final-article .ed-cover{
+  min-height:clamp(370px,42vw,500px);
+  background:#ece6df;
+  border-bottom:1px solid var(--fa-line);
+}
+.vm-final-article .ed-cover-img{
+  opacity:1;
+  object-position:center 40%;
+  filter:brightness(1.08) contrast(1.04) saturate(1.14);
+}
+/* Remove muddy dark veil completely so the salon signboard photo shines bright & clear */
+.vm-final-article .ed-cover-scrim{
+  display:none;
+}
+.vm-final-article .ed-cover-inner{
+  padding:16px clamp(18px,3.6vw,52px) 18px;
+  gap:22px;
+}
+
+/* Top & Bottom bars become crisp floating frosted pills (leaving the bright photo unobstructed) */
+.vm-final-article .ed-cover-top{
+  border-bottom:0;
+  padding-bottom:0;
+}
+.vm-final-article .ed-crumbs,
+.vm-final-article .ed-cover-issue{
+  padding:6px 13px;
+  border-radius:99px;
+  background:rgba(20,15,14,.72);
+  backdrop-filter:blur(8px);
+  border:1px solid rgba(255,248,242,.22);
+  color:#fff8f1;
+  box-shadow:0 4px 14px rgba(0,0,0,.18);
+}
+.vm-final-article .ed-crumbs a{color:#fff8f1}
+.vm-final-article .ed-cover-issue{color:#f6cfa9}
+
+/* Compact frosted dark-espresso glass plaque ONLY behind the center title so text pops effortlessly */
+.vm-final-article .ed-cover-center{
+  max-width:860px;
+  margin:auto;
+  padding:20px clamp(20px,3.2vw,42px) 22px;
+  border-radius:12px;
+  background:rgba(20,14,14,.64);
+  backdrop-filter:blur(10px) saturate(1.15);
+  -webkit-backdrop-filter:blur(10px) saturate(1.15);
+  border:1px solid rgba(255,248,242,.28);
+  box-shadow:0 16px 42px rgba(0,0,0,.28);
+}
+
+/* FIX ẢNH 1 — Remove -webkit-text-stroke completely so Playfair Display letters (especially E)
+   render 100% seamlessly with ZERO internal overlapping vector lines! */
+.vm-final-article .ed-layered-mark{
+  margin-bottom:8px;
+}
+.vm-final-article .ed-mark-display{
+  font:900 clamp(30px,5.4vw,72px)/.96 var(--fa-display);
+  letter-spacing:.06em;
+  color:#f5e1cf;
+  opacity:.34;
+  -webkit-text-stroke:0 transparent;
+  text-shadow:none;
+}
+.vm-final-article .ed-mark-script{
+  font:700 clamp(30px,4.8vw,60px)/1 var(--fa-script);
+  color:#fffaf5;
+  text-shadow:0 3px 16px rgba(0,0,0,.62);
+}
+.vm-final-article .ed-cover-center h1{
+  font:800 clamp(25px,3.2vw,42px)/1.22 var(--serif);
+  color:#ffffff;
+  margin:6px 0 10px;
+  text-shadow:0 2px 12px rgba(0,0,0,.45);
+}
+.vm-final-article .ed-cover-dek{
+  font:400 clamp(15px,1.35vw,18px)/1.65 var(--serif);
+  color:#f8eee6;
+  max-width:740px;
+  text-shadow:0 1px 8px rgba(0,0,0,.4);
+}
+
+.vm-final-article .ed-cover-foot{
+  border-top:0;
+  padding-top:0;
+}
+.vm-final-article .ed-cover-meta,
+.vm-final-article .ed-cover-tip{
+  padding:6px 14px;
+  border-radius:99px;
+  background:rgba(20,15,14,.74);
+  backdrop-filter:blur(8px);
+  border:1px solid rgba(255,248,242,.22);
+  color:#f7ece2;
+  box-shadow:0 4px 14px rgba(0,0,0,.18);
+}
+
+/* ==========================================================================
+   3. POLAROID CLOTHESLINE GALLERY (Curved Rope + Wooden Clothespins + 5 Cards)
+   ========================================================================== */
+.vm-final-article .pl-strip{
+  position:relative;
+  width:100%;
+  background:var(--fa-paper-card);
+  border-bottom:1px solid var(--fa-line);
+  padding:20px 0 34px;
+  overflow:hidden;
+}
+.vm-final-article .pl-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:6px 18px;
+  padding:0 clamp(18px,3.6vw,52px) 6px;
+}
+.vm-final-article .pl-sub{
+  font:italic 13.5px/1.4 var(--serif);
+  color:var(--fa-muted);
+}
+
+.vm-final-article .pl-stage{
+  position:relative;
+  width:100%;
+  padding-top:16px;
+}
+
+/* Curved jute twine string spanning full width */
+.vm-final-article .pl-rope{
+  position:absolute;
+  top:14px;
+  left:0;
+  width:100%;
+  height:78px;
+  z-index:1;
+  pointer-events:none;
+}
+
+/* 5 Polaroids hung evenly along the curved rope */
+.vm-final-article .pl-line{
+  position:relative;
+  z-index:2;
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:clamp(14px,2.2vw,30px);
+  padding:16px clamp(20px,4.2vw,64px) 18px;
+  align-items:start;
+}
+
+.vm-final-article .pl-card{
+  position:relative;
+  margin:0;
+  padding:11px 11px 14px;
+  background:#fffdfb;
+  border:1px solid rgba(40,30,24,.12);
+  border-radius:2px;
+  box-shadow:0 12px 26px rgba(32,22,16,.14),0 2px 6px rgba(32,22,16,.08);
+  transform-origin:top center;
+  transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease;
+}
+
+/* Follow the catenary curve of the twine rope + natural alternating tilt angles */
+.vm-final-article .pl-card-1{transform:translateY(2px) rotate(-4.2deg)}
+.vm-final-article .pl-card-2{transform:translateY(16px) rotate(-1.6deg)}
+.vm-final-article .pl-card-3{transform:translateY(22px) rotate(.8deg)}
+.vm-final-article .pl-card-4{transform:translateY(15px) rotate(2.4deg)}
+.vm-final-article .pl-card-5{transform:translateY(0px) rotate(-3.2deg)}
+
+.vm-final-article .pl-card:hover{
+  transform:translateY(-4px) rotate(0deg) scale(1.035);
+  z-index:5;
+  box-shadow:0 18px 36px rgba(32,22,16,.22),0 4px 10px rgba(32,22,16,.1);
+}
+
+/* Realistic Wooden Clothespin (Kẹp gỗ) gripping top center of each Polaroid */
+.vm-final-article .pl-pin{
+  position:absolute;
+  top:-30px;
+  left:50%;
+  transform:translateX(-50%);
+  width:16px;
+  height:44px;
+  z-index:4;
+  pointer-events:none;
+}
+.vm-final-article .pl-pin-wood{
+  position:absolute;
+  inset:0;
+  border-radius:2px 2px 3px 3px;
+  background:linear-gradient(90deg,#b79066 0%,#d7b58a 38%,#e5c8a2 62%,#aa8156 100%);
+  border:1px solid rgba(92,62,34,.35);
+  box-shadow:2px 4px 7px rgba(0,0,0,.22);
+}
+.vm-final-article .pl-pin-wood:after{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:4px;
+  bottom:12px;
+  width:1px;
+  transform:translateX(-50%);
+  background:rgba(92,62,34,.28);
+}
+.vm-final-article .pl-pin-wire{
+  position:absolute;
+  left:-2px;
+  right:-2px;
+  top:21px;
+  height:6px;
+  border-radius:3px;
+  background:linear-gradient(180deg,#dcdcdc,#7f7f7f 55%,#b8b8b8);
+  border:.5px solid rgba(40,40,40,.45);
+  box-shadow:0 1px 2px rgba(0,0,0,.25);
+}
+
+/* Polaroid square photo window */
+.vm-final-article .pl-photo{
+  position:relative;
+  width:100%;
+  aspect-ratio:1/1;
+  overflow:hidden;
+  background:#1f1a18;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);
+}
+.vm-final-article .pl-img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+/* Handwritten-style Polaroid caption in bottom chin */
+.vm-final-article .pl-cap{
+  margin-top:10px;
+  text-align:center;
+  font:700 clamp(14px,1.25vw,17px)/1.25 var(--fa-script);
+  color:#3c2f2a;
+  letter-spacing:.01em;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+/* Dark HSB theme compatibility for Polaroid strip */
+body[data-theme="dark"] .vm-final-article .pl-card{
+  background:#f5efe8;
+  box-shadow:0 14px 30px rgba(0,0,0,.42);
+}
+
+/* Responsive behavior for Polaroid Clothesline */
+@media(max-width:960px){
+  .vm-final-article .pl-line{
+    display:flex;
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    gap:18px;
+    padding:20px 24px 26px;
+    scroll-snap-type:x proximity;
+    scrollbar-width:thin;
+  }
+  .vm-final-article .pl-card{
+    flex:0 0 210px;
+    scroll-snap-align:center;
+  }
+  .vm-final-article .pl-card-1{transform:translateY(0) rotate(-3deg)}
+  .vm-final-article .pl-card-2{transform:translateY(6px) rotate(1.8deg)}
+  .vm-final-article .pl-card-3{transform:translateY(2px) rotate(-2deg)}
+  .vm-final-article .pl-card-4{transform:translateY(6px) rotate(2.4deg)}
+  .vm-final-article .pl-card-5{transform:translateY(0) rotate(-2.5deg)}
+  .vm-final-article .pl-rope{height:44px;top:18px}
+}
+@media(max-width:640px){
+  .vm-final-article .ed-cover{min-height:330px}
+  .vm-final-article .ed-cover-inner{padding:12px 14px 14px;gap:14px}
+  .vm-final-article .ed-cover-center{padding:15px 16px 16px}
+  .vm-final-article .ed-crumbs,
+  .vm-final-article .ed-cover-issue,
+  .vm-final-article .ed-cover-meta,
+  .vm-final-article .ed-cover-tip{
+    font-size:11px;
+    padding:5px 10px;
+  }
+  .vm-final-article .pl-strip{padding:16px 0 22px}
+  .vm-final-article .pl-head{padding:0 16px 4px}
+  .vm-final-article .pl-card{flex:0 0 185px;padding:9px 9px 12px}
+  .vm-final-article .pl-cap{font-size:15px}
+}
+/* ==========================================================================
+   V29 — Remove Light/Dark Logo Mode Toggle + Right-Aligned Safety Box Icons
+   ========================================================================== */
+.vm-logo-mode-control{
+  display:none!important;
+}
+
+.vm-final-article .ed-safety-pills{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+}
+.vm-final-article .ed-safety-pills .ed-safety-pill{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 14px 10px 12px;
+  border-radius:5px;
+  background:var(--fa-paper-card);
+  border:1px solid var(--fa-line);
+  font:600 13px/1.3 var(--sans);
+  color:var(--fa-ink-strong);
+  min-width:0;
+}
+.vm-final-article .ed-safety-pills .ed-safety-pill b{
+  flex:0 0 auto;
+  font:800 14px/1 var(--fa-display);
+  color:var(--fa-accent);
+}
+.vm-final-article .ed-safety-pills .ed-safety-pill em{
+  font-style:normal;
+  min-width:0;
+  padding-right:4px;
+}
+.vm-final-article .ed-safety-pills .ed-safety-icon{
+  margin-left:auto;
+  flex:0 0 auto;
+  width:20px;
+  height:20px;
+  color:var(--fa-accent);
+  opacity:.86;
+  display:block;
+}
+@media(max-width:640px){
+  .vm-final-article .ed-safety-pills{
+    grid-template-columns:1fr;
+  }
+  .vm-final-article .ed-safety-pills .ed-safety-pill{
+    padding:10px 14px 10px 12px;
+  }
+}

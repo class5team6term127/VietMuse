@@ -1499,36 +1499,9 @@
     if (cnt && Array.isArray(saved)) cnt.textContent = saved.length;
   } catch {}
 
-  const LOGO_KEY = 'vietmuse-logo-mode-v19c';
-  let logoSetting = 'auto';
-  try {
-    const ls = localStorage.getItem(LOGO_KEY);
-    if (['auto', 'dark', 'light'].includes(ls)) logoSetting = ls;
-  } catch {}
-  function syncLogoMode() {
-    const effective = logoSetting === 'dark' ? 'dark' : 'light';
-    document.documentElement.dataset.vmLogoTheme = effective;
-    $$('img[data-vm-light][data-vm-dark]').forEach(img => {
-      const src = effective === 'dark' ? img.dataset.vmDark : img.dataset.vmLight;
-      if (img.getAttribute('src') !== src) img.setAttribute('src', src);
-    });
-    $$('[data-vm-logo-mode]').forEach(btn => {
-      const t = btn.querySelector('.vm-logo-mode-text');
-      if (t) t.textContent = logoSetting === 'auto' ? 'Auto' : (logoSetting === 'dark' ? 'Dark' : 'Light');
-      btn.setAttribute('aria-pressed', logoSetting === 'dark' ? 'true' : 'false');
-    });
-  }
-  $$('[data-vm-logo-mode]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      logoSetting = logoSetting === 'auto' ? 'dark' : (logoSetting === 'dark' ? 'light' : 'auto');
-      try {
-        if (logoSetting === 'auto') localStorage.removeItem(LOGO_KEY);
-        else localStorage.setItem(LOGO_KEY, logoSetting);
-      } catch {}
-      syncLogoMode();
-    });
-  });
-  syncLogoMode();
+  /* Keep default VietMuse light logo (Dark/Light toggle removed) */
+  document.documentElement.dataset.vmLogoTheme = 'light';
+  try { localStorage.removeItem('vietmuse-logo-mode-v19c'); } catch {}
 
   function setLanguage(next) {
     lang = next === 'en' ? 'en' : 'vi';
