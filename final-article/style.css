@@ -1939,3 +1939,168 @@ body[data-theme="dark"] .vm-final-article .pl-card{
     padding:10px 14px 10px 12px;
   }
 }
+/* ==========================================================================
+   V30 — Box-Free Headline Integrating the Real "THE COLOR THIEF" Signboard
+         + Dedicated Editorial Sapo Band Below Cover
+   ========================================================================== */
+.vm-final-article .ed-cover{
+  min-height:clamp(430px,43vw,560px);
+  background:#ece6df;
+  border-bottom:1px solid var(--fa-line);
+}
+
+/* Make the real physical "THE COLOR THIEF" signboard vivid, sharp & brightly lit */
+.vm-final-article .ed-cover-img{
+  opacity:1;
+  object-position:center 34%;
+  filter:brightness(1.06) contrast(1.1) saturate(1.26);
+}
+
+/* Smooth bottom-only gradient: 0% opacity across upper 46% so the signboard stays 100% vivid,
+   darkening smoothly ONLY behind the headline & meta bar at the bottom */
+.vm-final-article .ed-cover-scrim{
+  display:block;
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    180deg,
+    rgba(16,12,12,0) 0%,
+    rgba(16,12,12,0) 46%,
+    rgba(16,12,12,.48) 66%,
+    rgba(14,10,10,.84) 86%,
+    rgba(14,10,10,.94) 100%
+  );
+}
+
+.vm-final-article .ed-cover-inner{
+  min-height:inherit;
+  justify-content:space-between;
+  padding:16px clamp(18px,3.6vw,52px) 18px;
+  gap:0;
+}
+
+/* Keep top breadcrumb & issue badge subtle and compact at the very top corners */
+.vm-final-article .ed-cover-top{
+  border-bottom:0;
+  padding-bottom:0;
+}
+
+/* Push headline + foot bar cleanly below the physical "THE COLOR THIEF" signboard */
+.vm-final-article .ed-cover-bottom-group{
+  margin-top:auto;
+  padding-top:clamp(165px,20vw,255px);
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+
+/* Box-free headline right below the physical signboard */
+.vm-final-article .ed-cover-headline{
+  max-width:980px;
+  margin:0 auto;
+  text-align:center;
+  padding:0;
+  background:none;
+  border:0;
+  box-shadow:none;
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+}
+.vm-final-article .ed-cover-headline h1{
+  font:800 clamp(26px,3.4vw,44px)/1.2 var(--serif);
+  letter-spacing:-.02em;
+  color:#ffffff;
+  margin:0;
+  text-wrap:balance;
+  text-shadow:0 3px 20px rgba(0,0,0,.78),0 1px 4px rgba(0,0,0,.85);
+}
+
+/* Clean hairline footer strip inside the bottom of the cover */
+.vm-final-article .ed-cover-foot{
+  border-top:1px solid rgba(255,246,238,.22);
+  padding-top:12px;
+}
+.vm-final-article .ed-cover-meta{
+  padding:0;
+  background:none;
+  border:0;
+  box-shadow:none;
+  backdrop-filter:none;
+  color:#f5eae0;
+  text-shadow:0 1px 6px rgba(0,0,0,.65);
+}
+.vm-final-article .ed-cover-tip{
+  padding:5px 12px;
+  background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,248,242,.24);
+  box-shadow:none;
+}
+
+/* Dedicated Editorial Sapo Band directly under the Cover */
+.vm-final-article .ed-sapo-band{
+  width:100%;
+  background:var(--fa-paper);
+  border-bottom:1px solid var(--fa-line);
+  padding:clamp(22px,2.6vw,34px) clamp(20px,4vw,56px);
+  transition:background .2s ease,color .2s ease;
+}
+.vm-final-article .ed-sapo-inner{
+  max-width:900px;
+  margin:0 auto;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+}
+.vm-final-article .ed-sapo-rule{
+  display:block;
+  width:46px;
+  height:3px;
+  border-radius:2px;
+  background:var(--fa-accent);
+}
+.vm-final-article .ed-sapo-text{
+  margin:0;
+  font:500 clamp(17.5px,1.55vw,21.5px)/1.68 var(--serif);
+  color:var(--fa-ink-strong);
+  text-wrap:pretty;
+}
+
+@media(max-width:960px){
+  .vm-final-article .ed-cover{
+    min-height:clamp(380px,54vw,480px);
+  }
+  .vm-final-article .ed-cover-img{
+    object-position:42% 30%;
+  }
+  .vm-final-article .ed-cover-bottom-group{
+    padding-top:clamp(145px,24vw,210px);
+  }
+}
+@media(max-width:640px){
+  .vm-final-article .ed-cover{
+    min-height:370px;
+  }
+  .vm-final-article .ed-cover-img{
+    object-position:36% 26%;
+  }
+  .vm-final-article .ed-cover-bottom-group{
+    padding-top:155px;
+    gap:12px;
+  }
+  .vm-final-article .ed-cover-headline h1{
+    font-size:23px;
+    line-height:1.26;
+  }
+  .vm-final-article .ed-cover-meta{
+    font-size:12px;
+  }
+  .vm-final-article .ed-sapo-band{
+    padding:18px 16px 20px;
+  }
+  .vm-final-article .ed-sapo-text{
+    font-size:16px;
+    line-height:1.65;
+  }
+}
