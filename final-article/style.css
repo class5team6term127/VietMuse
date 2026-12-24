@@ -3448,3 +3448,164 @@ body[data-theme="dark"] .vm-final-article .tool-glass-card{
     max-height:300px;
   }
 }
+/* ==========================================================================
+   V38 — Detached & Highlighted Editorial Transition Ribbons
+         (COLORIST WORKFLOW & THE WEARER'S VOICE separated cleanly from spreads)
+   ========================================================================== */
+.vm-final-article .ed-ribbon-band{
+  width:100%;
+  padding:clamp(20px,2.4vw,30px) clamp(18px,3.6vw,52px);
+  background:var(--fa-paper);
+  border-bottom:1px solid var(--fa-line);
+  transition:background .2s ease;
+}
+
+.vm-final-article .ed-ribbon-card{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:14px 24px;
+  padding:clamp(16px,1.8vw,22px) clamp(20px,2.6vw,34px);
+  border-radius:14px;
+  position:relative;
+  overflow:hidden;
+}
+
+/* Ribbon 01: Warm Terracotta-Burgundy Gradient Highlight (pops cleanly between light Spreads 02 & 03) */
+.vm-final-article .ed-ribbon-card-accent{
+  background:linear-gradient(118deg,#6f261b 0%,#8c3728 52%,#5d2017 100%);
+  border:1px solid rgba(255,222,196,.26);
+  box-shadow:0 12px 28px rgba(84,28,18,.2),inset 0 1px 0 rgba(255,240,226,.18);
+  color:#fff8f1;
+}
+
+/* Ribbon 02: Elevated Warm Espresso-Rose Highlight (separates clearly from dark Spread 06 & light Spread 07) */
+.vm-final-article .ed-ribbon-card-espresso{
+  background:linear-gradient(118deg,#1f1617 0%,#352124 54%,#201718 100%);
+  border:1px solid rgba(226,149,150,.34);
+  border-left:4px solid var(--fa-rose);
+  box-shadow:0 12px 30px rgba(18,10,12,.22),inset 0 1px 0 rgba(255,236,228,.12);
+  color:#fff6ef;
+}
+
+.vm-final-article .ed-ribbon-head{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+}
+.vm-final-article .ed-ribbon-dot{
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  flex:0 0 auto;
+  background:#f4cfa5;
+  box-shadow:0 0 0 4px rgba(244,207,165,.22);
+}
+.vm-final-article .ed-ribbon-card-espresso .ed-ribbon-dot{
+  background:var(--fa-rose);
+  box-shadow:0 0 0 4px rgba(226,149,150,.22);
+}
+.vm-final-article .ed-ribbon-label{
+  font:900 clamp(13.5px,1.15vw,15.5px)/1.2 var(--fa-display);
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  color:#fff7ef;
+}
+
+.vm-final-article .ed-ribbon-flow{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px 12px;
+}
+.vm-final-article .ed-ribbon-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 14px 8px 10px;
+  border-radius:99px;
+  background:rgba(255,248,242,.13);
+  border:1px solid rgba(255,238,224,.28);
+  color:#fff9f3;
+  text-decoration:none;
+  font:600 clamp(13.5px,1.08vw,15px)/1.2 var(--sans);
+  transition:transform .18s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.vm-final-article a.ed-ribbon-pill:hover{
+  background:rgba(255,248,242,.24);
+  border-color:rgba(255,244,234,.55);
+  transform:translateY(-2px);
+  box-shadow:0 6px 16px rgba(0,0,0,.22);
+}
+.vm-final-article .ed-ribbon-pill b{
+  display:inline-grid;
+  place-items:center;
+  min-width:24px;
+  height:24px;
+  padding:0 5px;
+  border-radius:99px;
+  background:#fff6ed;
+  color:#6f261b;
+  font:800 11px/1 var(--fa-display);
+  letter-spacing:.02em;
+}
+.vm-final-article .ed-ribbon-card-espresso .ed-ribbon-pill{
+  background:rgba(255,244,238,.09);
+  border-color:rgba(226,149,150,.32);
+}
+.vm-final-article .ed-ribbon-card-espresso .ed-ribbon-pill b{
+  background:var(--fa-rose);
+  color:#1d1314;
+}
+
+.vm-final-article .ed-ribbon-arrow{
+  color:#f5cfa4;
+  font-weight:800;
+  font-size:16px;
+  line-height:1;
+}
+.vm-final-article .ed-ribbon-card-espresso .ed-ribbon-arrow{
+  color:var(--fa-rose);
+}
+
+/* Dark HSB Theme Harmony */
+body[data-theme="dark"] .vm-final-article .ed-ribbon-card-accent{
+  box-shadow:0 14px 32px rgba(0,0,0,.42);
+}
+body[data-theme="dark"] .vm-final-article .ed-ribbon-card-espresso{
+  background:linear-gradient(118deg,#2a1c1e 0%,#3d2629 54%,#261a1c 100%);
+  box-shadow:0 14px 32px rgba(0,0,0,.45);
+}
+
+@media(max-width:780px){
+  .vm-final-article .ed-ribbon-card{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:12px;
+  }
+}
+@media(max-width:640px){
+  .vm-final-article .ed-ribbon-band{
+    padding:16px 14px;
+  }
+  .vm-final-article .ed-ribbon-card{
+    padding:15px 16px;
+    border-radius:11px;
+  }
+  .vm-final-article .ed-ribbon-flow{
+    gap:8px;
+  }
+  .vm-final-article .ed-ribbon-pill{
+    padding:6px 11px 6px 8px;
+    font-size:12.5px;
+  }
+  .vm-final-article .ed-ribbon-pill b{
+    min-width:20px;
+    height:20px;
+    font-size:10px;
+  }
+  .vm-final-article .ed-ribbon-arrow{
+    font-size:14px;
+  }
+}
