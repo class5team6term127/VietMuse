@@ -2897,3 +2897,14 @@ body[data-theme="dark"] .vm-final-article .tool-glass-card{
     font-size:11px;
   }
 }
+/* ==========================================================================
+   V34 — Highlight Blue-Haired Model in BEHIND THE CHAIR · 01
+   ========================================================================== */
+.vm-final-article .ed-img-blue-focus{
+  transform-origin:46% 58%;
+  transform:scale(1.14);
+  filter:brightness(1.04) contrast(1.07) saturate(1.15);
+}
+.vm-final-article .ed-tile:hover .ed-img-blue-focus{
+  transform:scale(1.18);
+}
