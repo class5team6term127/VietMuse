@@ -13,12 +13,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/style.css?v=20261224-v43">
-  <link rel="stylesheet" href="./style.css?v=20261224-v43">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261224-v44">
+  <link rel="stylesheet" href="./style.css?v=20261224-v44">
   <script defer src="../assets/js/daily-quote.js?v=20261106-v19"></script>
   <script defer src="../assets/js/config.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-  <script defer src="./article.js?v=20261224-v43"></script>
+  <script defer src="./article.js?v=20261224-v44"></script>
 </head>
 <body id="top" class="final-article-page" data-page="final-article" data-theme="light">
   <div class="reading-progress" aria-hidden="true"><span id="progress-fill"></span></div>
@@ -150,6 +150,11 @@
               <span class="ed-edited" data-vi="(Đã chỉnh sửa)" data-en="(Edited)">(Đã chỉnh sửa)</span>
               <span class="ed-sep">·</span>
               <span data-vi="7 phút đọc" data-en="7 min read">7 phút đọc</span>
+              <span class="ed-sep" id="article-views-sep" aria-hidden="true">·</span>
+              <span class="ed-views" id="article-views" aria-live="polite" title="Số người đã đọc bài viết">
+                <svg class="ed-views-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                <span id="article-views-text">…</span>
+              </span>
             </div>
             <div class="ed-cover-tip">
               <span class="tip-dot" aria-hidden="true"></span>
@@ -571,7 +576,7 @@
               <figure class="ed-tile proc-row-tile-wide step4-video-tile">
                 <img class="ed-img step4-gif-overlay"
                      id="step4-gif-overlay"
-                     src="./media/step4-rinse.webp?v=20261224-v43"
+                     src="./media/step4-rinse.webp?v=20261224-v44"
                      alt="Ảnh động bước xả ngắt hóa chất và phục hồi tóc tại The Color Thief"
                      loading="lazy"
                      decoding="async"

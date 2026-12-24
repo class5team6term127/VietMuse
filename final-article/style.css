@@ -3961,3 +3961,26 @@ body[data-theme="dark"] .vm-final-article .safety-visual-img{
     font-size:21px;
   }
 }
+/* ==========================================================================
+   V44 — Live Article Reader View Counter (next to "7 min read")
+   ========================================================================== */
+.vm-final-article .ed-views{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  color:#f5eae0;
+  font-weight:600;
+  white-space:nowrap;
+  opacity:.95;
+  transition:opacity .2s ease;
+}
+.vm-final-article .ed-views.is-loading{
+  opacity:.65;
+}
+.vm-final-article .ed-views-icon{
+  width:14px;
+  height:14px;
+  flex:0 0 auto;
+  color:#f5c59c;
+  display:block;
+}

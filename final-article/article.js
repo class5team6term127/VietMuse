@@ -1398,6 +1398,7 @@
     if (!sb) {
       pollMode = 'local';
       renderPoll();
+    renderArticleViews();
       return;
     }
     try {
@@ -1466,6 +1467,77 @@
   });
 
   loadLivePollCounts();
+
+  /* --------------------------------------------------------------------------
+     9B. LIVE ARTICLE VIEW COUNTER (Supabase unique readers + local fallback)
+     -------------------------------------------------------------------------- */
+  const ARTICLE_VIEW_SLUG = 'the-color-thief-final-article';
+  const ARTICLE_VIEW_CACHE_KEY = 'vietmuse-final-article-views-v1';
+
+  let articleViewCount = null;
+  let articleViewMode = 'loading'; // 'loading' | 'live' | 'local'
+
+  try {
+    const cachedViews = Number(localStorage.getItem(ARTICLE_VIEW_CACHE_KEY));
+    if (Number.isFinite(cachedViews) && cachedViews > 0) {
+      articleViewCount = Math.floor(cachedViews);
+    }
+  } catch {}
+
+  function formatViewCount(n) {
+    const num = Math.max(0, Math.floor(Number(n) || 0));
+    const formatted = num.toLocaleString(lang === 'vi' ? 'vi-VN' : 'en-US');
+    if (lang === 'vi') return `${formatted} lượt đọc`;
+    return `${formatted} ${num === 1 ? 'view' : 'views'}`;
+  }
+
+  function renderArticleViews() {
+    const wrap = $('#article-views');
+    const txtEl = $('#article-views-text');
+    if (!wrap || !txtEl) return;
+    wrap.classList.toggle('is-loading', articleViewMode === 'loading' && articleViewCount === null);
+    if (articleViewCount === null) {
+      txtEl.textContent = '…';
+      return;
+    }
+    txtEl.textContent = formatViewCount(articleViewCount);
+    wrap.title = articleViewMode === 'live'
+      ? tx('Số người đọc thực tế (cập nhật trực tiếp)', 'Unique readers (live count)')
+      : tx('Lượt đọc (đang chạy chế độ tạm trên trình duyệt)', 'Views (local browser fallback)');
+  }
+
+  async function recordAndLoadArticleViews() {
+    renderArticleViews();
+    const sb = getPollSupabase();
+    if (!sb) {
+      articleViewCount = Math.max(1, articleViewCount || 0);
+      articleViewMode = 'local';
+      try { localStorage.setItem(ARTICLE_VIEW_CACHE_KEY, String(articleViewCount)); } catch {}
+      renderArticleViews();
+      return;
+    }
+    try {
+      const { data, error } = await sb.rpc('record_final_article_view', {
+        p_article_slug: ARTICLE_VIEW_SLUG,
+        p_viewer_key: getPollVoterKey()
+      });
+      if (error) throw error;
+      const total = Number(data);
+      if (!Number.isFinite(total)) throw new Error('Invalid view count response');
+      articleViewCount = Math.max(1, Math.floor(total));
+      articleViewMode = 'live';
+      try { localStorage.setItem(ARTICLE_VIEW_CACHE_KEY, String(articleViewCount)); } catch {}
+    } catch (err) {
+      console.warn('[VietMuse Final Views] Supabase RPC not ready, using local fallback:', err?.message || err);
+      articleViewCount = Math.max(1, articleViewCount || 0);
+      articleViewMode = 'local';
+      try { localStorage.setItem(ARTICLE_VIEW_CACHE_KEY, String(articleViewCount)); } catch {}
+    }
+    renderArticleViews();
+  }
+
+  recordAndLoadArticleViews();
+
 
   /* --------------------------------------------------------------------------
      10. READING PROGRESS & LANGUAGE SWITCH INIT
