@@ -3984,3 +3984,356 @@ body[data-theme="dark"] .vm-final-article .safety-visual-img{
   color:#f5c59c;
   display:block;
 }
+/* ==========================================================================
+   V46 — 1. Blended Dark Spread for Hồng Minh (Text left + Photo fading into black)
+         2. Wix-Style Silky Scroll-Reveal Animations (Zero Transform Conflict)
+         3. Complete Mobile Responsive Polish (Fixes all 2-col overflow bugs)
+   ========================================================================== */
+
+/* --- 1. HỒNG MINH BLENDED DARK EDITORIAL SPREAD --- */
+.vm-final-article .ed-minh-blend-stage{
+  position:relative;
+  background:#121011;
+  min-height:clamp(510px,46vw,640px);
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+}
+
+/* Right-anchored portrait smoothly fading diagonally into #121011 black */
+.vm-final-article .ed-minh-blend-photo{
+  position:absolute;
+  top:0;
+  right:0;
+  bottom:0;
+  width:56%;
+  margin:0;
+  z-index:1;
+  overflow:hidden;
+  background:#121011;
+}
+.vm-final-article .ed-minh-blend-img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 15%;
+  display:block;
+  filter:brightness(.98) contrast(1.06) saturate(1.1);
+  -webkit-mask-image:linear-gradient(104deg,transparent 0%,rgba(0,0,0,.08) 12%,rgba(0,0,0,.62) 30%,#000 54%);
+  mask-image:linear-gradient(104deg,transparent 0%,rgba(0,0,0,.08) 12%,rgba(0,0,0,.62) 30%,#000 54%);
+}
+/* Multi-layer dark blend veil for silky diagonal & bottom melt into black */
+.vm-final-article .ed-minh-blend-photo::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:2;
+  pointer-events:none;
+  background:
+    linear-gradient(104deg,#121011 0%,rgba(18,16,17,.92) 14%,rgba(18,16,17,.45) 34%,rgba(18,16,17,.06) 60%,rgba(18,16,17,.18) 100%),
+    linear-gradient(180deg,rgba(18,16,17,.22) 0%,rgba(18,16,17,0) 20%,rgba(18,16,17,0) 74%,#121011 100%);
+}
+.vm-final-article .ed-minh-blend-chip{
+  left:auto;
+  right:18px;
+  top:18px;
+  z-index:3;
+}
+.vm-final-article .ed-minh-blend-cap{
+  position:absolute;
+  right:20px;
+  bottom:18px;
+  z-index:3;
+  text-align:right;
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  max-width:280px;
+  text-shadow:0 2px 10px rgba(0,0,0,.85);
+}
+.vm-final-article .ed-minh-blend-cap strong{
+  font:800 18px/1.2 var(--fa-display);
+  color:#fff8f2;
+}
+.vm-final-article .ed-minh-blend-cap span{
+  font:400 12.5px/1.4 var(--sans);
+  color:#e4cfc2;
+}
+
+/* Left text block riding cleanly over solid #121011 dark canvas */
+.vm-final-article .ed-minh-blend-copy{
+  position:relative;
+  z-index:2;
+  width:min(58%,680px);
+  padding:clamp(30px,3.4vw,48px) clamp(20px,3.6vw,52px);
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+}
+.vm-final-article .ed-minh-blend-copy .ed-lead-p,
+.vm-final-article .ed-minh-blend-copy .ed-body-unified{
+  margin:0;
+}
+.vm-final-article .ed-minh-blend-copy .ed-minh-closing-box{
+  background:rgba(24,19,20,.82);
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+  border:1px solid rgba(255,244,235,.14);
+}
+
+/* Supporting Sub-gallery Strip (Polaroid Minh Phúc + Tools) */
+.vm-final-article .ed-minh-substrip{
+  display:grid;
+  grid-template-columns:minmax(220px,280px) 1fr;
+  gap:clamp(18px,2.6vw,34px);
+  align-items:center;
+  padding:clamp(22px,2.6vw,34px) clamp(20px,3.6vw,52px);
+  border-top:1px solid var(--fa-dark-line);
+  background:#161314;
+}
+.vm-final-article .minh-polaroid-sub{
+  max-width:270px;
+  width:100%;
+  margin:0 auto;
+}
+.vm-final-article .minh-tools-sub{
+  height:clamp(220px,20vw,285px);
+}
+
+/* --- 2. WIX-STYLE SILKY SCROLL-REVEAL ANIMATIONS --- */
+html.vm-reveal-enabled .vm-reveal{
+  opacity:0;
+  will-change:opacity,translate,scale;
+  transition:
+    opacity .82s cubic-bezier(.22,1,.36,1) var(--reveal-delay,0ms),
+    translate .88s cubic-bezier(.22,1,.36,1) var(--reveal-delay,0ms),
+    scale .88s cubic-bezier(.22,1,.36,1) var(--reveal-delay,0ms);
+}
+html.vm-reveal-enabled .vm-reveal[data-reveal="up"]{
+  translate:0 32px;
+}
+html.vm-reveal-enabled .vm-reveal[data-reveal="left"]{
+  translate:-30px 0;
+}
+html.vm-reveal-enabled .vm-reveal[data-reveal="right"]{
+  translate:30px 0;
+}
+html.vm-reveal-enabled .vm-reveal[data-reveal="zoom"]{
+  translate:0 20px;
+  scale:.96;
+}
+html.vm-reveal-enabled .vm-reveal.is-revealed{
+  opacity:1;
+  translate:0 0;
+  scale:1;
+}
+/* Once finished animating, clear will-change & delay so hovers remain instant */
+html.vm-reveal-enabled .vm-reveal.is-reveal-done{
+  will-change:auto;
+  --reveal-delay:0ms;
+}
+
+@media(prefers-reduced-motion:reduce){
+  html.vm-reveal-enabled .vm-reveal{
+    opacity:1!important;
+    translate:none!important;
+    scale:none!important;
+    transition:none!important;
+  }
+}
+
+/* --- 3. BULLETPROOF MOBILE & TABLET RESPONSIVE OVERRIDES --- */
+@media(max-width:960px){
+  /* Fix EVERY multi-column layout that previously got overridden by later desktop rules */
+  .vm-final-article .ed-split-01,
+  .vm-final-article .ed-split-tct,
+  .vm-final-article .ed-colorist-grid,
+  .vm-final-article .ed-ngan-grid,
+  .vm-final-article .ed-ngan-grid-v42,
+  .vm-final-article .ed-theory-grid,
+  .vm-final-article .ed-minh-grid,
+  .vm-final-article .ed-culture-grid,
+  .vm-final-article .proc-row,
+  .vm-final-article .aftercare-head,
+  .vm-final-article .aftercare-float-grid,
+  .vm-final-article .safety-visual-grid,
+  .vm-final-article .bento-grid,
+  .vm-final-article .bento-grid-v32,
+  .vm-final-article .poll-section,
+  .vm-final-article .game-workspace,
+  .vm-final-article .prod-cards-grid{
+    grid-template-columns:1fr;
+  }
+  .vm-final-article .ed-copy-cell,
+  .vm-final-article .ed-colorist-copy,
+  .vm-final-article .ed-culture-copy{
+    border-right:0;
+    border-bottom:1px solid var(--fa-line);
+  }
+  .vm-final-article .ed-frame-dark .ed-copy-cell{
+    border-bottom-color:var(--fa-dark-line);
+  }
+  .vm-final-article .concl-photo-pair{
+    grid-template-columns:1fr 1fr;
+    min-height:0;
+  }
+  .vm-final-article .concl-tile{
+    height:230px;
+    min-height:0;
+  }
+  .vm-final-article .ed-minh-blend-copy{
+    width:min(62%,620px);
+  }
+  .vm-final-article .ed-minh-blend-photo{
+    width:58%;
+  }
+}
+
+@media(max-width:768px){
+  /* Soften horizontal reveals to vertical on narrow screens so nothing triggers horizontal jank */
+  html.vm-reveal-enabled .vm-reveal[data-reveal="left"],
+  html.vm-reveal-enabled .vm-reveal[data-reveal="right"]{
+    translate:0 24px;
+  }
+
+  /* Hồng Minh Blended Stage on Mobile: Full-bleed Portrait at top melting into #121011 black + 100% full-width text below! */
+  .vm-final-article .ed-minh-blend-stage{
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    min-height:0;
+  }
+  .vm-final-article .ed-minh-blend-photo{
+    position:relative;
+    width:100%;
+    height:clamp(310px,90vw,430px);
+    right:auto;
+    top:auto;
+    bottom:auto;
+  }
+  .vm-final-article .ed-minh-blend-img{
+    object-position:center 14%;
+    -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 58%,rgba(0,0,0,.45) 82%,transparent 100%);
+    mask-image:linear-gradient(180deg,#000 0%,#000 58%,rgba(0,0,0,.45) 82%,transparent 100%);
+  }
+  .vm-final-article .ed-minh-blend-photo::after{
+    background:
+      linear-gradient(180deg,rgba(18,16,17,.14) 0%,rgba(18,16,17,.04) 44%,rgba(18,16,17,.74) 80%,#121011 100%);
+  }
+  .vm-final-article .ed-minh-blend-chip{
+    left:14px;
+    right:auto;
+    top:14px;
+  }
+  .vm-final-article .ed-minh-blend-cap{
+    left:16px;
+    right:16px;
+    bottom:56px;
+    text-align:left;
+    max-width:none;
+  }
+  .vm-final-article .ed-minh-blend-copy{
+    width:100%;
+    max-width:none;
+    margin-top:-44px;
+    padding:0 18px 26px;
+    gap:14px;
+  }
+
+  .vm-final-article .ed-minh-substrip{
+    grid-template-columns:1fr;
+    padding:20px 18px 26px;
+    gap:20px;
+  }
+  .vm-final-article .minh-tools-sub{
+    height:230px;
+  }
+}
+
+@media(max-width:640px){
+  /* Keep mobile nav compact and clean */
+  body.final-article-page .nav-inner{
+    gap:6px;
+  }
+  body.final-article-page .vm-language button{
+    padding:4px 8px;
+    font-size:11px;
+  }
+
+  /* Full-width comfortable mobile reading */
+  .vm-final-article .ed-copy-cell,
+  .vm-final-article .ed-colorist-copy,
+  .vm-final-article .ed-culture-copy,
+  .vm-final-article .ed-ngan-grid-v42,
+  .vm-final-article .ed-video-wrap,
+  .vm-final-article .ed-more-pad,
+  .vm-final-article .ed-poll-pad,
+  .vm-final-article .dye-game{
+    padding:18px 16px;
+  }
+  .vm-final-article .ed-minh-blend-copy{
+    padding:0 16px 24px;
+  }
+  .vm-final-article .concl-photo-pair{
+    grid-template-columns:1fr;
+  }
+  .vm-final-article .concl-tile{
+    height:220px;
+  }
+  .vm-final-article .tools-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+  }
+  .vm-final-article .tool-glass-card{
+    padding:14px 12px 16px;
+  }
+  .vm-final-article .tool-float-stage{
+    width:96px;
+    height:96px;
+  }
+  .vm-final-article .tool-float-img{
+    width:88px;
+    height:88px;
+  }
+  .vm-final-article .tool-glass-card h4{
+    font-size:15px;
+  }
+  .vm-final-article .tool-glass-card p{
+    font-size:12.5px;
+  }
+
+  /* Compact floating controls on mobile so they don't crowd reading */
+  .hue-control{
+    right:12px;
+    bottom:calc(12px + env(safe-area-inset-bottom,0px));
+  }
+  .hue-toggle{
+    padding:8px 11px;
+    gap:7px;
+    font-size:10.5px;
+    background:rgba(38,30,27,.9);
+    backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);
+  }
+  .hue-wheel{
+    width:16px;
+    height:16px;
+  }
+  .back-to-top{
+    left:12px;
+    bottom:calc(12px + env(safe-area-inset-bottom,0px));
+    width:34px;
+    height:34px;
+    font-size:14px;
+  }
+  #site-footer .footer{
+    padding-bottom:64px;
+  }
+}
+@media(max-width:420px){
+  .vm-final-article .tools-grid{
+    grid-template-columns:1fr;
+  }
+}

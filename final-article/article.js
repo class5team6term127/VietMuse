@@ -1608,6 +1608,122 @@
     btn.addEventListener('click', () => setLanguage(btn.dataset.vmLang));
   });
 
+  /* --------------------------------------------------------------------------
+     11. WIX-STYLE SMOOTH SCROLL REVEAL (IntersectionObserver + Staggered Flow)
+     -------------------------------------------------------------------------- */
+  function initScrollReveal() {
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || !('IntersectionObserver' in window)) return;
+
+    const targets = [];
+    const addReveal = (el, dir = 'up', delayMs = 0) => {
+      if (!el || el.classList.contains('vm-reveal')) return;
+      el.classList.add('vm-reveal');
+      el.dataset.reveal = dir;
+      if (delayMs > 0) el.style.setProperty('--reveal-delay', `${delayMs}ms`);
+      targets.push(el);
+    };
+
+    const addGroup = (selector, dir = 'up', staggerMs = 90) => {
+      $$(selector).forEach((el, idx) => addReveal(el, dir, idx * staggerMs));
+    };
+
+    // Sapo & Polaroid Lookbook
+    addReveal($('.ed-sapo-inner'), 'up', 0);
+    addReveal($('.pl-head'), 'up', 0);
+    addGroup('.pl-card', 'up', 85);
+
+    // Spread 01 & 02 (The Color Thief & Who is a Colorist?)
+    addReveal($('.ed-split-tct .ed-copy-cell'), 'left', 0);
+    addGroup('.tct-tile', 'zoom', 110);
+    addReveal($('.ed-colorist-copy'), 'left', 0);
+    addGroup('.colorist-team-stack .ed-tile', 'zoom', 110);
+
+    // Transition Ribbons
+    addGroup('.ed-ribbon-card', 'zoom', 0);
+
+    // Spread 03 (4-Step Process + Toolkit + Aftercare)
+    addReveal($('.proc-header-band'), 'up', 0);
+    $$('.proc-row').forEach(row => {
+      const isRev = row.classList.contains('proc-row-reverse');
+      addReveal($('.proc-row-copy', row), isRev ? 'right' : 'left', 0);
+      $$('.proc-row-media .ed-tile', row).forEach((tile, i) => {
+        addReveal(tile, 'zoom', 80 + i * 110);
+      });
+    });
+    addReveal($('.tools-showcase-head'), 'up', 0);
+    addGroup('.tool-glass-card', 'up', 90);
+    addReveal($('.aftercare-head'), 'up', 0);
+    addGroup('.aftercare-float-item', 'up', 110);
+
+    // Spread 04 (Products)
+    addReveal($('.prod-section-head'), 'up', 0);
+    addGroup('.prod-brush-card', 'up', 110);
+
+    // Spread 05 (Ms. Ngân & Safety)
+    addReveal($('.ed-ngan-portrait-v42'), 'zoom', 0);
+    addReveal($('.ed-ngan-right-v42'), 'right', 90);
+    addReveal($('.ngan-safety-copy'), 'up', 0);
+    addGroup('.safety-visual-card', 'up', 100);
+    addReveal($('.ed-ngan-outro'), 'up', 60);
+
+    // Spread 06 (Hồng Minh Blended Dark Spread + Sub-gallery)
+    addReveal($('.ed-minh-blend-copy'), 'left', 0);
+    addReveal($('.ed-minh-blend-photo'), 'zoom', 100);
+    addReveal($('.minh-polaroid-sub'), 'up', 40);
+    addReveal($('.minh-tools-sub'), 'zoom', 130);
+
+    // Spread 07 (Conclusion & Video)
+    addReveal($('.ed-culture-copy'), 'left', 0);
+    addGroup('.concl-tile', 'zoom', 110);
+    addReveal($('.ed-video-head'), 'up', 0);
+    addReveal($('.final-video-figure'), 'zoom', 80);
+
+    // Spread 08 (More Info Bento & Poll) & Mini-Game
+    addGroup('.bento-grid-v32 > *', 'up', 90);
+    addReveal($('.poll-copy'), 'left', 0);
+    addReveal($('.poll-widget'), 'right', 90);
+    addReveal($('.game-intro'), 'up', 0);
+    addReveal($('.game-controls'), 'left', 60);
+    addReveal($('.game-preview'), 'right', 120);
+
+    if (!targets.length) return;
+
+    document.documentElement.classList.add('vm-reveal-enabled');
+
+    const revealEl = el => {
+      if (el.classList.contains('is-revealed')) return;
+      el.classList.add('is-revealed');
+      // Release transition-delay after reveal finishes so hover effects stay snappy
+      setTimeout(() => el.classList.add('is-reveal-done'), 1200);
+    };
+
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight * 0.92) {
+          revealEl(entry.target);
+          observer.unobserve(entry.target);
+        }
+      }
+    }, {
+      threshold: 0.08,
+      rootMargin: '0px 0px -5% 0px'
+    });
+
+    // Immediately reveal elements already visible on load, observe the rest
+    const vh = window.innerHeight || 800;
+    for (const el of targets) {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < vh * 0.92) {
+        revealEl(el);
+      } else {
+        observer.observe(el);
+      }
+    }
+  }
+
+  initScrollReveal();
+
   applyArticleTheme(30, 3, 93);
   setLanguage(lang);
 })();
