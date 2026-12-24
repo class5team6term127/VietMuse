@@ -1536,22 +1536,6 @@
     btn.addEventListener('click', () => setLanguage(btn.dataset.vmLang));
   });
 
-  /* Ensure Step 04 GIF-style video stays strictly muted and loops seamlessly */
-  const step4Vid = $('#step4-loop-video');
-  if (step4Vid) {
-    step4Vid.muted = true;
-    step4Vid.defaultMuted = true;
-    step4Vid.loop = true;
-    step4Vid.playsInline = true;
-    const tryPlayStep4 = () => {
-      step4Vid.muted = true;
-      const p = step4Vid.play();
-      if (p && typeof p.catch === 'function') p.catch(() => {});
-    };
-    step4Vid.addEventListener('canplay', tryPlayStep4, { once: true });
-    tryPlayStep4();
-  }
-
   applyArticleTheme(30, 3, 93);
   setLanguage(lang);
 })();
