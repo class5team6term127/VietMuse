@@ -4337,3 +4337,131 @@ html.vm-reveal-enabled .vm-reveal.is-reveal-done{
     grid-template-columns:1fr;
   }
 }
+/* ==========================================================================
+   V47 — Blended Editorial Spread for Spread 02 ("Who is a Colorist?")
+         Left: Text & Technical Guide | Right: Team Photo smoothly fading into
+         var(--fa-paper-card) (adapts automatically to all HSB themes & mobile!)
+   ========================================================================== */
+.vm-final-article .ed-colorist-blend-stage{
+  position:relative;
+  background:var(--fa-paper-card);
+  min-height:clamp(440px,38vw,560px);
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+  transition:background .2s ease;
+}
+
+/* Right-anchored team photo smoothly melting diagonally into var(--fa-paper-card) */
+.vm-final-article .ed-colorist-blend-photo{
+  position:absolute;
+  top:0;
+  right:0;
+  bottom:0;
+  width:58%;
+  margin:0;
+  z-index:1;
+  overflow:hidden;
+  background:var(--fa-paper-card);
+}
+.vm-final-article .ed-colorist-blend-img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:62% 26%;
+  display:block;
+  filter:brightness(1.01) contrast(1.04) saturate(1.06);
+  -webkit-mask-image:linear-gradient(104deg,transparent 0%,rgba(0,0,0,.05) 14%,rgba(0,0,0,.58) 34%,#000 56%);
+  mask-image:linear-gradient(104deg,transparent 0%,rgba(0,0,0,.05) 14%,rgba(0,0,0,.58) 34%,#000 56%);
+}
+/* Extra subtle veil blending left & bottom edges seamlessly into the active theme paper */
+.vm-final-article .ed-colorist-blend-photo::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:2;
+  pointer-events:none;
+  background:
+    linear-gradient(104deg,var(--fa-paper-card) 0%,transparent 48%),
+    linear-gradient(180deg,transparent 78%,var(--fa-paper-card) 100%);
+  opacity:.85;
+}
+.vm-final-article .ed-colorist-blend-chip{
+  left:auto;
+  right:18px;
+  top:18px;
+  z-index:3;
+}
+
+/* Left copy column riding cleanly over the solid theme canvas */
+.vm-final-article .ed-colorist-blend-copy{
+  position:relative;
+  z-index:2;
+  width:min(56%,660px);
+  padding:clamp(30px,3.4vw,48px) clamp(20px,3.6vw,52px);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:18px;
+}
+.vm-final-article .ed-colorist-blend-copy .ed-def-box-light,
+.vm-final-article .ed-colorist-blend-copy .tech-dropbox.tech-dropbox-light{
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+}
+
+@media(max-width:960px){
+  .vm-final-article .ed-colorist-blend-copy{
+    width:min(62%,610px);
+  }
+  .vm-final-article .ed-colorist-blend-photo{
+    width:58%;
+  }
+}
+
+@media(max-width:768px){
+  /* Mobile: Full-bleed Team Photo at top melting cleanly downward into background + full-width copy */
+  .vm-final-article .ed-colorist-blend-stage{
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    min-height:0;
+  }
+  .vm-final-article .ed-colorist-blend-photo{
+    position:relative;
+    width:100%;
+    height:clamp(260px,74vw,360px);
+    right:auto;
+    top:auto;
+    bottom:auto;
+  }
+  .vm-final-article .ed-colorist-blend-img{
+    object-position:center 24%;
+    -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 58%,rgba(0,0,0,.42) 82%,transparent 100%);
+    mask-image:linear-gradient(180deg,#000 0%,#000 58%,rgba(0,0,0,.42) 82%,transparent 100%);
+  }
+  .vm-final-article .ed-colorist-blend-photo::after{
+    background:linear-gradient(180deg,transparent 48%,var(--fa-paper-card) 100%);
+    opacity:.92;
+  }
+  .vm-final-article .ed-colorist-blend-chip{
+    left:14px;
+    right:auto;
+    top:14px;
+  }
+  .vm-final-article .ed-colorist-blend-copy{
+    width:100%;
+    max-width:none;
+    margin-top:-36px;
+    padding:0 18px 26px;
+    gap:15px;
+  }
+}
+
+@media(max-width:640px){
+  .vm-final-article .ed-colorist-blend-copy{
+    padding:0 16px 22px;
+  }
+}

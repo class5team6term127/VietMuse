@@ -13,12 +13,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/style.css?v=20261224-v46">
-  <link rel="stylesheet" href="./style.css?v=20261224-v46">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261224-v47">
+  <link rel="stylesheet" href="./style.css?v=20261224-v47">
   <script defer src="../assets/js/daily-quote.js?v=20261106-v19"></script>
   <script defer src="../assets/js/config.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-  <script defer src="./article.js?v=20261224-v46"></script>
+  <script defer src="./article.js?v=20261224-v47"></script>
 </head>
 <body id="top" class="final-article-page" data-page="final-article" data-theme="light">
   <div class="reading-progress" aria-hidden="true"><span id="progress-fill"></span></div>
@@ -316,8 +316,14 @@
             <span class="ed-bar-title" data-vi="Colorist là ai?" data-en="Who is a Colorist?">Colorist là ai?</span>
           </div>
 
-          <div class="ed-colorist-grid">
-            <div class="ed-colorist-copy">
+          <!-- Blended Editorial Stage: Left copy + Right team photo smoothly melting into background -->
+          <div class="ed-colorist-blend-stage">
+            <figure class="ed-colorist-blend-photo" aria-label="Ảnh tập thể đội ngũ Colorist tại The Color Thief">
+              <img class="ed-colorist-blend-img" src="https://lh3.googleusercontent.com/d/18ZvvKwWC2lyr9meeqajldfFbL2FShERk=w1600" style="object-position:62% 26%" alt="Ảnh tập thể đội ngũ các thợ Colorist tại The Color Thief" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="if(!this.dataset.step){this.dataset.step='1';this.src='https://drive.google.com/thumbnail?id=18ZvvKwWC2lyr9meeqajldfFbL2FShERk&sz=w1600';}">
+              <span class="ed-chip ed-colorist-blend-chip" data-vi="ĐỘI NGŨ COLORIST · THE COLOR THIEF" data-en="THE COLORIST TEAM">ĐỘI NGŨ COLORIST · THE COLOR THIEF</span>
+            </figure>
+
+            <div class="ed-colorist-blend-copy">
               <div class="ed-title-pair">
                 <h2 data-vi="Colorist là ai?" data-en="Who is a Colorist?">Colorist là ai?</h2>
               </div>
@@ -367,20 +373,7 @@
                   <p class="tech-note" data-vi="Lưu ý: Đây là nguyên tắc tham khảo chung trong ngành tóc; công thức thực tế luôn cần được Colorist kiểm tra trực tiếp trên từng chất tóc." data-en="Note: These are general salon principles; actual formulas always depend on an in-person assessment by a professional colorist.">Lưu ý: Đây là nguyên tắc tham khảo chung trong ngành tóc; công thức thực tế luôn cần được Colorist kiểm tra trực tiếp trên từng chất tóc.</p>
                 </div>
               </details>
-            </div>
 
-            <!-- Team-in-Action Photos (Mai Chi Comment #1: ảnh tập thể các thợ tại The Color Thief) -->
-            <div class="ed-media-col ed-media-col-light">
-              <div class="colorist-team-stack" aria-label="Đội ngũ Colorist làm việc tại The Color Thief">
-                <figure class="ed-tile colorist-tile-main">
-                  <img class="ed-img" src="https://lh3.googleusercontent.com/d/18ZvvKwWC2lyr9meeqajldfFbL2FShERk=w1400" style="object-position:center 30%" alt="Đội ngũ các thợ Colorist cùng làm việc tại The Color Thief" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="if(!this.dataset.step){this.dataset.step='1';this.src='https://drive.google.com/thumbnail?id=18ZvvKwWC2lyr9meeqajldfFbL2FShERk&sz=w1400';}">
-                  <span class="ed-chip" data-vi="ĐỘI NGŨ COLORIST · THE COLOR THIEF" data-en="THE COLORIST TEAM">ĐỘI NGŨ COLORIST · THE COLOR THIEF</span>
-                </figure>
-                <figure class="ed-tile colorist-tile-sub">
-                  <img class="ed-img" src="https://lh3.googleusercontent.com/d/1_GcK1lTQDzfvmzy6RRIBhgALIfovHDs1=w1100" style="object-position:center 35%" alt="Các Colorist tập trung xử lý và kiểm tra sắc màu tóc" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="if(!this.dataset.step){this.dataset.step='1';this.src='https://drive.google.com/thumbnail?id=1_GcK1lTQDzfvmzy6RRIBhgALIfovHDs1&sz=w1100';}">
-                  <span class="ed-chip" data-vi="TÁC NGHIỆP TẠI TIỆM" data-en="IN ACTION">TÁC NGHIỆP TẠI TIỆM</span>
-                </figure>
-              </div>
             </div>
           </div>
 
@@ -507,9 +500,15 @@
                   <img class="ed-img" src="https://lh3.googleusercontent.com/d/1T3e2UFXQ7TM8l_nYomHeMQ55yOcAMLBW=w1200" style="object-position:center 45%" alt="Colorist chia nhỏ tép tóc và tán thuốc nhuộm cẩn thận" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="if(!this.dataset.step){this.dataset.step='1';this.src='https://drive.google.com/thumbnail?id=1T3e2UFXQ7TM8l_nYomHeMQ55yOcAMLBW&sz=w1200';}">
                   <span class="ed-chip" data-vi="CHIA TÉP &amp; TÁN THUỐC" data-en="SECTIONING &amp; BRUSHING">CHIA TÉP &amp; TÁN THUỐC</span>
                 </figure>
-                <figure class="ed-tile proc-row-tile">
-                  <img class="ed-img" src="https://lh3.googleusercontent.com/d/1jHWTjEE0IAOKWOG-46yVUY4LDxezxfJq=w1200" style="object-position:center 42%" alt="Kiểm tra độ lên màu thực tế trên mái tóc đa sắc" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="if(!this.dataset.step){this.dataset.step='1';this.src='https://drive.google.com/thumbnail?id=1jHWTjEE0IAOKWOG-46yVUY4LDxezxfJq&sz=w1200';}">
-                  <span class="ed-chip" data-vi="KIỂM TRA ĐỘ LÊN MÀU" data-en="CHECKING LIFT &amp; TONE">KIỂM TRA ĐỘ LÊN MÀU</span>
+                <figure class="ed-tile proc-row-tile step4-video-tile step3-video-tile">
+                  <img class="ed-img step4-gif-overlay"
+                       id="step3-gif-overlay"
+                       src="./media/step3-apply.webp?v=20261224-v47"
+                       alt="Ảnh động Colorist chia tép và tán thuốc nhuộm chi tiết tại The Color Thief"
+                       loading="lazy"
+                       decoding="async"
+                       onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://lh3.googleusercontent.com/d/1jHWTjEE0IAOKWOG-46yVUY4LDxezxfJq=w1200';}">
+                  <span class="ed-chip" data-vi="TÁN THUỐC TỪNG TÉP" data-en="PRECISION APPLICATION">TÁN THUỐC TỪNG TÉP</span>
                 </figure>
               </div>
             </article>
@@ -576,7 +575,7 @@
               <figure class="ed-tile proc-row-tile-wide step4-video-tile">
                 <img class="ed-img step4-gif-overlay"
                      id="step4-gif-overlay"
-                     src="./media/step4-rinse.webp?v=20261224-v46"
+                     src="./media/step4-rinse.webp?v=20261224-v47"
                      alt="Ảnh động bước xả ngắt hóa chất và phục hồi tóc tại The Color Thief"
                      loading="lazy"
                      decoding="async"

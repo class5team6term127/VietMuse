@@ -1636,8 +1636,8 @@
     // Spread 01 & 02 (The Color Thief & Who is a Colorist?)
     addReveal($('.ed-split-tct .ed-copy-cell'), 'left', 0);
     addGroup('.tct-tile', 'zoom', 110);
-    addReveal($('.ed-colorist-copy'), 'left', 0);
-    addGroup('.colorist-team-stack .ed-tile', 'zoom', 110);
+    addReveal($('.ed-colorist-blend-copy'), 'left', 0);
+    addReveal($('.ed-colorist-blend-photo'), 'zoom', 100);
 
     // Transition Ribbons
     addGroup('.ed-ribbon-card', 'zoom', 0);
