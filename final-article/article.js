@@ -1398,7 +1398,6 @@
     if (!sb) {
       pollMode = 'local';
       renderPoll();
-    renderArticleViews();
       return;
     }
     try {
@@ -1602,6 +1601,7 @@
     updateGameReadout();
     if (!hairHasPaint) $('#game-color-label').textContent = tx('CHƯA NHUỘM', 'NOT DYED YET');
     renderPoll();
+    renderArticleViews();
   }
 
   $$('[data-vm-lang]').forEach(btn => {
