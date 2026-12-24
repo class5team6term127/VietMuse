@@ -2908,3 +2908,48 @@ body[data-theme="dark"] .vm-final-article .tool-glass-card{
 .vm-final-article .ed-tile:hover .ed-img-blue-focus{
   transform:scale(1.18);
 }
+/* ==========================================================================
+   V35 — 1. Center & Focus Full Head of Blue-Haired Model (BEHIND THE CHAIR · 01)
+         2. Compact 1:1 Square Aftercare Cards with Seamless White-Border Knockout
+   ========================================================================== */
+
+/* 1. Full head + blue/lilac ribbon bun + side profile dead-centered without cropping */
+.vm-final-article .ed-img-blue-focus{
+  transform-origin:48% 50%;
+  transform:scale(1.08);
+  filter:brightness(1.04) contrast(1.07) saturate(1.15);
+}
+.vm-final-article .ed-tile:hover .ed-img-blue-focus{
+  transform:scale(1.12);
+}
+
+/* 2. Compact 1:1 Square Aftercare Frames + Seamless Cutout Blend (like the middle card) */
+.vm-final-article .aftercare-card-fig{
+  padding:12px;
+  gap:10px;
+}
+.vm-final-article .aftercare-card-frame{
+  aspect-ratio:1/1;
+  background:#f8f2ec;
+  border-radius:8px;
+}
+.vm-final-article .aftercare-card-frame > .ed-img{
+  padding:10px;
+  mix-blend-mode:multiply;
+  filter:contrast(1.02) brightness(1.01);
+  transition:transform .28s ease;
+}
+.vm-final-article .aftercare-card-frame > .ed-img.aftercare-img-zoom{
+  padding:4px;
+  transform-origin:50% 53%;
+  transform:scale(1.22);
+}
+.vm-final-article .aftercare-card-fig:hover .ed-img.aftercare-img-zoom{
+  transform:scale(1.26);
+}
+@media(max-width:960px){
+  .vm-final-article .aftercare-card-frame{
+    aspect-ratio:1/1;
+    max-height:380px;
+  }
+}
