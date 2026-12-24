@@ -1724,6 +1724,16 @@
 
   initScrollReveal();
 
+
+  /* Ensure muted looping editorial clips always start playing across browsers */
+  $$('.step4-loop-video').forEach(v => {
+    v.muted = true;
+    v.defaultMuted = true;
+    v.loop = true;
+    const p = v.play();
+    if (p && typeof p.catch === 'function') p.catch(() => {});
+  });
+
   applyArticleTheme(30, 3, 93);
   setLanguage(lang);
 })();
