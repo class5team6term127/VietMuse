@@ -3656,3 +3656,19 @@ body[data-theme="dark"] .vm-final-article .tool-float-img{
 .vm-final-article .step4-video-tile:hover .step4-loop-video{
   transform:none;
 }
+/* ==========================================================================
+   V40 — Step 04 Animated WebP / GIF Overlay Support (Zero Hover Jitter)
+   ========================================================================== */
+.vm-final-article .step4-gif-overlay{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  display:block;
+  z-index:1;
+}
+.vm-final-article .step4-video-tile:hover .step4-gif-overlay{
+  transform:none;
+}
