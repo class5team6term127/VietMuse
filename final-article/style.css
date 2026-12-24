@@ -2953,3 +2953,454 @@ body[data-theme="dark"] .vm-final-article .tool-glass-card{
     max-height:380px;
   }
 }
+/* ==========================================================================
+   V36 — 1. Box-Free Floating Transparent Aftercare Cards (like the Toolkit!)
+         2. Hồng Minh Spotlight Portrait + Polaroid "Minh Phúc (Sample)" Card
+         3. 1-Step-Per-Row Dedicated Editorial Process Layout (Steps 01–04)
+         4. Standalone "Who is a Colorist?" Spread Separate from TCT Intro
+   ========================================================================== */
+
+/* 4. SPREAD 01 (THE COLOR THIEF) & SPREAD 02 (STANDALONE WHO IS A COLORIST?) */
+.vm-final-article .ed-split-tct{
+  grid-template-columns:1.06fr .94fr;
+}
+.vm-final-article .tct-photo-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+  height:100%;
+  min-height:310px;
+}
+.vm-final-article .tct-tile{
+  height:100%;
+  min-height:290px;
+}
+
+.vm-final-article .ed-colorist-grid{
+  display:grid;
+  grid-template-columns:1.12fr .88fr;
+  align-items:stretch;
+}
+.vm-final-article .ed-colorist-copy{
+  padding:clamp(26px,3vw,42px) clamp(20px,3.6vw,52px);
+  border-right:1px solid var(--fa-line);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:18px;
+}
+.vm-final-article .ed-def-box-light{
+  padding:18px 20px;
+  border-radius:10px;
+  background:var(--fa-paper);
+  border:1px solid var(--fa-line);
+  border-left:4px solid var(--fa-accent);
+}
+.vm-final-article .ed-def-text-light{
+  margin:6px 0 0;
+  font:400 clamp(17px,1.35vw,19.5px)/1.72 var(--serif);
+  color:var(--fa-ink-strong);
+}
+.vm-final-article .ed-def-text-light strong{
+  color:var(--fa-accent);
+}
+
+/* Light-Theme Interactive Dropdown Accordion for "Who is a Colorist?" */
+.vm-final-article .tech-dropbox.tech-dropbox-light{
+  background:var(--fa-paper);
+  border:1px solid var(--fa-line);
+  border-left:4px solid var(--fa-accent);
+  box-shadow:0 6px 18px rgba(32,20,14,.06);
+}
+.vm-final-article .tech-dropbox.tech-dropbox-light:hover{
+  border-color:rgba(129,53,39,.48);
+  background:var(--fa-paper-2);
+}
+.vm-final-article .tech-dropbox.tech-dropbox-light summary:hover{
+  background:rgba(129,53,39,.04);
+}
+.vm-final-article .tech-dropbox.tech-dropbox-light[open] summary{
+  background:rgba(129,53,39,.08);
+  border-bottom:1px dashed var(--fa-line);
+}
+.vm-final-article .tech-dropbox.tech-dropbox-light .fa-eyebrow{
+  color:var(--fa-accent);
+  font-size:10.5px;
+}
+.vm-final-article .tech-dropbox.tech-dropbox-light .tech-dropbox-title strong{
+  color:var(--fa-ink-strong);
+}
+.vm-final-article .tech-dropbox.tech-dropbox-light .tech-drop-pill{
+  background:rgba(129,53,39,.08);
+  border:1px solid rgba(129,53,39,.36);
+  color:var(--fa-accent);
+}
+.vm-final-article .tech-dropbox.tech-dropbox-light summary:hover .tech-drop-pill{
+  background:var(--fa-accent);
+  border-color:var(--fa-accent);
+  color:#ffffff;
+}
+.vm-final-article .tech-dropbox.tech-dropbox-light .tech-dropbox-body{
+  background:var(--fa-paper-card);
+}
+.vm-final-article .tech-dropbox.tech-dropbox-light .tech-item{
+  background:var(--fa-paper);
+  border:1px solid var(--fa-line);
+}
+.vm-final-article .tech-dropbox.tech-dropbox-light .tech-item h3{
+  color:var(--fa-accent);
+}
+.vm-final-article .tech-dropbox.tech-dropbox-light .tech-item p{
+  color:var(--fa-ink);
+}
+.vm-final-article .tech-dropbox.tech-dropbox-light .tech-note{
+  color:var(--fa-muted);
+}
+
+.vm-final-article .colorist-team-stack{
+  display:grid;
+  grid-template-columns:1fr;
+  grid-template-rows:1.25fr 1fr;
+  gap:14px;
+  height:100%;
+  min-height:400px;
+}
+.vm-final-article .colorist-tile-main,
+.vm-final-article .colorist-tile-sub{
+  height:100%;
+  min-height:190px;
+}
+
+.vm-final-article .ed-footbar-light{
+  border-top:1px solid var(--fa-line);
+  background:var(--fa-paper);
+}
+.vm-final-article .ed-footbar-light .ed-foot-label{
+  color:var(--fa-ink-strong);
+}
+.vm-final-article .ed-footbar-light .ed-step-txt{
+  color:var(--fa-ink);
+}
+.vm-final-article .ed-footbar-light .ed-arrow{
+  color:var(--fa-accent);
+}
+
+/* ==========================================================================
+   3. DEDICATED 1-STEP-PER-ROW PROCESS LAYOUT (Steps 01, 02, 03, 04)
+   ========================================================================== */
+.vm-final-article .proc-header-band{
+  padding:clamp(24px,2.8vw,38px) clamp(20px,3.6vw,52px) clamp(18px,2.2vw,26px);
+  border-bottom:1px solid var(--fa-line);
+  background:var(--fa-paper-card);
+}
+.vm-final-article .proc-header-sub{
+  margin:4px 0 0;
+  font:italic clamp(15px,1.2vw,17px)/1.55 var(--serif);
+  color:var(--fa-muted);
+}
+
+.vm-final-article .proc-row{
+  display:grid;
+  grid-template-columns:1fr 1.06fr;
+  gap:clamp(22px,3vw,44px);
+  align-items:center;
+  padding:clamp(26px,3vw,42px) clamp(20px,3.6vw,52px);
+  border-bottom:1px solid var(--fa-line);
+}
+.vm-final-article .proc-row-borderless{
+  border-bottom:0;
+  padding-bottom:clamp(18px,2.2vw,26px);
+}
+.vm-final-article .proc-row-a{
+  background:var(--fa-paper-card);
+}
+.vm-final-article .proc-row-b{
+  background:var(--fa-paper);
+}
+.vm-final-article .proc-row-reverse .proc-row-media{
+  order:-1;
+}
+.vm-final-article .proc-row-copy{
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+}
+.vm-final-article .proc-row-copy > p{
+  margin:0;
+  font:400 clamp(16.5px,1.22vw,18.5px)/1.78 var(--serif);
+  color:var(--fa-ink);
+}
+.vm-final-article .proc-row-media{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+}
+.vm-final-article .proc-row-media-single{
+  grid-template-columns:1fr;
+}
+.vm-final-article .proc-row-tile{
+  height:clamp(225px,19vw,295px);
+}
+.vm-final-article .proc-row-tile-wide{
+  height:clamp(245px,21vw,320px);
+}
+.vm-final-article .proc-step3-wrap{
+  background:var(--fa-paper-card);
+  border-bottom:1px solid var(--fa-line);
+}
+.vm-final-article .proc-tools-pad{
+  padding:0 clamp(20px,3.6vw,52px) clamp(28px,3.2vw,42px);
+}
+
+.vm-final-article .step4-pillars{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+  margin-top:4px;
+}
+.vm-final-article .step4-pillars span{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 12px;
+  border-radius:8px;
+  background:var(--fa-paper-card);
+  border:1px solid var(--fa-line);
+  font:600 13px/1.3 var(--sans);
+  color:var(--fa-ink-strong);
+}
+.vm-final-article .step4-pillars b{
+  font:800 14px/1 var(--fa-display);
+  color:var(--fa-accent);
+  flex:0 0 auto;
+}
+.vm-final-article .step4-pillars em{font-style:normal}
+
+/* ==========================================================================
+   1. BOX-FREE FLOATING TRANSPARENT AFTERCARE CUTOUTS (Zero Boxes, Like Toolkit!)
+   ========================================================================== */
+.vm-final-article .aftercare-float-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(18px,2.8vw,36px);
+  align-items:end;
+  padding-top:8px;
+}
+.vm-final-article .aftercare-float-item{
+  margin:0;
+  padding:0;
+  background:transparent;
+  border:0;
+  box-shadow:none;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:14px;
+}
+.vm-final-article .aftercare-float-stage{
+  position:relative;
+  width:100%;
+  aspect-ratio:4/3.4;
+  background:transparent;
+  border:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.vm-final-article .aftercare-float-img{
+  width:100%;
+  height:100%;
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
+  display:block;
+  background:transparent;
+  filter:drop-shadow(0 18px 22px rgba(34,22,16,.22));
+  animation:aftercareBob 4.6s ease-in-out infinite;
+  transition:transform .3s ease,filter .3s ease;
+}
+.vm-final-article .aftercare-float-item:nth-child(2) .aftercare-float-img{animation-delay:-1.5s}
+.vm-final-article .aftercare-float-item:nth-child(3) .aftercare-float-img{animation-delay:-3s}
+.vm-final-article .aftercare-float-item:hover .aftercare-float-img{
+  animation-play-state:paused;
+  transform:translateY(-8px) scale(1.045);
+  filter:drop-shadow(0 24px 28px rgba(34,22,16,.28));
+}
+@keyframes aftercareBob{
+  0%,100%{transform:translateY(0px)}
+  50%{transform:translateY(-7px)}
+}
+.vm-final-article .aftercare-float-item figcaption{
+  text-align:center;
+  font:600 13.5px/1.45 var(--sans);
+  color:var(--fa-muted);
+  max-width:290px;
+}
+
+/* ==========================================================================
+   2. HỒNG MINH SPOTLIGHT PORTRAIT + POLAROID "MINH PHÚC (SAMPLE)" CARD
+   ========================================================================== */
+.vm-final-article .ed-minh-left-v36{
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+  height:100%;
+  min-height:0;
+}
+.vm-final-article .ed-minh-spotlight{
+  flex:1 1 auto;
+}
+.vm-final-article .ed-minh-spotlight .ed-tile-portrait{
+  min-height:360px;
+  height:100%;
+  border:1.5px solid rgba(226,149,150,.48);
+  box-shadow:0 16px 38px rgba(0,0,0,.48),0 0 0 1px rgba(255,236,224,.08);
+}
+.vm-final-article .ed-minh-hero-img{
+  filter:brightness(1.04) contrast(1.06) saturate(1.1);
+}
+.vm-final-article .ed-chip-spotlight{
+  background:rgba(129,53,39,.9);
+  border:1px solid rgba(255,226,214,.35);
+  color:#fff8f2;
+}
+.vm-final-article .minh-portrait-bar{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  z-index:3;
+  padding:32px 18px 14px;
+  background:linear-gradient(180deg,rgba(14,10,11,0) 0%,rgba(14,10,11,.78) 55%,rgba(14,10,11,.94) 100%);
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+.vm-final-article .minh-portrait-bar strong{
+  font:800 19px/1.2 var(--fa-display);
+  color:#fff8f2;
+}
+.vm-final-article .minh-portrait-bar span{
+  font:400 12.5px/1.4 var(--sans);
+  color:#e4cfc2;
+}
+
+.vm-final-article .ed-minh-diptych-v36{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:stretch;
+  height:auto;
+}
+
+/* Crisp White Polaroid Card for Minh Phúc (Sample) inside the dark spread */
+.vm-final-article .minh-polaroid-card{
+  position:relative;
+  margin:0;
+  padding:10px 10px 13px;
+  background:#fffdfb;
+  border-radius:3px;
+  box-shadow:0 14px 30px rgba(0,0,0,.48);
+  transform:rotate(-2.2deg);
+  transition:transform .26s ease,box-shadow .26s ease;
+  display:flex;
+  flex-direction:column;
+}
+.vm-final-article .minh-polaroid-card:hover{
+  transform:rotate(0deg) translateY(-4px) scale(1.025);
+  box-shadow:0 20px 38px rgba(0,0,0,.58);
+}
+.vm-final-article .minh-polaroid-tape{
+  position:absolute;
+  top:-9px;
+  left:50%;
+  transform:translateX(-50%) rotate(2deg);
+  width:52px;
+  height:16px;
+  background:rgba(243,225,198,.78);
+  border:1px solid rgba(176,144,106,.28);
+  box-shadow:0 2px 5px rgba(0,0,0,.18);
+  z-index:4;
+  pointer-events:none;
+}
+.vm-final-article .minh-polaroid-photo{
+  position:relative;
+  width:100%;
+  aspect-ratio:1/1;
+  overflow:hidden;
+  background:#1f1a18;
+  border:1px solid rgba(0,0,0,.08);
+}
+.vm-final-article .minh-polaroid-photo > .ed-img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.vm-final-article .minh-polaroid-cap{
+  margin-top:9px;
+  text-align:center;
+  font:700 17px/1.2 var(--fa-script);
+  color:#2b211e;
+}
+.vm-final-article .minh-polaroid-cap span{
+  font:700 11px/1 var(--sans);
+  letter-spacing:.04em;
+  color:#813527;
+  margin-left:3px;
+}
+.vm-final-article .minh-tools-tile{
+  height:100%;
+  min-height:210px;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS FOR V36
+   ========================================================================== */
+@media(max-width:960px){
+  .vm-final-article .ed-split-tct,
+  .vm-final-article .ed-colorist-grid,
+  .vm-final-article .proc-row,
+  .vm-final-article .aftercare-float-grid{
+    grid-template-columns:1fr;
+  }
+  .vm-final-article .ed-colorist-copy{
+    border-right:0;
+    border-bottom:1px solid var(--fa-line);
+  }
+  .vm-final-article .proc-row-reverse .proc-row-media{
+    order:0;
+  }
+  .vm-final-article .tct-photo-pair{min-height:0}
+  .vm-final-article .tct-tile{height:230px;min-height:0}
+  .vm-final-article .colorist-team-stack{min-height:0;grid-template-rows:240px 200px}
+  .vm-final-article .aftercare-float-stage{aspect-ratio:16/10;max-height:280px}
+  .vm-final-article .ed-minh-spotlight .ed-tile-portrait{min-height:0;height:380px}
+}
+@media(max-width:640px){
+  .vm-final-article .ed-colorist-copy,
+  .vm-final-article .proc-header-band,
+  .vm-final-article .proc-row{
+    padding:18px 16px;
+  }
+  .vm-final-article .proc-tools-pad{
+    padding:0 16px 20px;
+  }
+  .vm-final-article .tct-photo-pair,
+  .vm-final-article .proc-row-media,
+  .vm-final-article .step4-pillars,
+  .vm-final-article .ed-minh-diptych-v36{
+    grid-template-columns:1fr;
+  }
+  .vm-final-article .proc-row-tile,
+  .vm-final-article .proc-row-tile-wide{
+    height:220px;
+  }
+  .vm-final-article .minh-polaroid-card{
+    max-width:290px;
+    margin:0 auto;
+    width:100%;
+  }
+  .vm-final-article .minh-tools-tile{height:210px}
+}
