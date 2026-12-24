@@ -1510,7 +1510,7 @@
     document.documentElement.lang = lang;
     document.title = lang === 'vi'
       ? 'Colorist tại The Color Thief: Đằng sau nghệ thuật “vẽ màu” trên tóc ở Hà Nội | VietMuse'
-      : 'Colorists at The Color Thief: The Art of “Painting” Hair in Hanoi | VietMuse';
+      : 'Colorists at The Color Thief: The Art of “Painting” Hair with Colour in Hanoi | VietMuse';
     $$('[data-vm-lang]').forEach(btn => {
       btn.setAttribute('aria-pressed', String(btn.dataset.vmLang === lang));
     });

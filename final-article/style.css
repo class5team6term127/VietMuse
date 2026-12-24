@@ -2104,3 +2104,658 @@ body[data-theme="dark"] .vm-final-article .pl-card{
     line-height:1.65;
   }
 }
+/* ==========================================================================
+   V32 — Airy Editorial Photo Spacing ("vừa vừa thôi để trông vừa mắt hơn")
+         + Full Tab "Toàn bài" Modules (Pricing, 4-Step Process, Floating Tools,
+           Real Aftercare Cards, Paintbrush Product Showcase, Safety Visuals)
+   ========================================================================== */
+
+/* 1. COMFORTABLE PHOTO SPACING & REFINED ROUNDED FRAMES EVERYWHERE */
+.vm-final-article .ed-media-col{
+  padding:clamp(18px,2.2vw,30px);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.vm-final-article .ed-media-col-dark{
+  background:var(--fa-dark);
+}
+.vm-final-article .ed-media-col-light{
+  background:var(--fa-paper-card);
+}
+
+.vm-final-article .ed-tile,
+.vm-final-article .ed-portrait-box{
+  border-radius:10px;
+  border:1px solid var(--fa-line);
+  box-shadow:0 8px 22px rgba(24,16,12,.09);
+}
+.vm-final-article .ed-frame-dark .ed-tile{
+  border:1px solid rgba(255,244,235,.15);
+  box-shadow:0 10px 26px rgba(0,0,0,.35);
+}
+.vm-final-article .ed-chip{
+  left:12px;
+  top:12px;
+  border-radius:4px;
+}
+
+/* Spread 01: Spaced 3-Photo Mosaic + Pricing Box + Definition Box */
+.vm-final-article .ed-split-01{
+  grid-template-columns:1.14fr .86fr;
+}
+.vm-final-article .ed-mosaic-3{
+  gap:14px;
+  background:transparent;
+  min-height:460px;
+  grid-template-rows:1.2fr 1fr;
+}
+.vm-final-article .ed-eyebrow-rose{
+  color:var(--fa-rose);
+  margin-bottom:6px;
+}
+.vm-final-article .ed-price-card{
+  margin:4px 0 16px;
+  padding:16px 18px;
+  border-radius:10px;
+  background:rgba(255,248,242,.05);
+  border:1px solid rgba(255,244,235,.16);
+  border-left:3.5px solid var(--fa-gold);
+}
+.vm-final-article .ed-price-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px 16px;
+  margin-bottom:8px;
+}
+.vm-final-article .ed-price-range{
+  font:800 clamp(20px,2vw,26px)/1.2 var(--fa-display);
+  color:#fff7ef;
+}
+.vm-final-article .ed-price-range span{
+  font:500 14px/1.2 var(--sans);
+  color:#d9c4b4;
+}
+.vm-final-article .ed-size-pills{
+  display:inline-flex;
+  gap:6px;
+}
+.vm-final-article .ed-size-pills span{
+  display:inline-grid;
+  place-items:center;
+  min-width:30px;
+  height:28px;
+  padding:0 6px;
+  border-radius:5px;
+  background:rgba(255,246,238,.1);
+  border:1px solid rgba(255,244,235,.22);
+  font:800 11px/1 var(--sans);
+  color:#f8e2cc;
+}
+.vm-final-article .ed-price-note{
+  margin:0;
+  font:400 14px/1.62 var(--sans);
+  color:#d8c6b9;
+}
+.vm-final-article .ed-price-note strong{color:#f5c59c}
+
+.vm-final-article .ed-def-box{
+  margin:0 0 14px;
+  padding:14px 16px;
+  border-radius:8px;
+  background:rgba(226,149,150,.08);
+  border:1px solid rgba(226,149,150,.22);
+}
+.vm-final-article .ed-def-text{
+  margin:0;
+  font:400 clamp(16px,1.25vw,18px)/1.7 var(--serif);
+  color:#faf2eb;
+}
+.vm-final-article .ed-def-text strong{color:#ffd8cc}
+
+/* Polaroid Strip slight extra breathing room */
+.vm-final-article .pl-strip{
+  padding:26px 0 40px;
+}
+
+/* ==========================================================================
+   2. SPREAD 02 — 4-STEP PROCESS + FLOATING TOOLS + REAL AFTERCARE CARDS
+   ========================================================================== */
+.vm-final-article .proc-section{
+  padding:clamp(26px,3vw,42px) clamp(20px,3.6vw,52px);
+}
+.vm-final-article .proc-intro-head{
+  margin-bottom:22px;
+}
+.vm-final-article .proc-grid-2{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:clamp(18px,2.4vw,30px);
+  align-items:stretch;
+}
+.vm-final-article .proc-step-card{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  padding:clamp(20px,2.2vw,28px);
+  border-radius:12px;
+  background:var(--fa-paper);
+  border:1px solid var(--fa-line);
+}
+.vm-final-article .proc-step-head{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+.vm-final-article .proc-step-num{
+  flex:0 0 44px;
+  height:44px;
+  border-radius:10px;
+  display:grid;
+  place-items:center;
+  background:var(--fa-accent);
+  color:#fff8f2;
+  font:900 18px/1 var(--fa-display);
+}
+.vm-final-article .proc-step-head h3{
+  margin:3px 0 0;
+  font:800 clamp(19px,1.9vw,24px)/1.22 var(--fa-display);
+  color:var(--fa-ink-strong);
+}
+.vm-final-article .proc-step-card > p,
+.vm-final-article .proc-step3-copy p{
+  margin:0;
+  font:400 clamp(16px,1.2vw,18px)/1.76 var(--serif);
+  color:var(--fa-ink);
+}
+.vm-final-article .proc-quote{
+  margin:2px 0;
+  font-size:clamp(15.5px,1.2vw,17.5px);
+}
+.vm-final-article .proc-quote span{
+  display:inline-block;
+  margin-left:6px;
+  font:700 12.5px/1.3 var(--sans);
+  font-style:normal;
+  color:var(--fa-accent);
+}
+.vm-final-article .proc-photo-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+  margin-top:auto;
+  padding-top:6px;
+}
+.vm-final-article .proc-tile{
+  height:clamp(180px,15vw,225px);
+}
+.vm-final-article .proc-tile-tall{
+  height:clamp(215px,18vw,275px);
+}
+
+/* Step 03 + Step 04 Layout */
+.vm-final-article .proc-step3-layout{
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  gap:clamp(20px,2.8vw,36px);
+  align-items:stretch;
+  margin-bottom:clamp(24px,3vw,36px);
+}
+.vm-final-article .proc-step3-copy{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:16px;
+}
+.vm-final-article .proc-step4-inline{
+  margin-top:6px;
+  padding:18px 20px;
+  border-radius:10px;
+  background:var(--fa-paper);
+  border:1px solid var(--fa-line);
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.vm-final-article .proc-step3-photos{
+  display:grid;
+  grid-template-columns:1fr;
+  grid-template-rows:1fr 1fr;
+  gap:16px;
+  min-height:420px;
+}
+.vm-final-article .proc-tile-wide{
+  height:100%;
+  min-height:210px;
+}
+
+/* Floating Transparent Glass Tool Cards (Mai Chi Comment #2) */
+.vm-final-article .tools-showcase{
+  padding:clamp(18px,2.2vw,28px);
+  border-radius:14px;
+  background:linear-gradient(135deg,rgba(129,53,39,.06) 0%,rgba(215,182,137,.14) 100%);
+  border:1px solid var(--fa-line);
+}
+.vm-final-article .tools-showcase-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:6px 18px;
+  margin-bottom:18px;
+}
+.vm-final-article .tools-sub{
+  font:italic 14px/1.4 var(--serif);
+  color:var(--fa-muted);
+}
+.vm-final-article .tools-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:16px;
+}
+.vm-final-article .tool-glass-card{
+  padding:18px 16px 20px;
+  border-radius:12px;
+  background:rgba(255,252,248,.62);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  border:1px solid rgba(40,34,30,.14);
+  box-shadow:0 8px 22px rgba(32,22,16,.06);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  transition:transform .24s ease,box-shadow .24s ease;
+}
+.vm-final-article .tool-glass-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 14px 28px rgba(32,22,16,.11);
+}
+.vm-final-article .tool-float-stage{
+  width:92px;
+  height:92px;
+  display:grid;
+  place-items:center;
+  margin-bottom:10px;
+}
+.vm-final-article .tool-float-svg{
+  width:84px;
+  height:84px;
+  filter:drop-shadow(0 10px 12px rgba(40,26,18,.18));
+  animation:toolFloat 4.2s ease-in-out infinite;
+}
+.vm-final-article .tool-glass-card:nth-child(2) .tool-float-svg{animation-delay:-1.1s}
+.vm-final-article .tool-glass-card:nth-child(3) .tool-float-svg{animation-delay:-2.2s}
+.vm-final-article .tool-glass-card:nth-child(4) .tool-float-svg{animation-delay:-3.3s}
+@keyframes toolFloat{
+  0%,100%{transform:translateY(0px)}
+  50%{transform:translateY(-6px)}
+}
+.vm-final-article .tool-glass-card h4{
+  margin:0 0 6px;
+  font:800 17px/1.25 var(--fa-display);
+  color:var(--fa-ink-strong);
+}
+.vm-final-article .tool-glass-card p{
+  margin:0;
+  font:400 13.5px/1.6 var(--sans);
+  color:var(--fa-muted);
+}
+body[data-theme="dark"] .vm-final-article .tool-glass-card{
+  background:rgba(255,248,242,.08);
+  border-color:rgba(255,244,235,.16);
+}
+
+/* Aftercare & Real Drive Cards */
+.vm-final-article .aftercare-block{
+  padding:clamp(26px,3vw,42px) clamp(20px,3.6vw,52px);
+  background:var(--fa-paper);
+}
+.vm-final-article .aftercare-head{
+  display:grid;
+  grid-template-columns:.82fr 1.18fr;
+  gap:clamp(18px,3vw,40px);
+  align-items:start;
+  margin-bottom:24px;
+}
+.vm-final-article .aftercare-head h3{
+  margin:6px 0 0;
+  font:800 clamp(24px,2.7vw,34px)/1.18 var(--fa-display);
+  color:var(--fa-ink-strong);
+}
+.vm-final-article .aftercare-copy p{
+  margin:0 0 12px;
+  font:400 clamp(16px,1.2vw,18px)/1.76 var(--serif);
+  color:var(--fa-ink);
+}
+.vm-final-article .aftercare-copy p:last-child{margin-bottom:0}
+.vm-final-article .aftercare-cards-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(14px,2vw,24px);
+}
+.vm-final-article .aftercare-card-fig{
+  margin:0;
+  padding:14px;
+  border-radius:12px;
+  background:var(--fa-paper-card);
+  border:1px solid var(--fa-line);
+  box-shadow:0 8px 22px rgba(24,16,12,.07);
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.vm-final-article .aftercare-card-frame{
+  position:relative;
+  width:100%;
+  aspect-ratio:4/5;
+  border-radius:8px;
+  overflow:hidden;
+  background:#f8f2ec;
+}
+.vm-final-article .aftercare-card-frame > .ed-img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  padding:4px;
+  transition:transform .28s ease;
+}
+.vm-final-article .aftercare-card-fig:hover .ed-img{transform:scale(1.03)}
+.vm-final-article .aftercare-card-fig figcaption{
+  text-align:center;
+  font:600 13.5px/1.45 var(--sans);
+  color:var(--fa-muted);
+}
+
+/* ==========================================================================
+   3. SPREAD 03 — PAINTBRUSH-SWEEP PRODUCT SHOWCASE (Mai Chi Comments #3 & #4)
+   ========================================================================== */
+.vm-final-article .prod-wrap{
+  padding:clamp(26px,3vw,42px) clamp(20px,3.6vw,52px);
+}
+.vm-final-article .prod-section-head{
+  margin-bottom:22px;
+}
+.vm-final-article .prod-cards-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(16px,2vw,24px);
+  align-items:stretch;
+}
+.vm-final-article .prod-brush-card{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+  padding:20px;
+  border-radius:14px;
+  background:var(--fa-paper);
+  border:1px solid var(--fa-line);
+  box-shadow:0 8px 24px rgba(28,18,14,.06);
+}
+.vm-final-article .prod-brush-banner{
+  position:relative;
+  padding:14px 18px 15px;
+  min-height:74px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.vm-final-article .prod-brush-bg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:0;
+  filter:drop-shadow(0 5px 10px rgba(32,20,16,.14));
+}
+.vm-final-article .prod-brush-label{
+  position:relative;
+  z-index:1;
+  font:800 10px/1.3 var(--sans);
+  letter-spacing:.15em;
+  color:rgba(255,248,242,.88);
+}
+.vm-final-article .prod-brush-banner h3{
+  position:relative;
+  z-index:1;
+  margin:3px 0 0;
+  font:800 clamp(20px,1.9vw,25px)/1.18 var(--fa-display);
+  color:#ffffff;
+  text-shadow:0 1px 8px rgba(0,0,0,.28);
+}
+.vm-final-article .prod-brush-desc{
+  margin:0;
+  font:400 clamp(15px,1.15vw,16.8px)/1.72 var(--serif);
+  color:var(--fa-ink);
+}
+.vm-final-article .prod-photo-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:auto;
+}
+.vm-final-article .prod-tile{
+  height:clamp(195px,16vw,245px);
+}
+
+/* ==========================================================================
+   4. SPREAD 04 — MS. NGÂN SPACED PORTRAIT + 3 SAFETY VISUAL BOXES
+   ========================================================================== */
+.vm-final-article .ed-ngan-grid{
+  grid-template-columns:.76fr 1.24fr;
+}
+.vm-final-article .ed-ngan-portrait{
+  border-right:0;
+  border-radius:10px;
+  overflow:hidden;
+  box-shadow:0 10px 26px rgba(24,16,12,.1);
+}
+.vm-final-article .ed-ngan-right{
+  border-left:1px solid var(--fa-line);
+}
+.vm-final-article .ed-ngan-strip-wrap{
+  padding:18px clamp(18px,2.4vw,30px) 22px;
+  background:var(--fa-paper-card);
+}
+.vm-final-article .ed-ngan-strip{
+  gap:16px;
+  background:transparent;
+}
+.vm-final-article .ed-ngan-strip .ed-tile{
+  height:clamp(195px,15vw,245px);
+}
+
+.vm-final-article .ngan-safety-band{
+  padding:clamp(24px,2.8vw,38px) clamp(20px,3.6vw,52px);
+  display:flex;
+  flex-direction:column;
+  gap:22px;
+}
+.vm-final-article .ngan-safety-copy p{
+  margin:8px 0 0;
+  font:400 clamp(16.5px,1.25vw,18.5px)/1.78 var(--serif);
+  color:var(--fa-ink);
+  max-width:980px;
+}
+.vm-final-article .safety-visual-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
+}
+.vm-final-article .safety-visual-card{
+  position:relative;
+  padding:20px 20px 22px;
+  border-radius:12px;
+  background:var(--fa-paper);
+  border:1px solid var(--fa-line);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  gap:8px;
+}
+.vm-final-article .safety-visual-num{
+  position:absolute;
+  top:14px;
+  left:16px;
+  font:900 15px/1 var(--fa-display);
+  color:var(--fa-accent);
+  opacity:.7;
+}
+.vm-final-article .safety-visual-stage{
+  width:88px;
+  height:88px;
+  display:grid;
+  place-items:center;
+}
+.vm-final-article .safety-visual-svg{
+  width:84px;
+  height:84px;
+  filter:drop-shadow(0 6px 10px rgba(32,20,14,.1));
+}
+.vm-final-article .safety-visual-card h4{
+  margin:2px 0 0;
+  font:800 18px/1.25 var(--fa-display);
+  color:var(--fa-ink-strong);
+}
+.vm-final-article .safety-visual-card p{
+  margin:0;
+  font:400 14px/1.62 var(--sans);
+  color:var(--fa-muted);
+}
+
+/* ==========================================================================
+   5. SPREAD 05 (HỒNG MINH) & SPREAD 06 (CONCLUSION) — AIRY SPACED PHOTOS
+   ========================================================================== */
+.vm-final-article .ed-minh-grid{
+  grid-template-columns:.78fr 1.22fr;
+}
+.vm-final-article .ed-minh-left{
+  gap:14px;
+  background:transparent;
+  border-right:0;
+  min-height:500px;
+}
+.vm-final-article .ed-minh-diptych{
+  gap:14px;
+}
+.vm-final-article .ed-minh-copy{
+  border-left:1px solid var(--fa-dark-line);
+}
+
+.vm-final-article .ed-culture-grid{
+  grid-template-columns:1.1fr .9fr;
+}
+.vm-final-article .concl-photo-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+  height:100%;
+  min-height:300px;
+}
+.vm-final-article .concl-tile{
+  height:100%;
+  min-height:280px;
+}
+
+/* ==========================================================================
+   6. SPREAD 07 — 4-CARD BENTO WITH ASIAN HAIR SCIENCE BOX
+   ========================================================================== */
+.vm-final-article .bento-grid-v32{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+}
+.vm-final-article .bento-grid-v32 .bento-culture{
+  grid-row:auto;
+  border-radius:10px;
+}
+.vm-final-article .bento-science{
+  padding:22px 24px;
+  border-radius:10px;
+  background:var(--fa-paper);
+  border:1px solid var(--fa-line);
+  border-left:4px solid var(--fa-accent);
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.vm-final-article .bento-science h3{
+  margin:0;
+  font:800 22px/1.28 var(--fa-display);
+  color:var(--fa-ink-strong);
+}
+.vm-final-article .bento-science p{
+  margin:0;
+  font:400 clamp(15.5px,1.18vw,17px)/1.76 var(--serif);
+  color:var(--fa-ink);
+}
+.vm-final-article .bento-science small{
+  margin-top:auto;
+  font:700 10px/1.4 var(--sans);
+  letter-spacing:.12em;
+  color:var(--fa-accent);
+}
+.vm-final-article .bento-grid-v32 .bento-trivia,
+.vm-final-article .bento-grid-v32 .bento-salon{
+  border-radius:10px;
+}
+
+/* ==========================================================================
+   7. RESPONSIVE BREAKPOINTS FOR V32
+   ========================================================================== */
+@media(max-width:1100px){
+  .vm-final-article .prod-cards-grid{
+    grid-template-columns:1fr;
+  }
+  .vm-final-article .prod-tile{
+    height:260px;
+  }
+  .vm-final-article .tools-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+@media(max-width:960px){
+  .vm-final-article .proc-grid-2,
+  .vm-final-article .proc-step3-layout,
+  .vm-final-article .aftercare-head,
+  .vm-final-article .aftercare-cards-grid,
+  .vm-final-article .safety-visual-grid,
+  .vm-final-article .bento-grid-v32{
+    grid-template-columns:1fr;
+  }
+  .vm-final-article .ed-ngan-right,
+  .vm-final-article .ed-minh-copy{
+    border-left:0;
+  }
+  .vm-final-article .ed-mosaic-3{min-height:0;grid-template-rows:240px 190px}
+  .vm-final-article .proc-step3-photos{min-height:0;grid-template-rows:240px 240px}
+  .vm-final-article .concl-photo-pair{min-height:0}
+  .vm-final-article .concl-tile{height:240px;min-height:0}
+  .vm-final-article .aftercare-card-frame{aspect-ratio:4/5;max-height:460px}
+}
+@media(max-width:640px){
+  .vm-final-article .ed-media-col,
+  .vm-final-article .proc-section,
+  .vm-final-article .aftercare-block,
+  .vm-final-article .prod-wrap,
+  .vm-final-article .ngan-safety-band{
+    padding:16px;
+  }
+  .vm-final-article .ed-ngan-strip-wrap{padding:14px 16px 16px}
+  .vm-final-article .tools-grid,
+  .vm-final-article .proc-photo-pair,
+  .vm-final-article .concl-photo-pair{
+    grid-template-columns:1fr;
+  }
+  .vm-final-article .prod-photo-grid{
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+  }
+  .vm-final-article .prod-tile{height:185px}
+  .vm-final-article .ed-price-top{flex-direction:column;align-items:flex-start}
+}
